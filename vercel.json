@@ -13,7 +13,8 @@
     { "source": "/new", "destination": "/new/index.html" },
     { "source": "/atelier", "destination": "/atelier/index.html" },
     { "source": "/jp", "destination": "/jp/index.html" },
-    { "source": "/postpay", "destination": "/postpay/index.html" }
+    { "source": "/postpay", "destination": "/postpay/index.html" },
+    { "source": "/mov", "destination": "/mov/index.html" }
   ],
   "headers": [
     {
