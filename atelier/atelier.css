@@ -200,3 +200,8 @@ figcaption,.note{font-size:11px;color:var(--gray);letter-spacing:.02em;margin-to
 .lu .kv-host{position:absolute;inset:0;overflow:hidden}
 .lu .kv-host .kv{position:absolute;inset:0;overflow:hidden}
 .frame .kv-toast,.lu .kv-toast{width:62%;height:auto;object-fit:contain;background:none}
+
+/* 2026-12-06: 중요한 글자에 빛이 지나가는 하이라이트 (홈·서비스 페이지 공용). class="hl" */
+.hl{background-image:linear-gradient(100deg,var(--ink) 0 41%,#E4007F 47%,#FFB3DA 50%,#E4007F 53%,var(--ink) 59% 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hl 4.2s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes hl{0%{background-position:100% 0}55%,100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){.hl{animation:none;background:none;-webkit-text-fill-color:currentColor}}

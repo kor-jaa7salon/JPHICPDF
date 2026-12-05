@@ -59,3 +59,70 @@
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:0 0 14px;font-size:12px;letter-spacing:.06em}
 .foot-links a{border-bottom:1px solid var(--line);padding-bottom:1px}
 .foot-links a[aria-current]{color:var(--m100);border-color:var(--m100)}
+
+/* ── 2026-12-06 추가: 입체 레이어 무대 (해결 방법을 스크롤로 한 겹씩) ── */
+.solve{margin-top:28px;position:relative}
+.stage{position:sticky;top:0;z-index:2;height:min(46vh,400px);display:grid;place-items:center;perspective:1500px;background:linear-gradient(var(--wall) 92%,rgba(245,244,240,0))}
+.stack{position:relative;width:min(46vw,230px);aspect-ratio:var(--ar,1);transform-style:preserve-3d;transition:transform 1s cubic-bezier(.65,0,.35,1)}
+.stage.tall .stack{width:min(24vw,130px)}
+.stage.wide .stack{width:min(58vw,300px)}
+.stage.lifted .stack{transform:translateY(var(--drop,22%)) rotateX(54deg) rotateZ(-34deg)}
+.L{position:absolute;inset:0;opacity:0;transition:transform 1s cubic-bezier(.65,0,.35,1),opacity .6s ease,outline-color .6s ease;outline:1px solid transparent;outline-offset:0}
+.L.ground{background:#fff;outline-color:var(--line)}
+.L.sheet{background:rgba(255,255,255,.18)}
+.L.act{outline-color:var(--m100)}
+.L img,.L video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.L.photo img,.L.photo video{object-fit:cover}
+.L svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.L .chip{position:absolute;font-size:10px;letter-spacing:.06em;line-height:1.4;background:#fff;border:1px solid var(--m100);color:var(--m100);padding:3px 6px;white-space:nowrap}
+.stage-cap{display:none;position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;font-size:12px;letter-spacing:.06em;color:var(--gray);transition:opacity .4s}
+.stage-cap b{color:var(--m100);font-weight:600;margin-right:6px}
+
+.steps-s{list-style:none;margin:0;padding:0 0 10vh}
+.st{min-height:46vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;border-top:1px solid var(--line);opacity:.3;transition:opacity .5s ease}
+.st:last-child{border-bottom:1px solid var(--line)}
+.st.on{opacity:1}
+.st .n{color:var(--m100);font-weight:600;font-size:15px;letter-spacing:.04em}
+.st h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,5.6vw,30px);line-height:1.45;letter-spacing:-.01em;margin:10px 0 12px}
+.st h3 em{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--gray);margin-top:6px}
+.st p{font-size:16px;line-height:1.9;color:#3a3a3a;margin:0}
+.st.on h3 .t{background-image:linear-gradient(100deg,var(--ink) 0 41%,#E4007F 47%,#FFB3DA 50%,#E4007F 53%,var(--ink) 59% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hl 4.2s cubic-bezier(.65,0,.35,1) infinite}
+@media (min-width:760px){
+  .solve{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .stage{height:100vh;max-height:none;background:none}
+  .stage-cap{display:block}
+  .stack{width:min(26vw,300px)}
+  .stage.tall .stack{width:min(15vw,190px)}
+  .stage.wide .stack{width:min(32vw,380px)}
+  .st{min-height:70vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .stage.lifted .stack{transform:none}
+  .L,.stack{transition:opacity .3s}
+  .st.on h3 .t{animation:none;background:none;-webkit-text-fill-color:currentColor}
+}
+/* 레이어 소품 */
+.checker{position:absolute;inset:0;background:conic-gradient(#EDEBE6 25%,#fff 0 50%,#EDEBE6 0 75%,#fff 0) 0 0/16px 16px}
+.panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.panels i{border-right:1px dashed var(--m100);position:relative}
+.panels i:last-child{border-right:0}
+.panels i::after{content:attr(data-n);position:absolute;bottom:6px;left:6px;font-size:10px;font-style:normal;color:var(--m100)}
+.tags{position:absolute;inset:14% 10%;display:grid;gap:8px;align-content:center}
+.tags span{background:#fff;border:1px solid var(--line);padding:8px 10px;font-size:11px;letter-spacing:.08em;display:flex;justify-content:space-between}
+.tags span b{color:var(--m100);font-weight:600}
+.board{position:absolute;inset:8% 10%;display:grid;gap:6px}
+.board span{border:1px solid var(--ink);background:#fff;font-size:10px;padding:4px;color:var(--gray)}
+.board span b{color:var(--m100)}
+.swatch{position:absolute;left:10%;right:10%;bottom:12%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.swatch i{aspect-ratio:1;border:1px solid var(--line)}
+.guide-aa{position:absolute;left:10%;top:12%;font-family:var(--serif);font-size:42px;line-height:1}
+.guide-aa small{display:block;font-family:var(--sans);font-size:10px;color:var(--gray);letter-spacing:.08em;margin-top:6px}
+
+/* 작업 사례: 가볍고 귀엽게 톡 등장 */
+.works figure{opacity:0;transform:translateY(16px) scale(.95) rotate(var(--tilt,0deg))}
+.works.pop figure{animation:pop .7s cubic-bezier(.34,1.5,.64,1) both;animation-delay:calc(var(--i,0) * 90ms)}
+@keyframes pop{0%{opacity:0;transform:translateY(16px) scale(.95) rotate(var(--tilt,0deg))}60%{opacity:1}100%{opacity:1;transform:none}}
+.works figure:hover .ph img{transform:scale(1.03)}
+.works .ph img{transition:transform .5s cubic-bezier(.65,0,.35,1)}
+@media (prefers-reduced-motion:reduce){.works figure{opacity:1;transform:none}.works.pop figure{animation:none}}
+.works .ph .chipcap{position:absolute;left:8px;top:8px;font-size:10px;letter-spacing:.06em;background:var(--wall);padding:2px 6px}

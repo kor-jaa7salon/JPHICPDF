@@ -1,4 +1,4 @@
-<!-- 2026-12-06: Core 서비스 페이지 — 아틀리에 기준(벽은 웜 화이트, 작품은 배너)으로 리뉴얼. 문제 → 해결 → 작업 사례. 이전 디자인은 /universe/core 에 보관. 작업 사례 사진은 core/works/01.jpg… (1:1) -->
+<!-- 2026-12-06: Core 서비스 페이지 — 아틀리에 기준(벽은 웜 화이트, 작품은 배너). 문제 → 해결(입체 레이어 무대) → 작업 사례. 이전 디자인은 /universe/core. 작업 사례 사진: core/works/01.jpg… (1:1) -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -38,13 +38,13 @@
   <section class="intro">
     <p class="eyebrow">JPHIC CORE</p>
     <h1>AI로 뽑은 초안,<br>디자이너 손으로<br>마무리합니다.</h1>
-    <p class="lead">캔바·미드저니 결과물을 프롬프트 교정과<br>디테일 리터칭으로 <b>쓸 수 있는 초안</b>으로 다듬어요.</p>
+    <p class="lead">캔바·미드저니 결과물을 프롬프트 교정과<br>디테일 리터칭으로 <b class="hl">쓸 수 있는 초안</b>으로 다듬어요.</p>
   </section>
   <figure class="art-frame reveal"><div class="pic"><img src="/atelier/assets/box_macaron.webp" alt="" decoding="async"><i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></div></figure>
 
   <section class="sec reveal" aria-labelledby="pTitle">
     <p class="room-no"><b>01</b> Problem <span>이런 고민이 있으셨죠</span></p>
-    <h2 id="pTitle">프롬프트를 아무리 고쳐도<br>남는 2%의 답답함.</h2>
+    <h2 id="pTitle">프롬프트를 아무리 고쳐도<br><span class="hl">남는 2%의 답답함</span>.</h2>
     <ul class="quotes">
       <li><q>AI가 내 말을 못 알아들어요.</q><span>몇 번을 다시 돌려도 원하는 구도와 비율, 그 특유의 느낌이 안 나와요.</span></li>
       <li><q>그림은 예쁜데 글씨가 다 깨져요.</q><span>안에 들어간 영문 스펠링이 엉망이고, 폰트도 바꿀 수가 없어요.</span></li>
@@ -52,14 +52,25 @@
     </ul>
   </section>
 
-  <section class="sec reveal" aria-labelledby="sTitle">
+  <section class="sec" aria-labelledby="sTitle">
     <p class="room-no"><b>02</b> Solution <span>제이픽은 이렇게 해결해요</span></p>
-    <h2 id="sTitle">날것의 이미지를<br>예쁜 초안으로.</h2>
-    <ol class="mlist">
-      <li><span class="n">01</span><b>프롬프트 교정<em>Prompt</em></b><span>원하는 구도와 느낌이 정확히 나오도록 프롬프트를 대신 다듬어 다시 생성해요.</span></li>
-      <li><span class="n">02</span><b>디테일 리터칭<em>Retouch</em></b><span>찌그러진 글자, 안 맞는 좌우 대칭, 어색한 색을 디자이너가 직접 고쳐요.</span></li>
-      <li><span class="n">03</span><b>예쁜 초안 완성<em>Draft</em></b><span>앞으로 계속 변형해서 쓸 브랜드의 기본 비주얼로 방향을 잡아 드려요.</span></li>
-    </ol>
+    <h2 id="sTitle">날것의 이미지를<br><span class="hl">예쁜 초안</span>으로.</h2>
+    <div class="solve">
+      <div class="stage " data-gap="0.3" style="--ar:1">
+        <div class="stack">
+          <div class="L ground" data-l="0"><img src="/atelier/assets/box_macaron.webp" alt="" style="filter:blur(2.2px) saturate(.75);padding:16%"><span class="chip" style="left:8px;top:8px;border-color:var(--line);color:var(--gray)">AI 초안</span></div>
+          <div class="L sheet" data-l="1"><span class="chip" style="left:8%;top:10%">“pastel macaron, soft light,</span><span class="chip" style="left:8%;top:21%">centered, golden ratio”▍</span></div>
+          <div class="L sheet" data-l="2"><img src="/atelier/assets/box_macaron.webp" alt="" style="padding:16%"><span class="chip" style="right:8px;bottom:8px">RETOUCH</span></div>
+          <div class="L sheet" data-l="3"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 8h14M4 8v14M96 8H82M96 8v14M4 92h14M4 92V78M96 92H82M96 92V78" stroke="#E4007F" stroke-width=".8" fill="none"/></svg><span class="chip" style="left:50%;bottom:4%;transform:translateX(-50%)">DRAFT 01</span></div>
+        </div>
+        <p class="stage-cap" data-idle="스크롤하면 한 겹씩 보여드려요">스크롤하면 한 겹씩 보여드려요</p>
+      </div>
+      <ol class="steps-s">
+        <li class="st" data-step="1"><span class="n">01</span><h3><span class="t">프롬프트 교정</span><em>Prompt</em></h3><p>원하는 구도와 느낌이 정확히 나오도록 프롬프트를 대신 다듬어 다시 생성해요.</p></li>
+        <li class="st" data-step="2"><span class="n">02</span><h3><span class="t">디테일 리터칭</span><em>Retouch</em></h3><p>찌그러진 글자, 안 맞는 좌우 대칭, 어색한 색을 디자이너가 직접 고쳐요.</p></li>
+        <li class="st" data-step="3"><span class="n">03</span><h3><span class="t">예쁜 초안 완성</span><em>Draft</em></h3><p>앞으로 계속 변형해서 쓸 브랜드의 기본 비주얼로 방향을 잡아 드려요.</p></li>
+      </ol>
+    </div>
   </section>
 
   <section class="sec reveal" aria-labelledby="wTitle">

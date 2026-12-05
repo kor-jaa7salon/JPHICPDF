@@ -1,4 +1,4 @@
-<!-- 2026-12-06: Logo 서비스 페이지 — 아틀리에 기준(벽은 웜 화이트, 작품은 배너)으로 리뉴얼. 문제 → 해결 → 작업 사례. 이전 디자인은 /universe/logo 에 보관. 작업 사례 사진은 logo/works/01.jpg… (1:1) -->
+<!-- 2026-12-06: Logo 서비스 페이지 — 아틀리에 기준(벽은 웜 화이트, 작품은 배너). 문제 → 해결(입체 레이어 무대) → 작업 사례. 이전 디자인은 /universe/logo. 작업 사례 사진: logo/works/01.jpg… (1:1) -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -38,13 +38,13 @@
   <section class="intro">
     <p class="eyebrow">JPHIC LOGO</p>
     <h1>화면에서만 예쁜 로고를,<br>어디든 쓰는<br>파일로.</h1>
-    <p class="lead">수작업 벡터 복원·배경 투명화·칼선 세팅으로<br>간판·인쇄·자수에 <b>바로 쓰는 로고 파일</b>을 만들어요.</p>
+    <p class="lead">수작업 벡터 복원·배경 투명화·칼선 세팅으로<br>간판·인쇄·자수에 <b class="hl">바로 쓰는 로고 파일</b>을 만들어요.</p>
   </section>
   <figure class="art-frame reveal"><div class="pic"><img src="/atelier/assets/cut_star.webp" alt="" decoding="async"><i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></div></figure>
 
   <section class="sec reveal" aria-labelledby="pTitle">
     <p class="room-no"><b>01</b> Problem <span>이런 고민이 있으셨죠</span></p>
-    <h2 id="pTitle">이미지는 예쁜데,<br>현장에서 쓸 수가 없어요.</h2>
+    <h2 id="pTitle">이미지는 예쁜데,<br>현장에서 <span class="hl">쓸 수가 없어요</span>.</h2>
     <ul class="quotes">
       <li><q>로고 뒤에 하얀 배경이 같이 뽑혀요.</q><span>옷이나 패키지에 인쇄하려는데 글씨만 떼어낼 수가 없대요.</span></li>
       <li><q>크게 뽑으니 계단처럼 깨져요.</q><span>휴대폰에선 선명했는데 현수막으로 출력하니 테두리가 모자이크처럼 보여요.</span></li>
@@ -52,29 +52,26 @@
     </ul>
   </section>
 
-  <section class="sec reveal" aria-labelledby="sTitle">
+  <section class="sec" aria-labelledby="sTitle">
     <p class="room-no"><b>02</b> Solution <span>제이픽은 이렇게 해결해요</span></p>
-    <h2 id="sTitle">점(픽셀)을<br>선(벡터)으로 다시 그립니다.</h2>
-    <figure class="reveal">
-      <div class="dia">
-        <div>
-          <svg viewBox="0 0 120 120" role="img" aria-label="작은 이미지를 그대로 확대해 계단처럼 보이는 원"><g fill="#CFCCC5"><rect x="40" y="10" width="40" height="10"/><rect x="25" y="20" width="70" height="10"/><rect x="15" y="30" width="90" height="15"/><rect x="10" y="45" width="100" height="30"/><rect x="15" y="75" width="90" height="15"/><rect x="25" y="90" width="70" height="10"/><rect x="40" y="100" width="40" height="10"/></g></svg>
-          <figcaption>픽셀 이미지 (JPG·PNG)</figcaption>
-        </div>
-        <span class="arr" aria-hidden="true">→</span>
-        <div>
-          <svg viewBox="0 0 120 120" role="img" aria-label="점과 선으로 다시 그린 벡터 원"><circle cx="60" cy="60" r="50" fill="none" stroke="#1B1B1B" stroke-width="1.5"/><g fill="#FFFFFF" stroke="#E4007F" stroke-width="1.5"><rect x="56" y="6" width="8" height="8"/><rect x="106" y="56" width="8" height="8"/><rect x="56" y="106" width="8" height="8"/><rect x="6" y="56" width="8" height="8"/></g></svg>
-          <figcaption>벡터 파일 (AI·SVG)</figcaption>
-        </div>
-      </div>
-      <p class="fine">이해를 돕는 도식이며 실제 작업 결과물이 아닙니다.</p>
-    </figure>
+    <h2 id="sTitle">점(픽셀)을<br><span class="hl">선(벡터)</span>으로 다시 그립니다.</h2>
     <p class="fine">AI·SVG·투명 PNG까지 바로 쓰는 파일 묶음으로 전달해요.</p>
-    <ol class="mlist">
-      <li><span class="n">01</span><b>수동 펜툴 벡터 복원<em>Tracing</em></b><span>자동 변환기 대신 디자이너가 직접 선과 면을 새로 그려, 확대해도 깨지지 않는 원본을 만들어요.</span></li>
-      <li><span class="n">02</span><b>배경 투명화<em>Cutout</em></b><span>로고 주변 배경을 깔끔하게 지워 어떤 색 위에 올려도 자연스럽게 분리해요.</span></li>
-      <li><span class="n">03</span><b>대형 분할·간판 칼선<em>Path</em></b><span>전시월 원장 규격에 맞춰 나누고, 입체 간판(스카시)용 외곽 칼선을 따로 세팅해요.</span></li>
-    </ol>
+    <div class="solve">
+      <div class="stage " data-gap="0.3" style="--ar:1">
+        <div class="stack">
+          <div class="L ground" data-l="0"><svg style="inset:14%;width:72%;height:72%" viewBox="0 0 120 120"><g fill="#CFCCC5"><rect x="40" y="10" width="40" height="10"/><rect x="25" y="20" width="70" height="10"/><rect x="15" y="30" width="90" height="15"/><rect x="10" y="45" width="100" height="30"/><rect x="15" y="75" width="90" height="15"/><rect x="25" y="90" width="70" height="10"/><rect x="40" y="100" width="40" height="10"/></g></svg><span class="chip" style="left:8px;top:8px;border-color:var(--line);color:var(--gray)">JPG</span></div>
+          <div class="L sheet" data-l="1"><svg viewBox="0 0 120 120" style="inset:14%;width:72%;height:72%"><circle cx="60" cy="60" r="50" fill="none" stroke="#1B1B1B" stroke-width="1.6"/><g fill="#fff" stroke="#E4007F" stroke-width="1.5"><rect x="56" y="6" width="8" height="8"/><rect x="106" y="56" width="8" height="8"/><rect x="56" y="106" width="8" height="8"/><rect x="6" y="56" width="8" height="8"/></g></svg><span class="chip" style="right:8px;top:8px">VECTOR</span></div>
+          <div class="L sheet" data-l="2"><span class="checker" style="opacity:.85"></span><svg viewBox="0 0 120 120" style="inset:14%;width:72%;height:72%"><circle cx="60" cy="60" r="50" fill="#1B1B1B"/></svg><span class="chip" style="left:8px;bottom:8px">PNG 투명</span></div>
+          <div class="L sheet" data-l="3"><svg viewBox="0 0 120 120" style="inset:14%;width:72%;height:72%"><circle cx="60" cy="60" r="57" fill="none" stroke="#E4007F" stroke-width="1.4" stroke-dasharray="5 4"/></svg><span class="chip" style="right:8px;bottom:8px">칼선 PATH</span></div>
+        </div>
+        <p class="stage-cap" data-idle="스크롤하면 한 겹씩 보여드려요">스크롤하면 한 겹씩 보여드려요</p>
+      </div>
+      <ol class="steps-s">
+        <li class="st" data-step="1"><span class="n">01</span><h3><span class="t">수동 펜툴 벡터 복원</span><em>Tracing</em></h3><p>자동 변환기 대신 디자이너가 직접 선과 면을 새로 그려, 확대해도 깨지지 않는 원본을 만들어요.</p></li>
+        <li class="st" data-step="2"><span class="n">02</span><h3><span class="t">배경 투명화</span><em>Cutout</em></h3><p>로고 주변 배경을 깔끔하게 지워 어떤 색 위에 올려도 자연스럽게 분리해요.</p></li>
+        <li class="st" data-step="3"><span class="n">03</span><h3><span class="t">대형 분할·간판 칼선</span><em>Path</em></h3><p>전시월 원장 규격에 맞춰 나누고, 입체 간판(스카시)용 외곽 칼선을 따로 세팅해요.</p></li>
+      </ol>
+    </div>
   </section>
 
   <section class="sec reveal" aria-labelledby="wTitle">

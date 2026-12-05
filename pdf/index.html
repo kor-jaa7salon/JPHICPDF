@@ -1,4 +1,4 @@
-<!-- 2026-12-06: PDF 서비스 페이지 — 아틀리에 기준(벽은 웜 화이트, 작품은 배너)으로 리뉴얼. 문제 → 해결 → 작업 사례. 이전 디자인은 /universe/pdf 에 보관. 작업 사례 사진은 pdf/works/01.jpg… (4:3) -->
+<!-- 2026-12-06: PDF 서비스 페이지 — 아틀리에 기준(벽은 웜 화이트, 작품은 배너). 문제 → 해결(입체 레이어 무대) → 작업 사례. 이전 디자인은 /universe/pdf. 작업 사례 사진: pdf/works/01.jpg… (4:3) -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -38,13 +38,13 @@
   <section class="intro">
     <p class="eyebrow">JPHIC PDF</p>
     <h1>워딩만 주시면,<br>발주 파일까지.</h1>
-    <p class="lead">전시 백월·배너·등신대·포토존·POP·명찰을<br><b>인쇄소에 바로 넘기는 파일</b>로 세팅해요.</p>
+    <p class="lead">전시 백월·배너·등신대·포토존·POP·명찰을<br><b class="hl">인쇄소에 바로 넘기는 파일</b>로 세팅해요.</p>
   </section>
   <figure class="art-frame reveal"><div class="pic"><img src="/atelier/assets/cut_cake.webp" alt="" decoding="async"><i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></div></figure>
 
   <section class="sec reveal" aria-labelledby="pTitle">
     <p class="room-no"><b>01</b> Problem <span>이런 고민이 있으셨죠</span></p>
-    <h2 id="pTitle">디자인은 끝났는데,<br>발주가 막혀요.</h2>
+    <h2 id="pTitle">디자인은 끝났는데,<br><span class="hl">발주가 막혀요</span>.</h2>
     <ul class="quotes">
       <li><q>인쇄소에서 파일이 반려됐어요.</q><span>재단 여유(블리드), 인쇄용 색상(CMYK), 해상도가 맞지 않는대요.</span></li>
       <li><q>전시장 규격에 맞게 나눠야 한대요.</q><span>백월 패널 크기와 이음선 위치를 어떻게 잡아야 할지 모르겠어요.</span></li>
@@ -52,14 +52,25 @@
     </ul>
   </section>
 
-  <section class="sec reveal" aria-labelledby="sTitle">
+  <section class="sec" aria-labelledby="sTitle">
     <p class="room-no"><b>02</b> Solution <span>제이픽은 이렇게 해결해요</span></p>
-    <h2 id="sTitle">현장에 맞춘<br>인쇄 파일로.</h2>
-    <ol class="mlist">
-      <li><span class="n">01</span><b>인쇄 세팅<em>Bleed · CMYK</em></b><span>블리드·재단선·CMYK·해상도를 인쇄소 사양에 맞춰 세팅해 반려 없이 넘겨요.</span></li>
-      <li><span class="n">02</span><b>현장 규격 맞춤<em>Panel</em></b><span>백월·포토존·현수막을 설치 규격에 맞게 나누고, 설치 모습을 미리 시뮬레이션해 확인해요.</span></li>
-      <li><span class="n">03</span><b>명단 자동 치환<em>Data</em></b><span>엑셀 명단으로 명찰·사원증·네임택을 한 번에 만들어 대량으로 전달해요.</span></li>
-    </ol>
+    <h2 id="sTitle">현장에 맞춘<br><span class="hl">인쇄 파일</span>로.</h2>
+    <div class="solve">
+      <div class="stage " data-gap="0.3" style="--ar:1">
+        <div class="stack">
+          <div class="L ground" data-l="0"><img src="/atelier/assets/cut_cake.webp" alt="" style="padding:14%"></div>
+          <div class="L sheet" data-l="1"><span style="position:absolute;inset:6%;border:1px dashed #E4007F"></span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 8h14M4 8v14M96 8H82M96 8v14M4 92h14M4 92V78M96 92H82M96 92V78" stroke="#E4007F" stroke-width=".8" fill="none"/></svg><span class="chip" style="left:8px;top:8px">BLEED 3mm · CMYK</span></div>
+          <div class="L sheet" data-l="2"><span class="panels"><i data-n="PANEL 1"></i><i data-n="2"></i><i data-n="3"></i></span></div>
+          <div class="L sheet" data-l="3"><span class="tags"><span>NAME <b>001</b></span><span>NAME <b>002</b></span><span>NAME <b>003</b></span><span>… <b>100</b></span></span></div>
+        </div>
+        <p class="stage-cap" data-idle="스크롤하면 한 겹씩 보여드려요">스크롤하면 한 겹씩 보여드려요</p>
+      </div>
+      <ol class="steps-s">
+        <li class="st" data-step="1"><span class="n">01</span><h3><span class="t">인쇄 세팅</span><em>Bleed · CMYK</em></h3><p>블리드·재단선·CMYK·해상도를 인쇄소 사양에 맞춰 세팅해 반려 없이 넘겨요.</p></li>
+        <li class="st" data-step="2"><span class="n">02</span><h3><span class="t">현장 규격 맞춤</span><em>Panel</em></h3><p>백월·포토존·현수막을 설치 규격에 맞게 나누고, 설치 모습을 미리 시뮬레이션해 확인해요.</p></li>
+        <li class="st" data-step="3"><span class="n">03</span><h3><span class="t">명단 자동 치환</span><em>Data</em></h3><p>엑셀 명단으로 명찰·사원증·네임택을 한 번에 만들어 대량으로 전달해요.</p></li>
+      </ol>
+    </div>
   </section>
 
   <section class="sec reveal" aria-labelledby="wTitle">

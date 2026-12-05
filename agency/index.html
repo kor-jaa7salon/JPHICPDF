@@ -1,4 +1,4 @@
-<!-- 2026-12-06: Agency 서비스 페이지 — 아틀리에 기준(벽은 웜 화이트, 작품은 배너)으로 리뉴얼. 문제 → 해결 → 작업 사례. 이전 디자인은 /universe/agency 에 보관. 작업 사례 사진은 agency/works/01.jpg… (4:5) -->
+<!-- 2026-12-06: Agency 서비스 페이지 — 아틀리에 기준(벽은 웜 화이트, 작품은 배너). 문제 → 해결(입체 레이어 무대) → 작업 사례. 이전 디자인은 /universe/agency. 작업 사례 사진: agency/works/01.jpg… (4:5) -->
 <!doctype html>
 <html lang="ko">
 <head>
@@ -38,13 +38,13 @@
   <section class="intro">
     <p class="eyebrow">JPHIC AGENCY</p>
     <h1>디자이너 채용 대신,<br>필요할 때 제이픽.</h1>
-    <p class="lead">포스터 하나를 모든 플랫폼 크기로,<br>시즌 프로모션과 <b>브랜드 가이드</b>까지 전담해요.</p>
+    <p class="lead">포스터 하나를 모든 플랫폼 크기로,<br>시즌 프로모션과 <b class="hl">브랜드 가이드</b>까지 전담해요.</p>
   </section>
   <figure class="art-frame reveal"><div class="pic"><img src="/atelier/assets/box_donut.webp" alt="" decoding="async"><i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></div></figure>
 
   <section class="sec reveal" aria-labelledby="pTitle">
     <p class="room-no"><b>01</b> Problem <span>이런 고민이 있으셨죠</span></p>
-    <h2 id="pTitle">만들어 둔 디자인,<br>계속 쓰기가 어려워요.</h2>
+    <h2 id="pTitle">만들어 둔 디자인,<br><span class="hl">계속 쓰기가</span> 어려워요.</h2>
     <ul class="quotes">
       <li><q>디자이너를 뽑기엔 부담돼요.</q><span>매일 일이 있는 것도 아닌데 인건비와 고정비가 너무 커요.</span></li>
       <li><q>외주 줄 때마다 처음부터 설명해요.</q><span>우리 브랜드 색·글꼴·톤을 매번 다시 알려주는 게 일이에요.</span></li>
@@ -52,14 +52,25 @@
     </ul>
   </section>
 
-  <section class="sec reveal" aria-labelledby="sTitle">
+  <section class="sec" aria-labelledby="sTitle">
     <p class="room-no"><b>02</b> Solution <span>제이픽은 이렇게 해결해요</span></p>
-    <h2 id="sTitle">한 번 만든 자산을<br>계속 쓰도록.</h2>
-    <ol class="mlist">
-      <li><span class="n">01</span><b>플랫폼 리사이징<em>Resize</em></b><span>키비주얼 하나를 인스타·블로그·카카오·상세페이지 규격에 맞춰 깨짐 없이 다시 배치해요.</span></li>
-      <li><span class="n">02</span><b>프로모션 운영<em>Season</em></b><span>시즌 이벤트 배너·상세페이지·SNS 이미지를 브랜드 톤에 맞춰 빠르게 만들어요.</span></li>
-      <li><span class="n">03</span><b>브랜드 가이드 정립<em>Guide</em></b><span>로고 사용 규정·지정 글꼴·색상값을 정리해 어디에 써도 흔들리지 않게 해요.</span></li>
-    </ol>
+    <h2 id="sTitle">한 번 만든 자산을<br><span class="hl">계속 쓰도록</span>.</h2>
+    <div class="solve">
+      <div class="stage " data-gap="0.3" style="--ar:1">
+        <div class="stack">
+          <div class="L ground" data-l="0"><img src="/atelier/assets/box_donut.webp" alt="" style="padding:16%"></div>
+          <div class="L sheet" data-l="1"><span style="position:absolute;left:8%;top:8%;width:34%;height:60%;border:1px solid #E4007F"></span><span class="chip" style="left:8%;top:70%">9:16</span><span style="position:absolute;right:6%;top:12%;width:46%;height:26%;border:1px solid #E4007F"></span><span class="chip" style="right:6%;top:40%">16:9</span><span style="position:absolute;right:10%;bottom:10%;width:30%;height:30%;border:1px solid #E4007F"></span><span class="chip" style="right:42%;bottom:10%">1:1</span></div>
+          <div class="L sheet" data-l="2"><span class="tags" style="inset:22% 18%"><span>SUMMER <b>SALE</b></span><span>WINTER <b>EVENT</b></span><span>NEW <b>OPEN</b></span></span></div>
+          <div class="L sheet" data-l="3" style="background:rgba(255,255,255,.9)"><span class="guide-aa">Aa<small>BRAND FONT · COLOR</small></span><span class="swatch"><i style="background:#F2C14E"></i><i style="background:#E4007F"></i><i style="background:#1B1B1B"></i><i style="background:#F5F4F0"></i></span></div>
+        </div>
+        <p class="stage-cap" data-idle="스크롤하면 한 겹씩 보여드려요">스크롤하면 한 겹씩 보여드려요</p>
+      </div>
+      <ol class="steps-s">
+        <li class="st" data-step="1"><span class="n">01</span><h3><span class="t">플랫폼 리사이징</span><em>Resize</em></h3><p>키비주얼 하나를 인스타·블로그·카카오·상세페이지 규격에 맞춰 깨짐 없이 다시 배치해요.</p></li>
+        <li class="st" data-step="2"><span class="n">02</span><h3><span class="t">프로모션 운영</span><em>Season</em></h3><p>시즌 이벤트 배너·상세페이지·SNS 이미지를 브랜드 톤에 맞춰 빠르게 만들어요.</p></li>
+        <li class="st" data-step="3"><span class="n">03</span><h3><span class="t">브랜드 가이드 정립</span><em>Guide</em></h3><p>로고 사용 규정·지정 글꼴·색상값을 정리해 어디에 써도 흔들리지 않게 해요.</p></li>
+      </ol>
+    </div>
   </section>
 
   <section class="sec reveal" aria-labelledby="wTitle">
