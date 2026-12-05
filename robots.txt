@@ -15,7 +15,7 @@ User-agent: Google-Extended
 User-agent: Applebot
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /home-draft
+Disallow: /universe
 Disallow: /tokyo
 Disallow: /wordsec
 Disallow: /postpay
@@ -26,7 +26,7 @@ Disallow: /tools/
 
 User-agent: *
 Allow: /
-Disallow: /home-draft
+Disallow: /universe
 Disallow: /tokyo
 Disallow: /wordsec
 Disallow: /postpay

@@ -1,0 +1,61 @@
+/* 2026-12-06: 서비스 카테고리 페이지(/core /logo /pdf /motion /agency) 공용 — 아틀리에 기준(벽은 웜 화이트, 작품은 배너) 위에 문제 → 해결 → 작업 사례 구조. atelier.css 다음에 불러옴. */
+.intro{padding:12vh var(--pad) 6vh}
+.intro .eyebrow{font-size:12px;letter-spacing:.24em;color:var(--m100);margin:0 0 22px}
+
+/* 작품 액자(재단선) */
+.art-frame{position:relative;margin:0 auto;width:min(64%,360px)}
+.art-frame .pic{position:relative;aspect-ratio:1;background:#fff}
+.art-frame.tall{width:min(52%,300px)}
+.art-frame.tall .pic{aspect-ratio:9/16;background:#E8E6E0}
+.art-frame img,.art-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12%}
+.art-frame.tall img,.art-frame.tall video{object-fit:cover;padding:0}
+
+.sec{margin-top:var(--gap-room);padding:0 var(--pad)}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,6.4vw,40px);line-height:1.4;letter-spacing:-.02em;margin:0 0 18px}
+.sec .body{font-size:16px;line-height:1.9;color:#3a3a3a;margin:0 0 8px}
+.fine{font-size:11px;color:var(--gray);letter-spacing:.02em;line-height:1.7;margin:12px 0 0}
+
+/* 문제: 고객의 말(세리프 인용) */
+.quotes{list-style:none;margin:36px 0 0;padding:0}
+.quotes li{padding:22px 0;border-top:1px solid var(--line)}
+.quotes li:last-child{border-bottom:1px solid var(--line)}
+.quotes q{display:block;font-family:var(--serif);font-size:19px;line-height:1.6;letter-spacing:-.01em;quotes:"“" "”"}
+.quotes span{display:block;margin-top:8px;font-size:14px;line-height:1.75;color:#3a3a3a}
+
+/* 해결: 번호 목록 */
+.mlist{list-style:none;margin:36px 0 0;padding:0}
+.mlist li{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:18px 0;border-top:1px solid var(--line)}
+.mlist li:last-child{border-bottom:1px solid var(--line)}
+.mlist .n{color:var(--m100);font-weight:600;font-size:15px;grid-row:span 2}
+.mlist b{font-weight:600;font-size:15px}
+.mlist b em{font-style:normal;font-size:11px;color:var(--gray);letter-spacing:.08em;margin-left:6px;font-weight:400}
+.mlist span{font-size:14px;line-height:1.75;color:#3a3a3a}
+
+/* 픽셀 → 벡터 도식 */
+.dia{display:grid;grid-template-columns:1fr 28px 1fr;align-items:center;gap:8px;padding:28px 18px;background:#fff;border:1px solid var(--line);margin-top:32px}
+.dia svg{width:100%;max-width:150px;margin:0 auto;display:block}
+.dia figcaption{text-align:center;margin-top:12px}
+.dia .arr{color:var(--m100);text-align:center;font-size:18px}
+
+/* 작업 사례 갤러리: 사진이 없으면 자리 표시 */
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.works figure{margin:0}
+.works .ph{position:relative;aspect-ratio:var(--r,1);background:#E8E6E0;overflow:hidden}
+.works .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.works .ph .lab{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:11px;letter-spacing:.08em;color:var(--gray);line-height:1.8}
+.works .ph .lab b{display:block;color:var(--m100);font-weight:600;font-size:13px}
+.works .ph.on .lab{display:none}
+.works figcaption{margin-top:8px}
+@media(min-width:760px){.works{grid-template-columns:repeat(3,minmax(0,1fr))}.works.tall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 맺음: 링크만 (상담창 없음) */
+.end{margin-top:var(--gap-room);padding:0 var(--pad);text-align:left}
+.end p{font-family:var(--serif);font-size:clamp(20px,5vw,26px);line-height:1.6;margin:0 0 22px}
+.end .links{display:flex;flex-wrap:wrap;gap:12px 22px;font-family:var(--sans);font-size:15px}
+.end .links a{padding-bottom:3px;border-bottom:1px solid currentColor}
+.end .links .go{color:var(--m100);font-weight:600}
+
+.foot{margin-top:120px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:0 0 14px;font-size:12px;letter-spacing:.06em}
+.foot-links a{border-bottom:1px solid var(--line);padding-bottom:1px}
+.foot-links a[aria-current]{color:var(--m100);border-color:var(--m100)}
