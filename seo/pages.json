@@ -51,7 +51,7 @@
     {"path": "/invoice", "file": "invoice/index.html", "priority": "0.6",
      "desc": "제이픽 JPHIC 디자인 작업 의뢰와 예상견적 — 작업 종류와 크기를 고르면 예상 금액을 확인하고 바로 의뢰할 수 있습니다."}
   ],
-  "noindex_left_as_is": ["/new", "/jp", "/postpay"],
+  "noindex_left_as_is": ["/new", "/jp", "/postpay", "/home-draft"],
   "unlisted": ["/invoice_MrVector", "/report_MrVector"],
-  "robots_disallow": ["/tokyo", "/wordsec", "/postpay", "/index%20260521", "/CLAUDE.md", "/seo/", "/tools/"]
+  "robots_disallow": ["/home-draft", "/tokyo", "/wordsec", "/postpay", "/index%20260521", "/CLAUDE.md", "/seo/", "/tools/"]
 }

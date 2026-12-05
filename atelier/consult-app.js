@@ -1,6 +1,6 @@
 // 2026-11-20: /atelier 디자인 의뢰서(상담창) — /new/app.js(v0.9)와 같은 흐름·같은 구글시트 저장 형식. 엔진은 /new/consult-engine.js, 설정은 /new/config.js를 그대로 씀.
 // 흐름: ① 이름(닉네임)·연락처·동의 → ② 품목 선택 → ③ 단계별 질문(칸에는 요약값만) → ④ '의뢰 접수하기'
-// 저장: 이름·연락처를 남긴 경우에만 구글시트에. source:'/atelier'를 붙여 어디서 들어온 의뢰인지 구분.
+// 저장: 이름·연락처를 남긴 경우에만 구글시트에. source:'/atelier'를 붙여 어디서 들어온 의뢰인지 구분. (2026-12-06: <body data-source>가 있으면 그 값 — 홈은 '/')
 // 파일 보내기: 카카오톡 오픈채팅 · 이메일(jphic_cloud@naver.com) · 구글드라이브 공유 링크
 (function(){
 'use strict';
@@ -98,7 +98,7 @@ function submitOrder(){if(submitted)return;
 $('confirmBtn').addEventListener('click',submitOrder);$('submitOrder').addEventListener('click',submitOrder);
 
 /* スプレッドシート保存: 順番(seq)で古い保存が新しい保存を上書きしないようにし、失敗したら 2・5・10・30秒後に再送 */
-function payload(status){const sm=E.summary(state);return {requestId:state.requestId,seq:++seq,status,source:'/atelier',contact:{name:contact.name,contact:contact.contact,company:contact.company},consent:true,website:contact.website||'',items:sm.items,inquiries:sm.inquiries,missing:sm.missing}}
+function payload(status){const sm=E.summary(state);return {requestId:state.requestId,seq:++seq,status,source:(document.body.dataset.source||'/atelier'),contact:{name:contact.name,contact:contact.contact,company:contact.company},consent:true,website:contact.website||'',items:sm.items,inquiries:sm.inquiries,missing:sm.missing}}
 function queueSave(){if(mode!=='named'||!C.intakeEndpoint)return;dirty=true;clearTimeout(timer);timer=setTimeout(()=>syncNow(submitted?'접수완료':'작성중'),800)}
 function note(text,kind){syncNote.hidden=!text;syncNote.textContent=text;syncNote.className='sync-note'+(kind?' '+kind:'')}
 async function syncNow(status){if(mode!=='named'||!C.intakeEndpoint)return;if(inflight){dirty=true;return}inflight=true;dirty=false;clearTimeout(timer);
