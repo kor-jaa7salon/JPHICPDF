@@ -1,0 +1,22 @@
+# jphic.co.kr 저장소 규칙
+
+정적 HTML 사이트. GitHub `kor-jaa7salon/JPHICPDF` main에 올리면 Vercel이 바로 배포한다. 대표는 비개발자라 코드 설명보다 결과를 짧게 알린다.
+
+## 검색·AI 노출(SEO) — 2026-12-06 세팅 완료, 다시 만들지 말 것
+
+- 원본은 `seo/pages.json` 하나. `tools/seo_apply.py`가 여기서 각 페이지 `<head>`의 `SEO:BEGIN~END` 블록(canonical, og:url, 설명문, JSON-LD), `sitemap.xml`, `robots.txt`, `llms.txt`를 만든다.
+- 블록·sitemap·robots·llms.txt는 손으로 고치지 않는다. pages.json을 고치고 스크립트를 돌린다.
+- **"AI 검색 세팅 돼 있어?" 같은 확인 요청** → 새로 만들지 말고 `python3 tools/seo_apply.py --check`만 돌려서 결과를 알린다. "바뀔 것: 없음"이고 경고가 없으면 세팅이 그대로 살아 있는 것이다.
+- **페이지를 새로 만들거나 공개 여부가 바뀌면** 같은 커밋에서 처리한다.
+  - 공개 페이지 → `pages`에 한 줄 추가 (`path`, `file`, 필요하면 `service` 또는 `desc`)
+  - 비공개(개인용·테스트) → `robots_disallow` 또는 `noindex_left_as_is`
+  - 검색엔 안 띄우되 링크로만 보내는 페이지 → `unlisted`
+  - 그 뒤 `python3 tools/seo_apply.py` 실행 → `--check`가 통과하는지 확인 → 커밋
+- 페이지에 자체 JSON-LD가 있으면(예: /mov) 스크립트가 그대로 두고 canonical·og:url만 관리한다.
+- 회사 정보(서비스 목록·연락처·설명)를 바꾸려면 `pages.json`의 `org`만 고친다.
+- 대표 계정으로 해야 하는 일(코드로 못 함): 구글 서치콘솔·네이버 서치어드바이저·빙 웹마스터 도구에 사이트 등록 후 `https://jphic.co.kr/sitemap.xml` 제출.
+
+## 기타
+
+- HTML 파일은 CRLF 줄바꿈이 섞여 있다. 고칠 때 줄바꿈을 바꾸지 않는다(diff가 파일 전체로 커짐).
+- `index 260521.html`은 예전 홈 백업. 검색에서는 robots로 막아 두었다.
