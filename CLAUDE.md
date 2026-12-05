@@ -19,5 +19,7 @@
 
 ## 기타
 
+- 브랜드 영문 표기는 JPHIC. J-Pick·JPick·jpick으로 쓰지 않는다(페이지·코드·문구 모두). 이 주의 문구는 `pages.json` `org.spelling_note`로 llms.txt와 회사 정보 코드에 들어간다.
+
 - HTML 파일은 CRLF 줄바꿈이 섞여 있다. 고칠 때 줄바꿈을 바꾸지 않는다(diff가 파일 전체로 커짐).
 - `index 260521.html`은 예전 홈 백업. 검색에서는 robots로 막아 두었다.

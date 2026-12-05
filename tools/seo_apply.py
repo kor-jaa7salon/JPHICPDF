@@ -57,6 +57,7 @@ def org_node():
         "logo": absu(ORG["logo"]), "image": absu(ORG["image"]),
         "email": ORG["email"], "founder": {"@type": "Person", "name": ORG["founder"]},
         "description": ORG["description"], "areaServed": ORG["areaServed"],
+        **({"disambiguatingDescription": ORG["spelling_note"]} if ORG.get("spelling_note") else {}),
         "sameAs": ORG["sameAs"],
         "knowsAbout": [n for n, _ in ORG["services"]],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "JPHIC 서비스", "itemListElement": [
@@ -161,6 +162,7 @@ def main():
     write("robots.txt", r)
 
     L = [f"# {ORG['name']}", "", f"> {ORG['description']}", "",
+         *([f"> 표기 주의: {ORG['spelling_note']}", ""] if ORG.get("spelling_note") else []),
          f"- 홈페이지: {SITE}/", f"- 이메일: {ORG['email']}",
          f"- 상담: 카카오톡 오픈채팅 {ORG['sameAs'][0]}", "- 진행 방식: 상담 후 견적, 대행사 없이 대표 디자이너 직거래",
          "- 서비스 지역: 한국 전역(온라인 진행), 일본", "", "## 서비스", ""]
