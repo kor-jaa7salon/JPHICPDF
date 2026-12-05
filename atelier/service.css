@@ -87,7 +87,7 @@
 .st h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,5.6vw,30px);line-height:1.45;letter-spacing:-.01em;margin:10px 0 12px}
 .st h3 em{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--gray);margin-top:6px}
 .st p{font-size:16px;line-height:1.9;color:#3a3a3a;margin:0}
-.st.on h3 .t{background-image:linear-gradient(100deg,var(--ink) 0 41%,#E4007F 47%,#FFB3DA 50%,#E4007F 53%,var(--ink) 59% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hl .8s cubic-bezier(.3,0,.4,1) infinite}
+.st.on h3 .t{background-image:linear-gradient(100deg,var(--ink) 0 41%,#E4007F 47%,#FFB3DA 50%,#E4007F 53%,var(--ink) 59% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hl 2.5s cubic-bezier(.3,0,.4,1) infinite}
 @media (min-width:760px){
   .solve{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
   .stage{height:100vh;max-height:none;background:none}
