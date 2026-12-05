@@ -17,6 +17,13 @@
 - 구글·네이버·빙 소유권 확인 태그는 `pages.json`의 `verification`에 넣는다(홈에 자동 삽입). 지우면 확인이 풀리니 그대로 둔다. 구글은 2026-12-06 `https://jphic.co.kr/` URL 접두어 속성으로 등록, 네이버도 2026-12-06 태그 추가.
 - 대표 계정으로 해야 하는 일(코드로 못 함): 구글 서치콘솔(등록됨)·네이버 서치어드바이저(등록·사이트맵 제출됨)·빙 웹마스터 도구에 사이트 등록 후 `https://jphic.co.kr/sitemap.xml` 제출.
 
+## 서비스 페이지 (/core /logo /pdf /motion /agency /weare)
+
+- 2026-12-06 아틀리에 스타일로 리뉴얼. 이전 디자인은 /universe/<이름> (검색 제외).
+- HTML은 `tools/pages/gen2.py`(내용은 `gen_services.py`)가 만든다. 문구·레이어를 고칠 땐 생성기를 고치고 `python3 tools/pages/gen2.py` → `python3 tools/seo_apply.py` 순서로 돌린다.
+- 공용 스타일·동작: `atelier/service.css`, `atelier/service.js` (문제 프리즘, 해결 레이어 무대, 작업 사례 인쇄 등장, `.hl` 하이라이트).
+- 작업 사례 사진: `<페이지>/works/01.jpg`… 비율 core·logo 1:1, pdf 4:3, motion 9:16, agency 4:5.
+
 ## 기타
 
 - 브랜드 영문 표기는 JPHIC. J-Pick·JPick·jpick으로 쓰지 않는다(페이지·코드·문구 모두). 이 주의 문구는 `pages.json` `org.spelling_note`로 llms.txt와 회사 정보 코드에 들어간다.
