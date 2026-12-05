@@ -55,6 +55,29 @@
 .consult{margin-top:var(--gap-room)}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:0 0 14px;font-size:12px;letter-spacing:.06em}
 .foot-links a{border-bottom:1px solid var(--line);padding-bottom:1px}
+
+/* 전문 분야 · 제작 범위 (/new에서 가져옴, 아틀리에 기준으로) */
+.sec{margin-top:var(--gap-room);padding:0 var(--pad)}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,6.4vw,40px);line-height:1.4;letter-spacing:-.02em;margin:0 0 18px}
+.sec .body{font-size:16px;line-height:1.9;color:#3a3a3a;margin:0 0 36px}
+.fine{font-size:11px;color:var(--gray);letter-spacing:.02em;line-height:1.7;margin:12px 0 0}
+.dia{display:grid;grid-template-columns:1fr 28px 1fr;align-items:center;gap:8px;padding:28px 18px;background:#fff;border:1px solid var(--line)}
+.dia svg{width:100%;max-width:150px;margin:0 auto;display:block}
+.dia figcaption{text-align:center;margin-top:12px}
+.dia .arr{color:var(--m100);text-align:center;font-size:18px}
+.mlist,.rlist{list-style:none;margin:40px 0 0;padding:0}
+.mlist li,.rlist li{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:18px 0;border-top:1px solid var(--line)}
+.mlist li:last-child,.rlist li:last-child{border-bottom:1px solid var(--line)}
+.mlist .n,.rlist .n{color:var(--m100);font-weight:600;font-size:15px;grid-row:span 3}
+.mlist b,.rlist b{font-weight:600;font-size:15px}
+.mlist b em{font-style:normal;font-size:11px;color:var(--gray);letter-spacing:.08em;margin-left:6px;font-weight:400}
+.mlist span,.rlist span{font-size:14px;line-height:1.7;color:#3a3a3a}
+.rlist li{grid-template-columns:44px 1fr 28px}
+.rlist .n{grid-column:1;grid-row:1 / span 3}
+.rlist b{grid-row:1}.rlist span{grid-row:2}.rlist a{grid-row:3}
+.rlist svg{grid-column:3;grid-row:1 / span 2;width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;align-self:center}
+.rlist b,.rlist span,.rlist a{grid-column:2}
+.rlist a{justify-self:start;margin-top:6px;font-size:13px;color:var(--m100);border-bottom:1px solid currentColor;padding-bottom:1px}
 </style>
 </head>
 <body data-source="/">
@@ -77,6 +100,61 @@
       <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
     </div>
   </figure>
+
+  <!-- 전문 분야 -->
+  <section class="sec reveal" aria-labelledby="whyTitle">
+    <p class="room-no"><b>Expertise</b> 전문 분야</p>
+    <h2 id="whyTitle">크게 출력하면<br>왜 깨질까요?</h2>
+    <p class="body">화면에서 선명하던 이미지도 수 미터 크기로 출력하면 픽셀이 그대로 커져 계단처럼 보입니다. 출력 크기를 기준으로 이미지를 다시 정리해야 합니다.</p>
+    <figure class="dia-wrap">
+      <div class="dia">
+        <div>
+          <svg viewBox="0 0 120 120" role="img" aria-label="작은 이미지를 그대로 확대해 계단처럼 보이는 원">
+            <g fill="#CFCCC5">
+              <rect x="40" y="10" width="40" height="10"/><rect x="25" y="20" width="70" height="10"/>
+              <rect x="15" y="30" width="90" height="15"/><rect x="10" y="45" width="100" height="30"/>
+              <rect x="15" y="75" width="90" height="15"/><rect x="25" y="90" width="70" height="10"/>
+              <rect x="40" y="100" width="40" height="10"/>
+            </g>
+          </svg>
+          <figcaption>원본을 그대로 확대</figcaption>
+        </div>
+        <span class="arr" aria-hidden="true">→</span>
+        <div>
+          <svg viewBox="0 0 120 120" role="img" aria-label="출력 크기에 맞춰 매끄러운 선으로 다시 정리한 원">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#1B1B1B" stroke-width="1.5"/>
+            <g fill="#FFFFFF" stroke="#E4007F" stroke-width="1.5">
+              <rect x="56" y="6" width="8" height="8"/><rect x="106" y="56" width="8" height="8"/>
+              <rect x="56" y="106" width="8" height="8"/><rect x="6" y="56" width="8" height="8"/>
+            </g>
+          </svg>
+          <figcaption>출력 크기 기준으로 정리</figcaption>
+        </div>
+      </div>
+      <p class="fine">이해를 돕는 도식이며 실제 작업 결과물이 아닙니다.</p>
+    </figure>
+    <ol class="mlist">
+      <li><span class="n">01</span><b>보정<em>Retouch</em></b><span>출력 크기에 맞춰 해상도와 노이즈, 경계를 정리합니다.</span></li>
+      <li><span class="n">02</span><b>벡터화<em>Vector</em></b><span>로고·도형·글자를 선으로 다시 그려 크기 제약을 줄입니다.</span></li>
+      <li><span class="n">03</span><b>재제작<em>Tracing</em></b><span>원본 자료가 훼손되었거나 품질이 부족한 부분은 출력 크기에 맞춰 새로 그립니다.</span></li>
+    </ol>
+    <p class="fine">원본 상태에 따라 알맞은 방법과 결과가 달라지며, 완전한 복원을 보장하지는 않습니다.</p>
+  </section>
+
+  <!-- 제작 범위 -->
+  <section class="sec reveal" aria-labelledby="rangeTitle">
+    <p class="room-no"><b>Range</b> 제작 범위</p>
+    <h2 id="rangeTitle">한 장의 이미지에서<br>공간 전체까지.</h2>
+    <ol class="rlist">
+      <li><span class="n">01</span><b>포스터·키비주얼</b><span>행사와 캠페인의 얼굴이 되는 메인 비주얼</span><a href="/atelier#room1">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM8 8h8M8 12h5"/></svg></li>
+      <li><span class="n">02</span><b>타이틀 타이포그래픽</b><span>행사명·슬로건을 그래픽 글자로</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></li>
+      <li><span class="n">03</span><b>대형실사·배너·현수막</b><span>크게 출력해도 선명한 실사 출력물</span><a href="/pdf">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v10H3zM7 15v5M17 15v5"/></svg></li>
+      <li><span class="n">04</span><b>전시월·가벽·포토존</b><span>공간에 맞춘 벽면과 포토존 그래픽</span><a href="/atelier#room1">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 20V9l8 2v9"/></svg></li>
+      <li><span class="n">05</span><b>입체 등신대·스카시·칼선</b><span>모양대로 잘라 세우는 입체 제작물</span><a href="/atelier#room2">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM7 21v-6l-2-4h14l-2 4v6"/></svg></li>
+      <li><span class="n">06</span><b>전광판 LED용 이미지·영상</b><span>화면 비율에 맞춘 이미지와 모션</span><a href="/mov">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM10 8l4 2-4 2zM8 20h8"/></svg></li>
+      <li><span class="n">07</span><b>기업판촉물·굿즈</b><span>로고와 메시지를 담은 판촉물</span><a href="/atelier#room3">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8a3 3 0 0 1 6 0"/></svg></li>
+    </ol>
+  </section>
 
   <!-- 바로가기: 작품 보기 · 영상 제작 -->
   <section class="doors" aria-label="바로가기">
