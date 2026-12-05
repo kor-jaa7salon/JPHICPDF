@@ -42,9 +42,10 @@
 .works figure{margin:0}
 .works .ph{position:relative;aspect-ratio:var(--r,1);background:#E8E6E0;overflow:hidden}
 .works .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-.works .ph .lab{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:11px;letter-spacing:.08em;color:var(--gray);line-height:1.8}
+.works .ph .lab{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:11px;letter-spacing:.08em;color:var(--gray);line-height:1.8}
 .works .ph .lab b{display:block;color:var(--m100);font-weight:600;font-size:13px}
 .works .ph.on .lab{display:none}
+.works .ph .lab{pointer-events:none}
 .works figcaption{margin-top:8px}
 @media(min-width:760px){.works{grid-template-columns:repeat(3,minmax(0,1fr))}.works.tall{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
@@ -86,7 +87,7 @@
 .st h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,5.6vw,30px);line-height:1.45;letter-spacing:-.01em;margin:10px 0 12px}
 .st h3 em{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--gray);margin-top:6px}
 .st p{font-size:16px;line-height:1.9;color:#3a3a3a;margin:0}
-.st.on h3 .t{background-image:linear-gradient(100deg,var(--ink) 0 41%,#E4007F 47%,#FFB3DA 50%,#E4007F 53%,var(--ink) 59% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hl 4.2s cubic-bezier(.65,0,.35,1) infinite}
+.st.on h3 .t{background-image:linear-gradient(100deg,var(--ink) 0 41%,#E4007F 47%,#FFB3DA 50%,#E4007F 53%,var(--ink) 59% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hl .8s cubic-bezier(.3,0,.4,1) infinite}
 @media (min-width:760px){
   .solve{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
   .stage{height:100vh;max-height:none;background:none}
@@ -118,11 +119,39 @@
 .guide-aa{position:absolute;left:10%;top:12%;font-family:var(--serif);font-size:42px;line-height:1}
 .guide-aa small{display:block;font-family:var(--sans);font-size:10px;color:var(--gray);letter-spacing:.08em;margin-top:6px}
 
-/* 작업 사례: 가볍고 귀엽게 톡 등장 */
-.works figure{opacity:0;transform:translateY(16px) scale(.95) rotate(var(--tilt,0deg))}
-.works.pop figure{animation:pop .7s cubic-bezier(.34,1.5,.64,1) both;animation-delay:calc(var(--i,0) * 90ms)}
-@keyframes pop{0%{opacity:0;transform:translateY(16px) scale(.95) rotate(var(--tilt,0deg))}60%{opacity:1}100%{opacity:1;transform:none}}
-.works figure:hover .ph img{transform:scale(1.03)}
-.works .ph img{transition:transform .5s cubic-bezier(.65,0,.35,1)}
-@media (prefers-reduced-motion:reduce){.works figure{opacity:1;transform:none}.works.pop figure{animation:none}}
+/* 작업 사례: 재단선이 먼저 잡히고, 사진이 위에서부터 인쇄되듯 내려오며 등장 */
+.works figure{position:relative;opacity:0}
+.works .ph{overflow:visible}
+.works .ph .crop{width:10px;height:10px;opacity:0}
+.works .ph .crop.tl{left:-7px;top:-7px}.works .ph .crop.tr{right:-7px;top:-7px}.works .ph .crop.bl{left:-7px;bottom:-7px}.works .ph .crop.br{right:-7px;bottom:-7px}
+.works .ph .print{position:absolute;inset:0;clip-path:inset(0 0 100% 0);background:#E8E6E0}
+.works .ph.on .print{background:none}
+.works .ph .print img{transform:translateY(-8%)}
+.works.pop figure{animation:wf .2s ease-out both;animation-delay:calc(var(--i,0) * 110ms)}
+.works.pop .crop{animation:cropIn 1.3s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(var(--i,0) * 110ms)}
+.works.pop .print{animation:printDown .65s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(var(--i,0) * 110ms + .22s)}
+.works.pop .print img{animation:printImg .65s cubic-bezier(.65,0,.35,1) both;animation-delay:calc(var(--i,0) * 110ms + .22s)}
+.works.pop .ph{animation:settle .45s cubic-bezier(.34,1.5,.64,1) both;animation-delay:calc(var(--i,0) * 110ms + .82s)}
+@keyframes wf{from{opacity:0}to{opacity:1}}
+@keyframes cropIn{0%{opacity:0;transform:scale(1.8)}25%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
+@keyframes printDown{to{clip-path:inset(0 0 0 0)}}
+@keyframes printImg{to{transform:none}}
+@keyframes settle{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.works figure{opacity:1}.works .print{clip-path:none}.works.pop *,.works.pop figure{animation:none!important}.works .print img{transform:none}}
 .works .ph .chipcap{position:absolute;left:8px;top:8px;font-size:10px;letter-spacing:.06em;background:var(--wall);padding:2px 6px}
+
+/* ── 문제: 세 면짜리 프리즘이 돌며 고민을 하나씩 보여줌 ── */
+.prism{position:relative;width:min(44vw,220px);aspect-ratio:1;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.65,0,.35,1);transform:translateZ(calc(var(--tz,60px) * -1)) rotateX(-8deg) rotateY(-24deg)}
+.face{position:absolute;inset:0;background:#fff;outline:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;transition:outline-color .5s}
+.face.act{outline-color:var(--m100)}
+.face:nth-child(1){transform:rotateY(0deg) translateZ(var(--tz,60px))}
+.face:nth-child(2){transform:rotateY(120deg) translateZ(var(--tz,60px))}
+.face:nth-child(3){transform:rotateY(240deg) translateZ(var(--tz,60px))}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.face svg{position:absolute;inset:0;width:100%;height:100%}
+.face .chip{position:absolute;font-size:10px;letter-spacing:.06em;line-height:1.4;background:#fff;border:1px solid var(--m100);color:var(--m100);padding:3px 6px;white-space:nowrap}
+.face .x{position:absolute;right:8px;top:8px;color:var(--m100);font-size:18px;line-height:1}
+.face .word{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(24px,7vw,34px);color:var(--ink)}
+.st q{display:block;font-family:var(--serif);font-size:clamp(20px,5.2vw,26px);line-height:1.55;letter-spacing:-.01em;margin:10px 0 12px;quotes:"“" "”"}
+@media (min-width:760px){.prism{width:min(24vw,280px)}}
+@media (prefers-reduced-motion:reduce){.prism{transition:none}}

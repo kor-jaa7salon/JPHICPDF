@@ -9,15 +9,34 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 if(RM)document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause()});
 
+/* ── 글자 하이라이트: 화면에 들어오는 즉시 시작 ── */
+if(!RM){var ho=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('run',e.isIntersecting)})},{threshold:0});
+document.querySelectorAll('.hl').forEach(function(el){ho.observe(el)});}
+
 /* ── 입체 레이어 무대 ── */
 document.querySelectorAll('.solve').forEach(function(wrap){
   var stage=wrap.querySelector('.stage'),
       layers=[].slice.call(stage.querySelectorAll('.L')),
       steps=[].slice.call(wrap.querySelectorAll('.st')),
       cap=stage.querySelector('.stage-cap'),
-      stack=stage.querySelector('.stack'),
+      stack=stage.querySelector('.stack'),prism=stage.querySelector('.prism'),
+      faces=prism?[].slice.call(prism.querySelectorAll('.face')):[],
       first=+(stage.dataset.first||0);
+  function capUp(k){
+    if(cap){
+      var s=steps.filter(function(x){return +x.dataset.step===k})[0];
+      cap.innerHTML=s?'<b>'+s.querySelector('.n').textContent+'</b>'+s.querySelector('.t').textContent:(cap.dataset.idle||'');
+    }
+  }
   function set(k){
+    steps.forEach(function(s){s.classList.toggle('on',+s.dataset.step===k)});
+    if(prism){
+      prism.style.setProperty('--tz',(prism.offsetWidth*.2887)+'px');
+      var turn=Math.max(k,1)-1;
+      prism.style.transform='translateZ('+(-prism.offsetWidth*.2887)+'px) rotateX(-8deg) rotateY('+(k?-turn*120-16:-24)+'deg)';
+      faces.forEach(function(f,i){f.classList.toggle('act',k>0&&i===turn)});
+      capUp(k);return;
+    }
     var lifted=k>first,gap=stack.offsetWidth*(+stage.dataset.gap||.3);
     stage.classList.toggle('lifted',lifted);
     layers.forEach(function(L){
@@ -31,11 +50,7 @@ document.querySelectorAll('.solve').forEach(function(wrap){
         if(show&&(l===k||!lifted))v.play().catch(function(){});else v.pause();
       });
     });
-    steps.forEach(function(s){s.classList.toggle('on',+s.dataset.step===k)});
-    if(cap){
-      var s=steps.filter(function(x){return +x.dataset.step===k})[0];
-      cap.innerHTML=s?'<b>'+s.querySelector('.n').textContent+'</b>'+s.querySelector('.t').textContent:(cap.dataset.idle||'');
-    }
+    capUp(k);
   }
   set(first);
   var so=new IntersectionObserver(function(es){
@@ -63,7 +78,7 @@ document.querySelectorAll('.works').forEach(function(g){
       var no=(i<10?'0':'')+i,f=document.createElement('figure'),ph=document.createElement('div');
       ph.className='ph';ph.innerHTML='<span class="lab"><b>'+no+'</b>'+ratio+'<br>사진 자리</span>';
       var img=new Image();img.alt=caps[i-1]||'작업 사례 '+no;img.loading='lazy';img.decoding='async';
-      img.onload=function(){this.parentNode.classList.add('on')};
+      img.onload=function(){this.closest('.ph').classList.add('on')};
       img.onerror=function(){this.remove()};
       ph.appendChild(img);img.src=dir+'/'+no+'.jpg';f.appendChild(ph);
       if(caps[i-1]){var c=document.createElement('figcaption');c.textContent=caps[i-1];f.appendChild(c)}
@@ -71,8 +86,11 @@ document.querySelectorAll('.works').forEach(function(g){
     }
   }
   [].forEach.call(g.querySelectorAll('figure'),function(f,i){
-    f.style.setProperty('--i',i);f.style.setProperty('--tilt',(i%2?1.2:-1.2)+'deg');
-    var im=f.querySelector('img');if(im){im.style.cursor='zoom-in';im.addEventListener('click',zoom)}
+    f.style.setProperty('--i',i);
+    var ph=f.querySelector('.ph'),im=ph.querySelector('img');
+    var pr=document.createElement('div');pr.className='print';ph.appendChild(pr);
+    if(im){pr.appendChild(im);im.style.cursor='zoom-in';im.addEventListener('click',zoom)}
+    ['tl','tr','bl','br'].forEach(function(c){var x=document.createElement('i');x.className='crop '+c;ph.appendChild(x)});
   });
   po.observe(g);
 });

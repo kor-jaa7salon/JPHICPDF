@@ -42,14 +42,24 @@
   </section>
   <figure class="art-frame reveal"><div class="pic"><img src="/atelier/assets/cut_star.webp" alt="" decoding="async"><i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></div></figure>
 
-  <section class="sec reveal" aria-labelledby="pTitle">
+  <section class="sec" aria-labelledby="pTitle">
     <p class="room-no"><b>01</b> Problem <span>이런 고민이 있으셨죠</span></p>
     <h2 id="pTitle">이미지는 예쁜데,<br>현장에서 <span class="hl">쓸 수가 없어요</span>.</h2>
-    <ul class="quotes">
-      <li><q>로고 뒤에 하얀 배경이 같이 뽑혀요.</q><span>옷이나 패키지에 인쇄하려는데 글씨만 떼어낼 수가 없대요.</span></li>
-      <li><q>크게 뽑으니 계단처럼 깨져요.</q><span>휴대폰에선 선명했는데 현수막으로 출력하니 테두리가 모자이크처럼 보여요.</span></li>
-      <li><q>간판집에서 AI 원본 파일을 달래요.</q><span>무료 사이트에서 변환했더니 선이 울퉁불퉁하고 색이 다 뭉개졌어요.</span></li>
-    </ul>
+    <div class="solve">
+      <div class="stage" data-first="0">
+        <div class="prism">
+          <div class="face"><span style="position:absolute;inset:0;background:#D9C3A0"></span><span style="position:absolute;inset:22%;background:#fff"></span><svg viewBox="0 0 120 120" style="inset:30%;width:40%;height:40%;left:30%;top:30%"><circle cx="60" cy="60" r="50" fill="#1B1B1B"/></svg><span class="x">✕</span><span class="chip" style="left:8px;bottom:8px">흰 배경</span></div>
+          <div class="face"><svg style="transform:scale(1.7) translate(16%,16%)" viewBox="0 0 120 120"><g fill="#CFCCC5"><rect x="40" y="10" width="40" height="10"/><rect x="25" y="20" width="70" height="10"/><rect x="15" y="30" width="90" height="15"/><rect x="10" y="45" width="100" height="30"/><rect x="15" y="75" width="90" height="15"/><rect x="25" y="90" width="70" height="10"/><rect x="40" y="100" width="40" height="10"/></g></svg><span class="x">✕</span><span class="chip" style="left:8px;bottom:8px">계단 현상</span></div>
+          <div class="face"><svg viewBox="0 0 120 120" style="inset:14%;width:72%;height:72%;left:14%;top:14%"><path d="M60 10 L72 13 L80 20 L93 24 L99 36 L110 47 L106 60 L111 72 L101 84 L96 97 L82 101 L71 110 L60 105 L46 110 L37 99 L22 96 L18 83 L9 72 L14 59 L8 46 L19 36 L24 22 L38 19 L47 11 Z" fill="none" stroke="#1B1B1B" stroke-width="1.6"/></svg><span class="x">✕</span><span class="chip" style="left:8px;bottom:8px">자동 변환</span></div>
+        </div>
+        <p class="stage-cap" data-idle="스크롤하면 하나씩 돌아가요">스크롤하면 하나씩 돌아가요</p>
+      </div>
+      <ol class="steps-s">
+        <li class="st" data-step="1"><span class="n">1-1</span><q class="t">로고 뒤에 하얀 배경이 같이 뽑혀요.</q><p>옷이나 패키지에 인쇄하려는데 글씨만 떼어낼 수가 없대요.</p></li>
+        <li class="st" data-step="2"><span class="n">1-2</span><q class="t">크게 뽑으니 계단처럼 깨져요.</q><p>휴대폰에선 선명했는데 현수막으로 출력하니 테두리가 모자이크처럼 보여요.</p></li>
+        <li class="st" data-step="3"><span class="n">1-3</span><q class="t">간판집에서 AI 원본 파일을 달래요.</q><p>무료 사이트에서 변환했더니 선이 울퉁불퉁하고 색이 다 뭉개졌어요.</p></li>
+      </ol>
+    </div>
   </section>
 
   <section class="sec" aria-labelledby="sTitle">
@@ -67,9 +77,9 @@
         <p class="stage-cap" data-idle="스크롤하면 한 겹씩 보여드려요">스크롤하면 한 겹씩 보여드려요</p>
       </div>
       <ol class="steps-s">
-        <li class="st" data-step="1"><span class="n">01</span><h3><span class="t">수동 펜툴 벡터 복원</span><em>Tracing</em></h3><p>자동 변환기 대신 디자이너가 직접 선과 면을 새로 그려, 확대해도 깨지지 않는 원본을 만들어요.</p></li>
-        <li class="st" data-step="2"><span class="n">02</span><h3><span class="t">배경 투명화</span><em>Cutout</em></h3><p>로고 주변 배경을 깔끔하게 지워 어떤 색 위에 올려도 자연스럽게 분리해요.</p></li>
-        <li class="st" data-step="3"><span class="n">03</span><h3><span class="t">대형 분할·간판 칼선</span><em>Path</em></h3><p>전시월 원장 규격에 맞춰 나누고, 입체 간판(스카시)용 외곽 칼선을 따로 세팅해요.</p></li>
+        <li class="st" data-step="1"><span class="n">2-1</span><h3><span class="t">수동 펜툴 벡터 복원</span><em>Tracing</em></h3><p>자동 변환기 대신 디자이너가 직접 선과 면을 새로 그려, 확대해도 깨지지 않는 원본을 만들어요.</p></li>
+        <li class="st" data-step="2"><span class="n">2-2</span><h3><span class="t">배경 투명화</span><em>Cutout</em></h3><p>로고 주변 배경을 깔끔하게 지워 어떤 색 위에 올려도 자연스럽게 분리해요.</p></li>
+        <li class="st" data-step="3"><span class="n">2-3</span><h3><span class="t">대형 분할·간판 칼선</span><em>Path</em></h3><p>전시월 원장 규격에 맞춰 나누고, 입체 간판(스카시)용 외곽 칼선을 따로 세팅해요.</p></li>
       </ol>
     </div>
   </section>
