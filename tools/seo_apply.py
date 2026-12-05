@@ -104,6 +104,9 @@ def apply_page(p):
     title = text(t.group(1)) if t else p.get("title", "")
     lines = [BEGIN, f'<link rel="canonical" href="{url(p["path"])}">',
              f'<meta property="og:url" content="{url(p["path"])}">']
+    if p.get("type") == "home":  # 서치콘솔·서치어드바이저 소유권 확인 태그 (홈에만)
+        for k, v in CFG.get("verification", {}).items():
+            lines.append(f'<meta name="{k}" content="{v}">')
     if p.get("desc"):
         lines.append(f'<meta name="description" content="{html.escape(desc, quote=True)}">')
     own_ld = "application/ld+json" in head

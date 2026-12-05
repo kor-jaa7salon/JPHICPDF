@@ -14,7 +14,8 @@
   - 그 뒤 `python3 tools/seo_apply.py` 실행 → `--check`가 통과하는지 확인 → 커밋
 - 페이지에 자체 JSON-LD가 있으면(예: /mov) 스크립트가 그대로 두고 canonical·og:url만 관리한다.
 - 회사 정보(서비스 목록·연락처·설명)를 바꾸려면 `pages.json`의 `org`만 고친다.
-- 대표 계정으로 해야 하는 일(코드로 못 함): 구글 서치콘솔·네이버 서치어드바이저·빙 웹마스터 도구에 사이트 등록 후 `https://jphic.co.kr/sitemap.xml` 제출.
+- 구글·네이버·빙 소유권 확인 태그는 `pages.json`의 `verification`에 넣는다(홈에 자동 삽입). 지우면 확인이 풀리니 그대로 둔다. 구글은 2026-12-06 `https://jphic.co.kr/` URL 접두어 속성으로 등록.
+- 대표 계정으로 해야 하는 일(코드로 못 함): 구글 서치콘솔(등록됨)·네이버 서치어드바이저·빙 웹마스터 도구에 사이트 등록 후 `https://jphic.co.kr/sitemap.xml` 제출.
 
 ## 기타
 
