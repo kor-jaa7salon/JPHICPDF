@@ -1,7 +1,7 @@
 {
   "_설명": "검색·AI 노출 설정의 원본. 새 페이지를 공개하면 pages에 한 줄 추가 → python3 tools/seo_apply.py 실행. 자세한 규칙은 CLAUDE.md.",
   "site": "https://jphic.co.kr",
-  "verification": {"google-site-verification": "ddo8Fque4vq6DL-Rhu3YfXIvKP6OFc-1x-N3j0Vhtnw"},
+  "verification": {"google-site-verification": "ddo8Fque4vq6DL-Rhu3YfXIvKP6OFc-1x-N3j0Vhtnw", "naver-site-verification": "9faf8f6658c8472c954f1048a482aac3ffc4b88a"},
   "org": {
     "name": "제이픽 JPHIC UNIVERSE",
     "alternateName": ["JPHIC", "제이픽", "JPHIC UNIVERSE", "제이픽유니버스"],
