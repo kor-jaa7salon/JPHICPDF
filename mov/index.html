@@ -54,7 +54,8 @@ figcaption,.note{font-size:11px;color:var(--gray);letter-spacing:.02em;margin-to
 .crop{position:absolute;width:14px;height:14px;border:0 solid var(--m100)}.crop.tl{left:-10px;top:-10px;border-left-width:1px;border-top-width:1px}.crop.tr{right:-10px;top:-10px;border-right-width:1px;border-top-width:1px}.crop.bl{left:-10px;bottom:-10px;border-left-width:1px;border-bottom-width:1px}.crop.br{right:-10px;bottom:-10px;border-right-width:1px;border-bottom-width:1px}
 @media(min-width:760px){:root{--gap-room:240px;--pad:48px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style>
+</style><link rel="stylesheet" href="/atelier/stage.css">
+<link rel="stylesheet" href="/atelier/site.css">
 <!-- SEO:BEGIN (tools/seo_apply.py가 관리 — 직접 고치지 말고 seo/pages.json 수정) -->
 <link rel="canonical" href="https://jphic.co.kr/mov">
 <meta property="og:url" content="https://jphic.co.kr/mov">
@@ -259,8 +260,36 @@ figcaption,.note{font-size:11px;color:var(--gray);letter-spacing:.02em;margin-to
 .w-frame .badge{position:absolute;right:-1px;top:-22px;font-size:10px;color:var(--m100);letter-spacing:.06em}
 .empty-use{font-size:12px;color:var(--gray);border:1px dashed var(--line);padding:28px;text-align:center;width:100%;margin:0}
 </style>
+<!-- CHAPTER:plan BEGIN (tools/pages/gen2.py가 관리) -->
+  <section class="chap" id="plan" aria-labelledby="planT">
+    <p class="room-no" id="planT"><b>05</b> Plan &amp; Mix <span>스토리보드 기획 · 생성형 AI · 실사 믹스</span></p>
+    <h2>어떻게 움직일지부터<br><span class="hl">함께 기획해요.</span></h2>
+    <ul class="pains">
+      <li>영상 하나에 예산이 너무 커요.</li>
+      <li>무료 템플릿은 촌스러워요.</li>
+      <li>어떻게 움직일지 모르겠어요.</li>
+    </ul>
+    <div class="solve">
+      <div class="stage tall" data-gap="0.3" style="--ar:9/16">
+        <div class="stack">
+          <div class="L ground photo" data-l="0"><img src="/mov/assets/works/banner_9x16.jpg" alt=""></div>
+          <div class="L sheet" data-l="1"><span class="board"><span><b>S1</b> 로고 등장</span><span><b>S2</b> 메뉴 전환</span><span><b>S3</b> 매장 안내</span></span></div>
+          <div class="L sheet" data-l="2"><svg viewBox="0 0 90 160"><path d="M14 120 C 30 80, 60 100, 74 40" fill="none" stroke="#E4007F" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M68 44l6-6 2 8" fill="none" stroke="#E4007F" stroke-width="1.4"/></svg><span class="chip" style="left:6px;top:6px">AI + 실사</span></div>
+          <div class="L ground photo" data-l="3"><video src="/mov/assets/works/banner_9x16.mp4" poster="/mov/assets/works/banner_9x16.jpg" muted loop playsinline preload="none"></video><span class="chip" style="left:6px;bottom:6px">MP4 · 9:16 · LOOP</span></div>
+        </div>
+        <p class="stage-cap" data-idle="스크롤하면 한 겹씩 보여드려요">스크롤하면 한 겹씩 보여드려요</p>
+      </div>
+      <ol class="steps-s">
+        <li class="st" data-step="1"><span class="n">5-1</span><h3><span class="t">스토리보드 기획</span><em>Storyboard</em></h3><p>어떤 타이밍에 무엇이 등장할지, 시선을 끌고 메시지를 남기는 흐름부터 함께 짜요.</p></li>
+        <li class="st" data-step="2"><span class="n">5-2</span><h3><span class="t">생성형 AI·실사 믹스</span><em>AI · Live</em></h3><p>촬영 소스에 그래픽을 더하거나, 생성형 AI로 촬영 없이 장면을 만들어요.</p></li>
+        <li class="st" data-step="3"><span class="n">5-3</span><h3><span class="t">매체 규격 납품</span><em>Deliver</em></h3><p>릴스·쇼츠·사이니지·유튜브 범퍼 규격에 맞춰 고화질 MP4로 전달해요.</p></li>
+      </ol>
+    </div>
+  </section>
+<!-- CHAPTER:plan END -->
+
 <section class="room" id="works" aria-labelledby="r5">
-  <p class="room-no" id="r5"><b>05</b> Works <span>전시용 · 랜딩페이지 메인영상 · SNS · 광고용</span></p>
+  <p class="room-no" id="r5"><b>06</b> Works <span>전시용 · 랜딩페이지 메인영상 · SNS · 광고용</span></p>
   <div id="uses"></div>
   <p class="note">지금은 제이픽 배너 영상으로 채워 두었어요. '배치 예시'는 실제 납품 사례가 아니며, 작업이 쌓이는 대로 바꿔 넣습니다.</p>
 </section>
@@ -452,5 +481,7 @@ figcaption,.note{font-size:11px;color:var(--gray);letter-spacing:.02em;margin-to
   frame();
 }
 </script>
+<script src="/atelier/service.js"></script>
+<script src="/atelier/site.js"></script>
 </body>
 </html>

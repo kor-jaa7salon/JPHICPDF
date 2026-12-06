@@ -1,0 +1,33 @@
+/* 2026-12-06: 사이트 공용 상단 고정 메뉴(.gnb)·다음 방(.next)·푸터(.gft). 동작·내용은 atelier/site.js.
+   홈 · /atelier · /mov · /logo · /agency · /weare 에서 같은 모양. */
+:root{--nav-h:52px}
+body.has-gnb{padding-top:var(--nav-h)}
+.gnb{position:fixed;left:0;right:0;top:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;gap:14px;padding:0 var(--pad,22px);background:var(--wall,#F5F4F0);border-bottom:1px solid var(--line,#CFCCC5);transition:transform .35s cubic-bezier(.65,0,.35,1);font-family:var(--sans)}
+.gnb.hide{transform:translateY(-101%)}
+.gnb .mark{font-size:14px;font-weight:700;letter-spacing:.26em;color:var(--ink,#1B1B1B);margin-right:auto;white-space:nowrap}
+.gnb nav{display:flex;gap:16px}
+.gnb nav a{font-size:14px;color:var(--ink,#1B1B1B);padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap}
+.gnb nav a[aria-current]{color:var(--m100,#E4007F);border-bottom-color:var(--m100,#E4007F)}
+.gnb .req{font-size:13px;font-weight:600;color:var(--m100,#E4007F);border:1px solid var(--m100,#E4007F);padding:5px 10px;white-space:nowrap}
+@media (max-width:370px){.gnb{gap:10px}.gnb nav{gap:11px}.gnb .mark{letter-spacing:.16em}}
+@media (min-width:760px){.gnb nav{gap:28px}.gnb .mark{margin-right:0}.gnb nav{margin:0 auto}}
+/* 메뉴가 보일 때 고정 장면이 메뉴 밑으로 숨지 않게 */
+body.gnb-on .stage{top:var(--nav-h)}
+.stage{transition:top .35s cubic-bezier(.65,0,.35,1)}
+
+/* 다음 방 */
+.next{margin:var(--gap-room,160px) var(--pad,22px) 0;padding:28px 0;border-top:1px solid var(--line,#CFCCC5);border-bottom:1px solid var(--line,#CFCCC5)}
+.next small{display:block;font-size:11px;letter-spacing:.2em;color:var(--gray,#8C8A85);margin-bottom:10px}
+.next a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--ink,#1B1B1B)}
+.next a b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,6.4vw,34px);letter-spacing:-.01em}
+.next a span{font-size:13px;color:var(--gray,#8C8A85);text-align:right}
+.next a i{font-style:normal;color:var(--m100,#E4007F);font-size:22px}
+
+/* 푸터 */
+.gft{margin-top:64px;padding:36px var(--pad,22px) 48px;text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:var(--gray,#8C8A85)}
+.gft nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:18px}
+.gft nav a{font-size:13px;color:var(--ink,#1B1B1B);border-bottom:1px solid var(--line,#CFCCC5);padding-bottom:1px}
+.gft nav a[aria-current]{color:var(--m100,#E4007F);border-color:var(--m100,#E4007F)}
+.gft p{margin:6px 0}
+.gft a{color:inherit}
+.gft .contact a{color:var(--ink,#1B1B1B)}

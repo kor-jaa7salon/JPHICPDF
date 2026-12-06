@@ -17,12 +17,14 @@
 - 구글·네이버·빙 소유권 확인 태그는 `pages.json`의 `verification`에 넣는다(홈에 자동 삽입). 지우면 확인이 풀리니 그대로 둔다. 구글은 2026-12-06 `https://jphic.co.kr/` URL 접두어 속성으로 등록, 네이버도 2026-12-06 태그 추가.
 - 대표 계정으로 해야 하는 일(코드로 못 함): 구글 서치콘솔(등록됨)·네이버 서치어드바이저(등록·사이트맵 제출됨)·빙 웹마스터 도구에 사이트 등록 후 `https://jphic.co.kr/sitemap.xml` 제출.
 
-## 서비스 페이지 (/core /logo /pdf /motion /agency /weare)
+## 사이트 구조 (2026-12-06 정리)
 
-- 2026-12-06 아틀리에 스타일로 리뉴얼. 이전 디자인은 /universe/<이름> (검색 제외).
-- HTML은 `tools/pages/gen2.py`(내용은 `gen_services.py`)가 만든다. 문구·레이어를 고칠 땐 생성기를 고치고 `python3 tools/pages/gen2.py` → `python3 tools/seo_apply.py` 순서로 돌린다.
-- 공용 스타일·동작: `atelier/service.css`, `atelier/service.js` (문제 프리즘, 해결 레이어 무대, 작업 사례 인쇄 등장, `.hl` 하이라이트).
-- 작업 사례 사진: `<페이지>/works/01.jpg`… 비율 core·logo 1:1, pdf 4:3, motion 9:16, agency 4:5.
+- 메뉴 4개 + 회사: 홈(/) · 출력(/atelier) · 영상(/mov) · 로고(/logo) · 전담(/agency) · 회사 소개(/weare). 기준은 "손님이 머물며 다 보고 신뢰하게, 이탈 없이".
+- 합친 페이지: /pdf→/atelier#print, /motion→/mov#plan, /core→/logo#draft (vercel.json `redirects`). 이전 디자인은 /universe/<이름> (검색 제외).
+- 상단 고정 메뉴·다음 방(NEXT)·푸터는 `atelier/site.js`·`site.css` 하나로 모든 페이지에 들어감. 메뉴를 바꿀 땐 site.js의 MENU/ORDER만 고친다. 새 페이지에도 이 두 파일을 넣는다.
+- /logo·/agency·/weare HTML과 /atelier·/mov 안의 `CHAPTER:… BEGIN/END` 사이는 `tools/pages/gen2.py`(내용은 `gen_services.py`)가 만든다. 고칠 땐 생성기 수정 → `python3 tools/pages/gen2.py` → `python3 tools/seo_apply.py`.
+- 입체 장면(문제 프리즘·해결 레이어·작업 사례 인쇄 등장·`.hl` 하이라이트 2.5초): `atelier/stage.css`, `atelier/service.js`.
+- 작업 사례 사진: `<페이지>/works/01.jpg`… 비율 logo 1:1, agency 4:5.
 
 ## 기타
 

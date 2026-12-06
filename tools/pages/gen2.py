@@ -109,13 +109,14 @@ def head(title, desc, extra_css=''):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap">
 <link rel="stylesheet" href="/atelier/atelier.css">
-<link rel="stylesheet" href="/atelier/service.css">{extra_css}
+<link rel="stylesheet" href="/atelier/service.css">
+<link rel="stylesheet" href="/atelier/stage.css">
+<link rel="stylesheet" href="/atelier/site.css">{extra_css}
 {GA}
 </head>'''
 
 
 def tail(slug):
-    nav = ''.join(f'<a href="{u}"{" aria-current=\"page\"" if u == "/" + slug else ""}>{n}</a>' for u, n in NAV)
     return f'''
   <section class="end reveal">
     <p>만들고 싶은 걸<br>먼저 들려주세요.</p>
@@ -123,13 +124,11 @@ def tail(slug):
   </section>
 </main>
 
-<footer class="foot">
-  <nav class="foot-links" aria-label="서비스별 안내">{nav}</nav>
-  <a href="/">JPHIC UNIVERSE</a> · jphic.co.kr
-</footer>
+<footer class="foot"><a href="/">JPHIC UNIVERSE</a> · jphic.co.kr</footer>
 
 <div class="lightbox" id="lightbox" hidden><img alt=""><button type="button" aria-label="닫기">×</button></div>
 <script src="/atelier/service.js"></script>
+<script src="/atelier/site.js"></script>
 </body>
 </html>
 '''
@@ -184,12 +183,63 @@ def service(d):
     <p class="room-no"><b>02</b> Solution <span>제이픽은 이렇게 해결해요</span></p>
     <h2 id="sTitle">{hl(d["sh2"], h_s)}</h2>
 {extra}{stage_html(ar, cls, layers, "스크롤하면 한 겹씩 보여드려요")}{steps_html(d["solutions"])}  </section>
-
+{draft_chapter() if s == "logo" else ""}
   <section class="sec reveal" aria-labelledby="wTitle">
-    <p class="room-no" id="wTitle"><b>03</b> Works <span>작업 사례</span></p>
+    <p class="room-no" id="wTitle"><b>{"04" if s == "logo" else "03"}</b> Works <span>작업 사례</span></p>
     <div class="works{" tall" if d["tall"] else ""}" data-dir="/{s}/works" data-count="6" data-ratio="{d["ratio"]}"></div>
   </section>
 ''' + tail(s))
+
+
+
+def by_slug(slug):
+    return [d for d in PAGES if d['slug'] == slug][0]
+
+
+def chapter(cid, no, label, sub, h2, pains, stage, steps, cls='chap'):
+    ar, scls, layers = stage
+    pl = '\n'.join(f'      <li>{E(q)}</li>' for q, a in pains)
+    return (f'  <section class="{cls}" id="{cid}" aria-labelledby="{cid}T">\n'
+            f'    <p class="room-no" id="{cid}T"><b>{no}</b> {label} <span>{sub}</span></p>\n'
+            f'    <h2>{h2}</h2>\n    <ul class="pains">\n{pl}\n    </ul>\n'
+            + stage_html(ar, scls, layers, "스크롤하면 한 겹씩 보여드려요") + steps_html(steps, sec=int(no)) + '  </section>\n')
+
+
+def draft_chapter():
+    c = by_slug('core')
+    return chapter('draft', '03', 'AI Draft', 'AI 초안부터라면 · 프롬프트 교정 · 리터칭',
+                   'AI로 뽑은 초안도<br><span class="hl">여기서 다듬어요.</span>', c['problems'], STAGES['core'], c['solutions'], cls='sec')
+
+
+def print_chapter():
+    d = by_slug('pdf')
+    return chapter('print', '05', 'Print File', '인쇄 파일 세팅 · 블리드 · CMYK · 패널 분할 · 명찰',
+                   '워딩만 주시면,<br><span class="hl">발주 파일까지.</span>', d['problems'], STAGES['pdf'], d['solutions'])
+
+
+MOTION_STEPS = [('스토리보드 기획', 'Storyboard', '어떤 타이밍에 무엇이 등장할지, 시선을 끌고 메시지를 남기는 흐름부터 함께 짜요.'),
+                ('생성형 AI·실사 믹스', 'AI · Live', '촬영 소스에 그래픽을 더하거나, 생성형 AI로 촬영 없이 장면을 만들어요.'),
+                ('매체 규격 납품', 'Deliver', '릴스·쇼츠·사이니지·유튜브 범퍼 규격에 맞춰 고화질 MP4로 전달해요.')]
+MOTION_LAYERS = ('9/16', 'tall', [
+   '<div class="L ground photo" data-l="0"><img src="/mov/assets/works/banner_9x16.jpg" alt=""></div>',
+   '<div class="L sheet" data-l="1"><span class="board"><span><b>S1</b> 로고 등장</span><span><b>S2</b> 메뉴 전환</span><span><b>S3</b> 매장 안내</span></span></div>',
+   '<div class="L sheet" data-l="2"><svg viewBox="0 0 90 160"><path d="M14 120 C 30 80, 60 100, 74 40" fill="none" stroke="#E4007F" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M68 44l6-6 2 8" fill="none" stroke="#E4007F" stroke-width="1.4"/></svg><span class="chip" style="left:6px;top:6px">AI + 실사</span></div>',
+   '<div class="L ground photo" data-l="3"><video src="/mov/assets/works/banner_9x16.mp4" poster="/mov/assets/works/banner_9x16.jpg" muted loop playsinline preload="none"></video><span class="chip" style="left:6px;bottom:6px">MP4 · 9:16 · LOOP</span></div>'])
+
+
+def motion_chapter():
+    d = by_slug('motion')
+    return chapter('plan', '05', 'Plan &amp; Mix', '스토리보드 기획 · 생성형 AI · 실사 믹스',
+                   '어떻게 움직일지부터<br><span class="hl">함께 기획해요.</span>', d['problems'], MOTION_LAYERS, MOTION_STEPS)
+
+
+def inject(path, name, html_block):
+    f = os.path.join(ROOT, path)
+    t = open(f, encoding='utf-8', newline='').read()
+    b, e = f'<!-- CHAPTER:{name} BEGIN (tools/pages/gen2.py가 관리) -->', f'<!-- CHAPTER:{name} END -->'
+    i, j = t.index(b), t.index(e)
+    t = t[:i + len(b)] + '\n' + html_block + t[j:]
+    open(f, 'w', encoding='utf-8', newline='').write(t)
 
 
 # ── /weare (Process) ──
@@ -256,8 +306,13 @@ def weare():
 
 
 if __name__ == '__main__':
+    # /core·/pdf·/motion은 2026-12-06 각각 /logo·/atelier·/mov로 합침 (vercel.json 리다이렉트)
     for d in PAGES:
-        open(os.path.join(ROOT, d['slug'], 'index.html'), 'w', encoding='utf-8').write(service(d))
-        print('wrote', d['slug'])
+        if d['slug'] in ('logo', 'agency'):
+            open(os.path.join(ROOT, d['slug'], 'index.html'), 'w', encoding='utf-8').write(service(d))
+            print('wrote', d['slug'])
+    inject('atelier/index.html', 'print', print_chapter())
+    inject('mov/index.html', 'plan', motion_chapter())
+    print('injected atelier·mov chapters')
     open(os.path.join(ROOT, 'weare', 'index.html'), 'w', encoding='utf-8').write(weare())
     print('wrote weare')
