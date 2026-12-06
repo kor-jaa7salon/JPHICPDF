@@ -46,8 +46,8 @@ body.gnb-on .stage{top:var(--nav-h)}
 .gft a{color:inherit}
 .gft .contact a{color:var(--ink,#1B1B1B)}
 
-/* 떠 있는 바로가기: 왼쪽 아래 고정 — 오픈채팅 · 제작상담 · 맨 위로 */
-.dock{position:fixed;z-index:55;left:max(8px,calc((100% - var(--max)) / 2 - 64px));bottom:calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px;font-family:var(--sans)}
+/* 떠 있는 바로가기: 오른쪽 아래 고정(스크롤바 쪽) — 오픈채팅 · 제작상담 · 맨 위로 */
+.dock{position:fixed;z-index:55;right:max(8px,calc((100% - var(--max)) / 2 - 64px));bottom:calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px;font-family:var(--sans)}
 .dock a,.dock button{width:48px;height:48px;display:grid;place-items:center;justify-items:center;align-content:center;text-align:center;gap:2px;background:var(--wall,#F5F4F0);border:1px solid var(--line,#CFCCC5);color:var(--ink,#1B1B1B);padding:0;cursor:pointer;font:inherit;transition:border-color .3s,color .3s,opacity .35s,transform .35s cubic-bezier(.65,0,.35,1)}
 .dock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
 .dock small{display:block;width:100%;text-align:center;font-size:9px;letter-spacing:.02em;line-height:1}

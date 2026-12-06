@@ -42,7 +42,7 @@ addEventListener('scroll',function(){
   });
 },{passive:true});
 
-/* 왼쪽 아래 떠 있는 바로가기 */
+/* 오른쪽 아래 떠 있는 바로가기 */
 var d=document.createElement('div');d.className='dock';d.setAttribute('aria-label','바로가기');
 d.innerHTML='<a href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅 상담"><svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.2 3 11.1c0 2.5 1.6 4.6 4 5.9L6.2 20l3.6-2.3c.7.1 1.4.2 2.2.2 5 0 9-3.2 9-7.1S17 4 12 4z"/></svg><small>오픈챗</small></a>'+
   '<a class="ask" href="'+req+'" aria-label="제작상담"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg><small>상담</small></a>'+

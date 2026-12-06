@@ -21,7 +21,7 @@
 
 - 메뉴 4개 + 회사: 홈(/) · 전시출력(/atelier) · 영상(/mov) · 로고(/logo) · 전담(/agency) · 회사 소개(/weare). 기준은 "손님이 머물며 다 보고 신뢰하게, 이탈 없이".
 - 합친 페이지: /pdf→/atelier#print, /motion→/mov#plan, /core→/logo#draft (vercel.json `redirects`). 이전 디자인은 /universe/<이름> (검색 제외).
-- 가로 너비 기준: 본문 최대 880px. 상단 메뉴·햄버거·NEXT·푸터는 `--edge`로 본문 글줄 양 끝에 맞춤. 왼쪽 아래 떠 있는 바로가기(오픈챗·상담·TOP)는 데스크톱에서 본문 왼쪽 바깥 여백에 놓임.
+- 가로 너비 기준: 본문 최대 880px. 상단 메뉴·햄버거·NEXT·푸터는 `--edge`로 본문 글줄 양 끝에 맞춤. 오른쪽 아래 떠 있는 바로가기(오픈챗·상담·TOP)는 데스크톱에서 본문 오른쪽 바깥 여백에 놓임.
 - 상단 고정 메뉴·다음 방(NEXT)·푸터는 `atelier/site.js`·`site.css` 하나로 모든 페이지에 들어감. 메뉴를 바꿀 땐 site.js의 MENU/ORDER만 고친다. 새 페이지에도 이 두 파일을 넣는다.
 - /logo·/agency·/weare HTML과 /atelier·/mov 안의 `CHAPTER:… BEGIN/END` 사이는 `tools/pages/gen2.py`(내용은 `gen_services.py`)가 만든다. 고칠 땐 생성기 수정 → `python3 tools/pages/gen2.py` → `python3 tools/seo_apply.py`.
 - 입체 장면(문제 프리즘·해결 레이어·작업 사례 인쇄 등장·`.hl` 하이라이트 2.5초): `atelier/stage.css`, `atelier/service.js`.
