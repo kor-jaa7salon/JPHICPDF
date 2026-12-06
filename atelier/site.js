@@ -42,10 +42,10 @@ addEventListener('scroll',function(){
   });
 },{passive:true});
 
-/* 오른쪽 아래 떠 있는 바로가기 */
+/* 오른쪽 아래(스크롤바 옆) 떠 있는 바로가기: 제작상담 · 오픈챗 · TOP */
 var d=document.createElement('div');d.className='dock';d.setAttribute('aria-label','바로가기');
-d.innerHTML='<a href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅 상담"><svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.2 3 11.1c0 2.5 1.6 4.6 4 5.9L6.2 20l3.6-2.3c.7.1 1.4.2 2.2.2 5 0 9-3.2 9-7.1S17 4 12 4z"/></svg><small>오픈챗</small></a>'+
-  '<a class="ask" href="'+req+'" aria-label="제작상담"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg><small>상담</small></a>'+
+d.innerHTML='<a class="ask" href="'+req+'" aria-label="제작상담"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg><small>제작상담</small></a>'+
+  '<a href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅 상담"><svg viewBox="0 0 24 24"><path d="M12 4C7 4 3 7.2 3 11.1c0 2.5 1.6 4.6 4 5.9L6.2 20l3.6-2.3c.7.1 1.4.2 2.2.2 5 0 9-3.2 9-7.1S17 4 12 4z"/></svg><small>오픈챗</small></a>'+
   '<button class="top" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg><small>TOP</small></button>';
 document.body.appendChild(d);
 d.querySelector('.top').addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
