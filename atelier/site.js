@@ -3,6 +3,7 @@
 (function(){
 'use strict';
 var MENU=[['/atelier','전시출력','전시월 · 포토존 · 대형 출력 · 칼선 굿즈 · 인쇄 파일'],['/mov','영상','브랜드 쇼츠 · 매장 영상 · 모션'],['/logo','로고','AI 이미지 · 로고를 쓸 수 있는 파일로'],['/agency','전담','리사이징 · 시즌 디자인 · 브랜드 가이드']];
+var MORE=[['case','Case Study','작업으로 보는 제이픽'],['process','Process','상담부터 출고까지'],['consult','상담챗','로그인 없이 2분'],['file','참고파일 공유','카카오톡 · 이메일 · 구글드라이브'],['faq','FAQ','자주 묻는 질문']];
 var ORDER=[['/','홈','제이픽이 하는 일'],MENU[0],MENU[1],MENU[2],MENU[3],['/weare','회사 소개','스케치 한 장에서 현장까지 6단계']];
 var path=location.pathname.replace(/\/index\.html$/,'').replace(/\/$/,'')||'/';
 function cur(u){return u===path||(u!=='/'&&path.indexOf(u+'/')===0)}
@@ -11,10 +12,22 @@ var req=hasConsult?'#consult':'/#consult';
 
 /* 상단 메뉴 */
 var g=document.createElement('header');g.className='gnb';
-g.innerHTML='<a class="mark" href="/">JPHIC</a><nav aria-label="주요 메뉴">'+MENU.map(function(m){return '<a href="'+m[0]+'"'+(cur(m[0])?' aria-current="page"':'')+'>'+m[1]+'</a>'}).join('')+'</nav><a class="req" href="'+req+'">의뢰</a>';
+function anchor(id){return document.getElementById(id)?'#'+id:'/#'+id}
+g.innerHTML='<a class="mark" href="/">JPHIC</a><nav aria-label="주요 메뉴">'+MENU.map(function(m){return '<a href="'+m[0]+'"'+(cur(m[0])?' aria-current="page"':'')+'>'+m[1]+'</a>'}).join('')+'</nav>'+
+  '<a class="req" href="'+req+'"><span class="l">제작</span>상담</a>'+
+  '<button class="burger" type="button" aria-label="메뉴 더 보기" aria-expanded="false" aria-controls="gnbMore"><i></i><i></i></button>'+
+  '<div class="more" id="gnbMore" hidden><ol>'+MORE.map(function(m){return '<li><a href="'+anchor(m[0])+'"><b>'+m[1]+'</b><span>'+m[2]+'</span></a></li>'}).join('')+'</ol></div>';
 var old=document.querySelector('body > header.top, header.top');
 if(old)old.replaceWith(g);else document.body.insertBefore(g,document.body.firstChild);
 document.body.classList.add('has-gnb','gnb-on');
+
+/* 햄버거: 홈 안의 Case Study · Process · 상담챗 · 참고파일 공유 · FAQ */
+var bt=g.querySelector('.burger'),more=g.querySelector('.more');
+function openMore(on){more.hidden=!on;bt.setAttribute('aria-expanded',on);g.classList.toggle('open',on)}
+bt.addEventListener('click',function(e){e.stopPropagation();openMore(more.hidden)});
+more.addEventListener('click',function(e){if(e.target.closest('a'))openMore(false)});
+document.addEventListener('click',function(e){if(!more.hidden&&!g.contains(e.target))openMore(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')openMore(false)});
 
 /* 내릴 때 숨고, 올릴 때 다시 */
 var lastY=scrollY,tick=false;
@@ -22,6 +35,7 @@ addEventListener('scroll',function(){
   if(tick)return;tick=true;
   requestAnimationFrame(function(){
     var y=scrollY,down=y>lastY+4,up=y<lastY-4;
+    if(g.classList.contains('open')){tick=false;return}
     if(y<80||up){g.classList.remove('hide');document.body.classList.add('gnb-on')}
     else if(down){g.classList.add('hide');document.body.classList.remove('gnb-on')}
     if(down||up)lastY=y;tick=false;
@@ -32,7 +46,7 @@ addEventListener('scroll',function(){
 var i=-1;ORDER.forEach(function(o,k){if(cur(o[0]))i=k});
 var foot=document.querySelector('footer.foot, footer.gft');
 if(i>=0){
-  var n=i<ORDER.length-1?ORDER[i+1]:['/#consult','의뢰하기','만들고 싶은 걸 먼저 들려주세요'];
+  var n=i<ORDER.length-1?ORDER[i+1]:['/#consult','제작상담','만들고 싶은 걸 먼저 들려주세요'];
   var nx=document.createElement('nav');nx.className='next';nx.setAttribute('aria-label','다음 보기');
   nx.innerHTML='<small>NEXT</small><a href="'+n[0]+'"><b>'+n[1]+'</b><span>'+n[2]+'</span><i>→</i></a>';
   if(foot)foot.parentNode.insertBefore(nx,foot);else document.body.appendChild(nx);

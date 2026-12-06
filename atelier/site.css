@@ -9,7 +9,20 @@ body.has-gnb{padding-top:var(--nav-h)}
 .gnb nav a{font-size:14px;color:var(--ink,#1B1B1B);padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap}
 .gnb nav a[aria-current]{color:var(--m100,#E4007F);border-bottom-color:var(--m100,#E4007F)}
 .gnb .req{font-size:13px;font-weight:600;color:var(--m100,#E4007F);border:1px solid var(--m100,#E4007F);padding:5px 10px;white-space:nowrap}
-@media (max-width:370px){.gnb{gap:10px}.gnb nav{gap:11px}.gnb .mark{letter-spacing:.16em}}
+.gnb .burger{flex:none;width:34px;height:34px;margin-right:-8px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-content:center;gap:6px}
+.gnb .burger i{display:block;width:18px;height:1.5px;background:var(--ink,#1B1B1B);transition:transform .35s cubic-bezier(.65,0,.35,1)}
+.gnb.open .burger i:first-child{transform:translateY(3.75px) rotate(45deg)}
+.gnb.open .burger i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.gnb .more{position:absolute;left:0;right:0;top:100%;background:var(--wall,#F5F4F0);border-bottom:1px solid var(--line,#CFCCC5);padding:6px var(--pad,22px) 18px;animation:moreIn .35s cubic-bezier(.65,0,.35,1)}
+@keyframes moreIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.gnb .more ol{list-style:none;margin:0 auto;padding:0;max-width:880px}
+.gnb .more li{border-top:1px solid var(--line,#CFCCC5)}
+.gnb .more li:first-child{border-top:0}
+.gnb .more a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;color:var(--ink,#1B1B1B)}
+.gnb .more b{font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:-.01em}
+.gnb .more span{font-size:12px;color:var(--gray,#8C8A85);text-align:right}
+@media (max-width:400px){.gnb{gap:10px}.gnb nav{gap:12px}.gnb .mark{letter-spacing:.14em}.gnb .req{padding:5px 8px}}
+@media (max-width:370px){.gnb nav{gap:10px}.gnb .req .l{display:none}}
 @media (min-width:760px){.gnb nav{gap:28px}.gnb .mark{margin-right:0}.gnb nav{margin:0 auto}}
 /* 메뉴가 보일 때 고정 장면이 메뉴 밑으로 숨지 않게 */
 body.gnb-on .stage{top:var(--nav-h)}
