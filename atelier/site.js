@@ -41,7 +41,7 @@ if(i>=0){
 /* 푸터 */
 var f=document.createElement('footer');f.className='gft';
 f.innerHTML='<nav aria-label="사이트 메뉴">'+ORDER.slice(1).map(function(m){return '<a href="'+m[0]+'"'+(cur(m[0])?' aria-current="page"':'')+'>'+m[1]+'</a>'}).join('')+'</nav>'+
-  '<p class="contact"><a href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener">오픈채팅 상담 ↗</a> · <a href="mailto:info@jphic.co.kr">info@jphic.co.kr</a></p>'+
+  '<p class="contact"><a href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener">오픈채팅 상담 ↗</a> · <a href="mailto:jphic_cloud@naver.com">jphic_cloud@naver.com</a></p>'+
   '<p><a href="/">JPHIC UNIVERSE</a> · jphic.co.kr</p>';
 if(foot)foot.replaceWith(f);else document.body.appendChild(f);
 })();
