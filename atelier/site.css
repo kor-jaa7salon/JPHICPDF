@@ -1,8 +1,9 @@
 /* 2026-12-06: 사이트 공용 상단 고정 메뉴(.gnb)·다음 방(.next)·푸터(.gft). 동작·내용은 atelier/site.js.
    홈 · /atelier · /mov · /logo · /agency · /weare 에서 같은 모양. */
-:root{--nav-h:52px}
+:root{--nav-h:52px;--max:880px;--edge:max(var(--pad,22px),calc((100% - var(--max)) / 2 + var(--pad,22px)))}
+/* 가로 너비 기준: 본문 최대 880px(안쪽 여백 포함). 상단 메뉴·NEXT·푸터·햄버거도 본문 글줄의 왼쪽·오른쪽 끝에 맞춤. 넓은 화면에서도 양 끝으로 벌어지지 않게. */
 body.has-gnb{padding-top:var(--nav-h)}
-.gnb{position:fixed;left:0;right:0;top:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;gap:14px;padding:0 var(--pad,22px);background:var(--wall,#F5F4F0);border-bottom:1px solid var(--line,#CFCCC5);transition:transform .35s cubic-bezier(.65,0,.35,1);font-family:var(--sans)}
+.gnb{position:fixed;left:0;right:0;top:0;z-index:60;height:var(--nav-h);display:flex;align-items:center;gap:14px;padding:0 var(--edge);background:var(--wall,#F5F4F0);border-bottom:1px solid var(--line,#CFCCC5);transition:transform .35s cubic-bezier(.65,0,.35,1);font-family:var(--sans)}
 .gnb.hide{transform:translateY(-101%)}
 .gnb .mark{font-size:14px;font-weight:700;letter-spacing:.26em;color:var(--ink,#1B1B1B);margin-right:auto;white-space:nowrap}
 .gnb nav{display:flex;gap:16px}
@@ -13,9 +14,9 @@ body.has-gnb{padding-top:var(--nav-h)}
 .gnb .burger i{display:block;width:18px;height:1.5px;background:var(--ink,#1B1B1B);transition:transform .35s cubic-bezier(.65,0,.35,1)}
 .gnb.open .burger i:first-child{transform:translateY(3.75px) rotate(45deg)}
 .gnb.open .burger i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
-.gnb .more{position:absolute;left:0;right:0;top:100%;background:var(--wall,#F5F4F0);border-bottom:1px solid var(--line,#CFCCC5);padding:6px var(--pad,22px) 18px;animation:moreIn .35s cubic-bezier(.65,0,.35,1)}
+.gnb .more{position:absolute;left:0;right:0;top:100%;background:var(--wall,#F5F4F0);border-bottom:1px solid var(--line,#CFCCC5);padding:6px var(--edge) 18px;animation:moreIn .35s cubic-bezier(.65,0,.35,1)}
 @keyframes moreIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.gnb .more ol{list-style:none;margin:0 auto;padding:0;max-width:880px}
+.gnb .more ol{list-style:none;margin:0;padding:0}
 .gnb .more li{border-top:1px solid var(--line,#CFCCC5)}
 .gnb .more li:first-child{border-top:0}
 .gnb .more a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;color:var(--ink,#1B1B1B)}
@@ -23,24 +24,36 @@ body.has-gnb{padding-top:var(--nav-h)}
 .gnb .more span{font-size:12px;color:var(--gray,#8C8A85);text-align:right}
 @media (max-width:400px){.gnb{gap:10px}.gnb nav{gap:12px}.gnb .mark{letter-spacing:.14em}.gnb .req{padding:5px 8px}}
 @media (max-width:370px){.gnb nav{gap:10px}.gnb .req .l{display:none}}
-@media (min-width:760px){.gnb nav{gap:28px}.gnb .mark{margin-right:0}.gnb nav{margin:0 auto}}
+@media (min-width:760px){.gnb nav{gap:26px}}
 /* 메뉴가 보일 때 고정 장면이 메뉴 밑으로 숨지 않게 */
 body.gnb-on .stage{top:var(--nav-h)}
 .stage{transition:top .35s cubic-bezier(.65,0,.35,1)}
 
 /* 다음 방 */
-.next{margin:var(--gap-room,160px) var(--pad,22px) 0;padding:28px 0;border-top:1px solid var(--line,#CFCCC5);border-bottom:1px solid var(--line,#CFCCC5)}
+.next{margin:var(--gap-room,160px) var(--edge) 0;padding:28px 0;border-top:1px solid var(--line,#CFCCC5);border-bottom:1px solid var(--line,#CFCCC5)}
 .next small{display:block;font-size:11px;letter-spacing:.2em;color:var(--gray,#8C8A85);margin-bottom:10px}
-.next a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;color:var(--ink,#1B1B1B)}
+.next a{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:16px;color:var(--ink,#1B1B1B)}
 .next a b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,6.4vw,34px);letter-spacing:-.01em}
 .next a span{font-size:13px;color:var(--gray,#8C8A85);text-align:right}
 .next a i{font-style:normal;color:var(--m100,#E4007F);font-size:22px}
 
 /* 푸터 */
-.gft{margin-top:64px;padding:36px var(--pad,22px) 48px;text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:var(--gray,#8C8A85)}
+.gft{margin-top:64px;padding:36px var(--edge) 48px;text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:var(--gray,#8C8A85)}
 .gft nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:18px}
 .gft nav a{font-size:13px;color:var(--ink,#1B1B1B);border-bottom:1px solid var(--line,#CFCCC5);padding-bottom:1px}
 .gft nav a[aria-current]{color:var(--m100,#E4007F);border-color:var(--m100,#E4007F)}
 .gft p{margin:6px 0}
 .gft a{color:inherit}
 .gft .contact a{color:var(--ink,#1B1B1B)}
+
+/* 떠 있는 바로가기: 왼쪽 아래 고정 — 오픈채팅 · 제작상담 · 맨 위로 */
+.dock{position:fixed;z-index:55;left:max(8px,calc((100% - var(--max)) / 2 - 64px));bottom:calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px;font-family:var(--sans)}
+.dock a,.dock button{width:48px;height:48px;display:grid;place-items:center;justify-items:center;align-content:center;text-align:center;gap:2px;background:var(--wall,#F5F4F0);border:1px solid var(--line,#CFCCC5);color:var(--ink,#1B1B1B);padding:0;cursor:pointer;font:inherit;transition:border-color .3s,color .3s,opacity .35s,transform .35s cubic-bezier(.65,0,.35,1)}
+.dock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.dock small{display:block;width:100%;text-align:center;font-size:9px;letter-spacing:.02em;line-height:1}
+.dock .ask{color:var(--m100,#E4007F);border-color:var(--m100,#E4007F)}
+.dock a:hover,.dock button:hover{border-color:var(--ink,#1B1B1B)}
+.dock .top{opacity:0;transform:translateY(8px);pointer-events:none}
+.dock.scrolled .top{opacity:1;transform:none;pointer-events:auto}
+@media (max-width:759px){.dock{gap:6px}.dock a,.dock button{width:40px;height:40px;background:rgba(245,244,240,.94)}.dock small{font-size:8px}}
+@media print{.dock,.gnb{display:none}}
