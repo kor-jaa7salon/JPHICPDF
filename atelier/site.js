@@ -2,7 +2,7 @@
 // 메뉴를 바꾸려면 아래 MENU / ORDER 만 고치면 홈 · /atelier · /mov · /logo · /agency · /weare 에 모두 반영됨.
 (function(){
 'use strict';
-var MENU=[['/atelier','출력','대형 출력 · 칼선 · 굿즈 · 인쇄 파일'],['/mov','영상','브랜드 쇼츠 · 매장 영상 · 모션'],['/logo','로고','AI 이미지 · 로고를 쓸 수 있는 파일로'],['/agency','전담','리사이징 · 시즌 디자인 · 브랜드 가이드']];
+var MENU=[['/atelier','전시출력','전시월 · 포토존 · 대형 출력 · 칼선 굿즈 · 인쇄 파일'],['/mov','영상','브랜드 쇼츠 · 매장 영상 · 모션'],['/logo','로고','AI 이미지 · 로고를 쓸 수 있는 파일로'],['/agency','전담','리사이징 · 시즌 디자인 · 브랜드 가이드']];
 var ORDER=[['/','홈','제이픽이 하는 일'],MENU[0],MENU[1],MENU[2],MENU[3],['/weare','회사 소개','스케치 한 장에서 현장까지 6단계']];
 var path=location.pathname.replace(/\/index\.html$/,'').replace(/\/$/,'')||'/';
 function cur(u){return u===path||(u!=='/'&&path.indexOf(u+'/')===0)}

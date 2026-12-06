@@ -19,7 +19,7 @@
 
 ## 사이트 구조 (2026-12-06 정리)
 
-- 메뉴 4개 + 회사: 홈(/) · 출력(/atelier) · 영상(/mov) · 로고(/logo) · 전담(/agency) · 회사 소개(/weare). 기준은 "손님이 머물며 다 보고 신뢰하게, 이탈 없이".
+- 메뉴 4개 + 회사: 홈(/) · 전시출력(/atelier) · 영상(/mov) · 로고(/logo) · 전담(/agency) · 회사 소개(/weare). 기준은 "손님이 머물며 다 보고 신뢰하게, 이탈 없이".
 - 합친 페이지: /pdf→/atelier#print, /motion→/mov#plan, /core→/logo#draft (vercel.json `redirects`). 이전 디자인은 /universe/<이름> (검색 제외).
 - 상단 고정 메뉴·다음 방(NEXT)·푸터는 `atelier/site.js`·`site.css` 하나로 모든 페이지에 들어감. 메뉴를 바꿀 땐 site.js의 MENU/ORDER만 고친다. 새 페이지에도 이 두 파일을 넣는다.
 - /logo·/agency·/weare HTML과 /atelier·/mov 안의 `CHAPTER:… BEGIN/END` 사이는 `tools/pages/gen2.py`(내용은 `gen_services.py`)가 만든다. 고칠 땐 생성기 수정 → `python3 tools/pages/gen2.py` → `python3 tools/seo_apply.py`.
