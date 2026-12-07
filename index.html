@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap">
 <link rel="stylesheet" href="/atelier/atelier.css">
 <link rel="stylesheet" href="/atelier/consult.css">
+<link rel="stylesheet" href="/atelier/stage.css">
 <link rel="stylesheet" href="/atelier/site.css">
 <style>
 /* 홈 전용 — 아틀리에 기준(선 1px·각진 모서리·강조색 M100 하나) 안에서 */
@@ -110,62 +111,6 @@
     </div>
   </figure>
 
-  <!-- 전문 분야 -->
-  <section class="sec reveal" aria-labelledby="whyTitle">
-    <p class="room-no"><b>Expertise</b> 전문 분야</p>
-    <h2 id="whyTitle">크게 출력하면<br><span class="hl">왜 깨질까요?</span></h2>
-    <p class="body">화면에서 선명하던 이미지도 수 미터 크기로 출력하면 픽셀이 그대로 커져 계단처럼 보입니다. 출력 크기를 기준으로 이미지를 다시 정리해야 합니다.</p>
-    <figure class="dia-wrap">
-      <div class="dia">
-        <div>
-          <svg viewBox="0 0 120 120" role="img" aria-label="작은 이미지를 그대로 확대해 계단처럼 보이는 원">
-            <g fill="#CFCCC5">
-              <rect x="40" y="10" width="40" height="10"/><rect x="25" y="20" width="70" height="10"/>
-              <rect x="15" y="30" width="90" height="15"/><rect x="10" y="45" width="100" height="30"/>
-              <rect x="15" y="75" width="90" height="15"/><rect x="25" y="90" width="70" height="10"/>
-              <rect x="40" y="100" width="40" height="10"/>
-            </g>
-          </svg>
-          <figcaption>원본을 그대로 확대</figcaption>
-        </div>
-        <span class="arr" aria-hidden="true">→</span>
-        <div>
-          <svg viewBox="0 0 120 120" role="img" aria-label="출력 크기에 맞춰 매끄러운 선으로 다시 정리한 원">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#1B1B1B" stroke-width="1.5"/>
-            <g fill="#FFFFFF" stroke="#E4007F" stroke-width="1.5">
-              <rect x="56" y="6" width="8" height="8"/><rect x="106" y="56" width="8" height="8"/>
-              <rect x="56" y="106" width="8" height="8"/><rect x="6" y="56" width="8" height="8"/>
-            </g>
-          </svg>
-          <figcaption>출력 크기 기준으로 정리</figcaption>
-        </div>
-      </div>
-      <p class="fine">이해를 돕는 도식이며 실제 작업 결과물이 아닙니다.</p>
-    </figure>
-    <ol class="mlist">
-      <li><span class="n">01</span><b>보정<em>Retouch</em></b><span>출력 크기에 맞춰 해상도와 노이즈, 경계를 정리합니다.</span></li>
-      <li><span class="n">02</span><b>벡터화<em>Vector</em></b><span>로고·도형·글자를 선으로 다시 그려 크기 제약을 줄입니다.</span></li>
-      <li><span class="n">03</span><b>재제작<em>Tracing</em></b><span>원본 자료가 훼손되었거나 품질이 부족한 부분은 출력 크기에 맞춰 새로 그립니다.</span></li>
-    </ol>
-    <p class="fine">원본 상태에 따라 알맞은 방법과 결과가 달라지며, 완전한 복원을 보장하지는 않습니다.</p>
-  </section>
-
-  <!-- 제작 범위 -->
-  <section class="sec reveal" aria-labelledby="rangeTitle">
-    <p class="room-no"><b>Range</b> 제작 범위</p>
-    <h2 id="rangeTitle">한 장의 이미지에서<br><span class="hl">공간 전체까지.</span></h2>
-    <ol class="rlist">
-      <li><span class="n">01</span><b>포스터·키비주얼</b><span>행사와 캠페인의 얼굴이 되는 메인 비주얼</span><a href="/atelier#room1">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM8 8h8M8 12h5"/></svg></li>
-      <li><span class="n">02</span><b>타이틀 타이포그래픽</b><span>행사명·슬로건을 그래픽 글자로</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></li>
-      <li><span class="n">03</span><b>대형실사·배너·현수막</b><span>크게 출력해도 선명한 실사 출력물</span><a href="/atelier#print">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v10H3zM7 15v5M17 15v5"/></svg></li>
-      <li><span class="n">04</span><b>전시월·가벽·포토존</b><span>공간에 맞춘 벽면과 포토존 그래픽</span><a href="/atelier#room1">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 20V9l8 2v9"/></svg></li>
-      <li><span class="n">05</span><b>입체 등신대·스카시·칼선</b><span>모양대로 잘라 세우는 입체 제작물</span><a href="/atelier#room2">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM7 21v-6l-2-4h14l-2 4v6"/></svg></li>
-      <li><span class="n">06</span><b>전광판 LED용 이미지·영상</b><span>화면 비율에 맞춘 이미지와 모션</span><a href="/mov">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM10 8l4 2-4 2zM8 20h8"/></svg></li>
-      <li><span class="n">07</span><b>기업판촉물·굿즈</b><span>로고와 메시지를 담은 판촉물</span><a href="/atelier#room3">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8a3 3 0 0 1 6 0"/></svg></li>
-    </ol>
-  </section>
-
-  <!-- 바로가기: 작품 보기 · 영상 제작 -->
   <section class="doors" id="case" aria-labelledby="caseTitle">
     <p class="room-no" id="caseTitle"><b>Case Study</b> 작업으로 보는 제이픽</p>
     <a class="door reveal" href="/atelier">
@@ -185,6 +130,49 @@
       </div>
     </a>
   </section>
+
+  <!-- 전문 분야 -->
+  <section class="sec" aria-labelledby="whyTitle">
+    <p class="room-no"><b>Expertise</b> 전문 분야</p>
+    <h2 id="whyTitle">크게 출력하면<br><span class="hl">왜 깨질까요?</span></h2>
+    <p class="body">화면에서 선명하던 이미지도 수 미터 크기로 출력하면 픽셀이 그대로 커져 계단처럼 보입니다. 출력 크기를 기준으로 이미지를 다시 정리해야 합니다.</p>
+    <div class="solve">
+      <div class="stage" data-gap=".3" style="--ar:1">
+        <div class="stack">
+          <div class="L ground" data-l="0"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><g fill="#CFCCC5"><rect x="36" y="10" width="48" height="12"/><rect x="12" y="22" width="96" height="12"/><rect x="12" y="34" width="96" height="12"/><rect x="0" y="46" width="120" height="12"/><rect x="0" y="58" width="120" height="12"/><rect x="12" y="70" width="96" height="12"/><rect x="12" y="82" width="96" height="12"/><rect x="24" y="94" width="72" height="12"/></g></svg><span class="chip" style="left:8px;top:8px;border-color:var(--line);color:var(--gray)">원본 그대로 확대</span></div>
+          <div class="L sheet" data-l="1"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><g fill="#B9B5AC"><rect x="44" y="10" width="32" height="4"/><rect x="36" y="14" width="48" height="4"/><rect x="28" y="18" width="64" height="4"/><rect x="24" y="22" width="72" height="4"/><rect x="20" y="26" width="80" height="4"/><rect x="16" y="30" width="88" height="4"/><rect x="16" y="34" width="88" height="4"/><rect x="12" y="38" width="96" height="4"/><rect x="12" y="42" width="96" height="4"/><rect x="8" y="46" width="104" height="4"/><rect x="8" y="50" width="104" height="4"/><rect x="8" y="54" width="104" height="4"/><rect x="8" y="58" width="104" height="4"/><rect x="8" y="62" width="104" height="4"/><rect x="8" y="66" width="104" height="4"/><rect x="8" y="70" width="104" height="4"/><rect x="12" y="74" width="96" height="4"/><rect x="12" y="78" width="96" height="4"/><rect x="16" y="82" width="88" height="4"/><rect x="16" y="86" width="88" height="4"/><rect x="20" y="90" width="80" height="4"/><rect x="24" y="94" width="72" height="4"/><rect x="28" y="98" width="64" height="4"/><rect x="36" y="102" width="48" height="4"/><rect x="44" y="106" width="32" height="4"/></g></svg><span class="chip" style="right:8px;top:8px">RETOUCH</span></div>
+          <div class="L sheet" data-l="2"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><circle cx="60" cy="60" r="50" fill="none" stroke="#1B1B1B" stroke-width="1.6"/><g fill="#fff" stroke="#E4007F" stroke-width="1.5"><rect x="56" y="6" width="8" height="8"/><rect x="106" y="56" width="8" height="8"/><rect x="56" y="106" width="8" height="8"/><rect x="6" y="56" width="8" height="8"/></g></svg><span class="chip" style="left:8px;bottom:8px">VECTOR</span></div>
+          <div class="L sheet" data-l="3"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><path d="M60 10 A50 50 0 0 1 110 60" fill="none" stroke="#E4007F" stroke-width="3"/><path d="M60 10 A50 50 0 0 1 110 60" fill="none" stroke="#E4007F" stroke-width="1" stroke-dasharray="3 3" transform="translate(5 -5)"/></svg><span class="chip" style="right:8px;bottom:8px">TRACING</span></div>
+        </div>
+        <p class="stage-cap" data-idle="스크롤하면 한 겹씩 보여드려요">스크롤하면 한 겹씩 보여드려요</p>
+      </div>
+      <ol class="steps-s">
+        <li class="st" data-step="1"><span class="n">01</span><h3><span class="t">보정</span><em>Retouch</em></h3><p>출력 크기에 맞춰 해상도와 노이즈, 경계를 정리합니다.</p></li>
+        <li class="st" data-step="2"><span class="n">02</span><h3><span class="t">벡터화</span><em>Vector</em></h3><p>로고·도형·글자를 선으로 다시 그려 크기 제약을 줄입니다.</p></li>
+        <li class="st" data-step="3"><span class="n">03</span><h3><span class="t">재제작</span><em>Tracing</em></h3><p>원본 자료가 훼손되었거나 품질이 부족한 부분은 출력 크기에 맞춰 새로 그립니다.</p></li>
+      </ol>
+    </div>
+    <p class="fine">이해를 돕는 도식이며 실제 작업 결과물이 아닙니다.</p>
+    <p class="fine">원본 상태에 따라 알맞은 방법과 결과가 달라지며, 완전한 복원을 보장하지는 않습니다.</p>
+  </section>
+
+  <!-- 제작 범위 -->
+  <section class="sec reveal" aria-labelledby="rangeTitle">
+    <p class="room-no"><b>Range</b> 제작 범위</p>
+    <h2 id="rangeTitle">한 장의 이미지에서<br><span class="hl">공간 전체까지.</span></h2>
+    <ol class="rlist">
+      <li><span class="n">01</span><b>포스터·키비주얼</b><span>행사와 캠페인의 얼굴이 되는 메인 비주얼</span><a href="/atelier#room1">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM8 8h8M8 12h5"/></svg></li>
+      <li><span class="n">02</span><b>타이틀 타이포그래픽</b><span>행사명·슬로건을 그래픽 글자로</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></li>
+      <li><span class="n">03</span><b>대형실사·배너·현수막</b><span>크게 출력해도 선명한 실사 출력물</span><a href="/atelier#print">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v10H3zM7 15v5M17 15v5"/></svg></li>
+      <li><span class="n">04</span><b>전시월·가벽·포토존</b><span>공간에 맞춘 벽면과 포토존 그래픽</span><a href="/atelier#room1">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 20V9l8 2v9"/></svg></li>
+      <li><span class="n">05</span><b>입체 등신대·스카시·칼선</b><span>모양대로 잘라 세우는 입체 제작물</span><a href="/atelier#room2">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM7 21v-6l-2-4h14l-2 4v6"/></svg></li>
+      <li><span class="n">06</span><b>전광판 LED용 이미지·영상</b><span>화면 비율에 맞춘 이미지와 모션</span><a href="/mov">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM10 8l4 2-4 2zM8 20h8"/></svg></li>
+      <li><span class="n">07</span><b>기업판촉물·굿즈</b><span>로고와 메시지를 담은 판촉물</span><a href="/atelier#room3">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8a3 3 0 0 1 6 0"/></svg></li>
+    </ol>
+  </section>
+
+  <!-- 바로가기: 작품 보기 · 영상 제작 -->
+
 
   <section class="closing reveal">
     <p class="lead-in">제이픽에게 스토리를 먼저 들려주세요.<br>
@@ -339,6 +327,7 @@
 <script src="/new/consult-engine.js"></script>
 <script src="/atelier/consult-ui.js"></script>
 <script src="/atelier/consult-app.js"></script>
+<script src="/atelier/service.js"></script>
 <script src="/atelier/site.js"></script>
 </body>
 </html>
