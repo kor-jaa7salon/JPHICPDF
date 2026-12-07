@@ -132,7 +132,7 @@ def page(d):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{E(d["title"])}">
 <meta property="og:description" content="{E(d["desc"])}">
-<meta property="og:image" content="https://jphic.co.kr/atelier/assets/og.jpg">
+<meta property="og:image" content="https://www.jphic.co.kr/atelier/assets/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F5F4F0'/%3E%3Cpath d='M12 12h10M12 12v10M52 12H42M52 12v10M12 52h10M12 52V42M52 52H42M52 52V42' stroke='%23E4007F' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">

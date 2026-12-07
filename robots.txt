@@ -35,4 +35,4 @@ Disallow: /CLAUDE.md
 Disallow: /seo/
 Disallow: /tools/
 
-Sitemap: https://jphic.co.kr/sitemap.xml
+Sitemap: https://www.jphic.co.kr/sitemap.xml

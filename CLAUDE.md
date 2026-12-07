@@ -1,6 +1,7 @@
 # jphic.co.kr 저장소 규칙
 
-정적 HTML 사이트. GitHub `kor-jaa7salon/JPHICPDF` main에 올리면 Vercel이 바로 배포한다. 대표는 비개발자라 코드 설명보다 결과를 짧게 알린다.
+정적 HTML 사이트. GitHub `kor-jaa7salon/JPHICPDF` main에 올리면 Vercel이 바로 배포한다.
+**대표 주소는 `https://www.jphic.co.kr`** — Vercel이 jphic.co.kr(www 없음)을 www로 넘긴다(2026-12-07 확인). canonical·사이트맵·구조화 데이터는 모두 www로 쓴다. www 없는 주소를 대표로 쓰면 모든 페이지가 '리디렉션이 포함된 페이지'로 빠진다. 대표는 비개발자라 코드 설명보다 결과를 짧게 알린다.
 
 ## 검색·AI 노출(SEO) — 2026-12-06 세팅 완료, 다시 만들지 말 것
 
@@ -14,8 +15,8 @@
   - 그 뒤 `python3 tools/seo_apply.py` 실행 → `--check`가 통과하는지 확인 → 커밋
 - 페이지에 자체 JSON-LD가 있으면(예: /mov) 스크립트가 그대로 두고 canonical·og:url만 관리한다.
 - 회사 정보(서비스 목록·연락처·설명)를 바꾸려면 `pages.json`의 `org`만 고친다.
-- 구글·네이버·빙 소유권 확인 태그는 `pages.json`의 `verification`에 넣는다(홈에 자동 삽입). 지우면 확인이 풀리니 그대로 둔다. 구글은 2026-12-06 `https://jphic.co.kr/` URL 접두어 속성으로 등록, 네이버도 2026-12-06 태그 추가.
-- 대표 계정으로 해야 하는 일(코드로 못 함): 구글 서치콘솔(등록됨)·네이버 서치어드바이저(등록·사이트맵 제출됨)·빙 웹마스터 도구에 사이트 등록 후 `https://jphic.co.kr/sitemap.xml` 제출.
+- 구글·네이버·빙 소유권 확인 태그는 `pages.json`의 `verification`에 넣는다(홈에 자동 삽입). 지우면 확인이 풀리니 그대로 둔다. 구글은 2026-12-06 `https://jphic.co.kr/` URL 접두어 속성으로 등록(2026-12-07 www 속성 `https://www.jphic.co.kr/` 추가 안내), 네이버도 2026-12-06 태그 추가.
+- 대표 계정으로 해야 하는 일(코드로 못 함): 구글 서치콘솔(등록됨)·네이버 서치어드바이저(등록·사이트맵 제출됨)·빙 웹마스터 도구에 사이트 등록 후 `https://www.jphic.co.kr/sitemap.xml` 제출.
 
 ## 사이트 구조 (2026-12-06 정리)
 
