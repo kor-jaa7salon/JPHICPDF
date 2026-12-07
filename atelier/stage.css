@@ -41,7 +41,6 @@
 @media (min-width:760px){
   .solve{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
   .stage{height:100vh;max-height:none;background:none}
-  .stage-cap{display:block}
   .stack{width:min(26vw,300px)}
   .stage.tall .stack{width:min(15vw,190px)}
   .stage.wide .stack{width:min(32vw,380px)}
