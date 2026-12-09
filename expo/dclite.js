@@ -40,23 +40,24 @@
   }
   function attr(node, name) { for (var i = 0; i < node.a.length; i++) if (node.a[i][0] === name) return node.a[i][1]; return null; }
 
-  /* 템플릿 → 가상 노드 */
-  function render(nodes, scope, comps, out, svg) {
+  /* 템플릿 → 가상 노드. sc-for · sc-if · dc-import 는 묶음(f)으로 남겨, 열리고 닫혀도 뒤쪽 요소가 다시 만들어지지 않게 한다 */
+  function render(nodes, scope, comps, svg) {
+    var out = [];
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];
       if (typeof n === 'string') { out.push({ k: 't', v: n.indexOf('{{') < 0 ? n : value(n, scope) }); continue; }
       if (n.t === 'sc-for') {
-        var list = value(attr(n, 'list') || '', scope) || [], as = attr(n, 'as') || 'item';
-        for (var x = 0; x < list.length; x++) { var b = {}; b[as] = list[x]; render(n.c, scope.concat([b]), comps, out, svg); }
+        var list = value(attr(n, 'list') || '', scope) || [], as = attr(n, 'as') || 'item', items = [];
+        for (var x = 0; x < list.length; x++) { var b = {}; b[as] = list[x]; items.push({ k: 'f', kids: render(n.c, scope.concat([b]), comps, svg) }); }
+        out.push({ k: 'f', kids: items });
         continue;
       }
-      if (n.t === 'sc-if') { if (value(attr(n, 'value') || '', scope)) render(n.c, scope, comps, out, svg); continue; }
+      if (n.t === 'sc-if') { out.push({ k: 'f', kids: value(attr(n, 'value') || '', scope) ? render(n.c, scope, comps, svg) : [] }); continue; }
       if (n.t === 'dc-import') {
-        var comp = comps[attr(n, 'name')];
-        if (!comp) continue;
-        var props = {};
+        var comp = comps[attr(n, 'name')], props = {};
+        if (!comp) { out.push({ k: 'f', kids: [] }); continue; }
         n.a.forEach(function (p) { if (p[0] !== 'name' && p[0].indexOf('hint-') !== 0) props[p[0]] = value(p[1], scope); });
-        render(comp.tree, [new comp.cls(props).renderVals()], comps, out, svg);
+        out.push({ k: 'f', kids: render(comp.tree, [new comp.cls(props).renderVals()], comps, svg) });
         continue;
       }
       var inSvg = svg || n.t === 'svg', at = {}, on = {};
@@ -67,9 +68,7 @@
         if (nm.slice(0, 2) === 'on' && typeof v === 'function') on[nm] = v;
         else if (typeof v !== 'function' && (v === null || typeof v !== 'object')) at[nm] = v;
       }
-      var kids = [];
-      render(n.c, scope, comps, kids, inSvg);
-      out.push({ k: 'e', tag: n.t, svg: inSvg, at: at, on: on, kids: kids });
+      out.push({ k: 'e', tag: n.t, svg: inSvg, at: at, on: on, kids: render(n.c, scope, comps, inSvg) });
     }
     return out;
   }
@@ -80,6 +79,7 @@
   function html(vs) {
     return vs.map(function (v) {
       if (v.k === 't') return esc(v.v == null ? '' : v.v);
+      if (v.k === 'f') return html(v.kids);
       var s = '<' + v.tag;
       for (var k in v.at) { var x = v.at[k]; if (x === false || x == null) continue; s += x === true ? ' ' + k : ' ' + k + '="' + escA(x) + '"'; }
       s += '>';
@@ -96,17 +96,29 @@
   }
   function create(v) {
     if (v.k === 't') return (v.el = document.createTextNode(v.v == null ? '' : v.v));
+    if (v.k === 'f') {
+      var fr = document.createDocumentFragment();
+      v.kids.forEach(function (c) { fr.appendChild(create(c)); });
+      fr.appendChild(v.end = document.createComment(''));
+      return fr;
+    }
     var el = v.svg ? document.createElementNS(SVGNS, v.tag) : document.createElement(v.tag);
     for (var k in v.at) setA(el, k, v.at[k]);
     for (var e in v.on) el[e] = v.on[e];
     v.kids.forEach(function (c) { el.appendChild(create(c)); });
     return (v.el = el);
   }
-  function patch(parent, olds, news) {
+  function first(v) { return v.k === 'f' ? (v.kids.length ? first(v.kids[0]) : v.end) : v.el; }
+  function drop(v) {
+    if (v.k === 'f') { v.kids.forEach(drop); if (v.end && v.end.parentNode) v.end.parentNode.removeChild(v.end); return; }
+    if (v.el && v.el.parentNode) v.el.parentNode.removeChild(v.el);
+  }
+  function patch(parent, olds, news, endRef) {
     for (var i = 0; i < news.length; i++) {
       var o = olds[i], n = news[i];
-      if (!o) { parent.appendChild(create(n)); continue; }
-      if (o.k !== n.k || o.tag !== n.tag || o.svg !== n.svg) { parent.replaceChild(create(n), o.el); continue; }
+      if (!o) { parent.insertBefore(create(n), endRef || null); continue; }
+      if (o.k !== n.k || (n.k === 'e' && (o.tag !== n.tag || o.svg !== n.svg))) { parent.insertBefore(create(n), first(o)); drop(o); continue; }
+      if (n.k === 'f') { n.end = o.end; patch(parent, o.kids, n.kids, o.end); continue; }
       n.el = o.el;
       if (n.k === 't') { if (o.v !== n.v) n.el.nodeValue = n.v == null ? '' : n.v; continue; }
       var k;
@@ -114,22 +126,22 @@
       for (k in o.at) if (!(k in n.at)) n.el.removeAttribute(k);
       for (k in n.on) n.el[k] = n.on[k];
       for (k in o.on) if (!(k in n.on)) n.el[k] = null;
-      patch(n.el, o.kids, n.kids);
+      patch(n.el, o.kids, n.kids, null);
     }
-    for (var j = news.length; j < olds.length; j++) if (olds[j].el && olds[j].el.parentNode === parent) parent.removeChild(olds[j].el);
+    for (var j = news.length; j < olds.length; j++) drop(olds[j]);
   }
 
   function mount(el, Cls, tree, comps) {
-    var inst = new Cls({}), cur = null, pending = false;
-    function draw() { pending = false; var next = render(tree, [inst.renderVals()], comps, [], false); patch(el, cur, next); cur = next; }
+    var inst = new Cls({}), cur = [], pending = false;
+    function draw() { pending = false; var next = render(tree, [inst.renderVals()], comps, false); patch(el, cur, next, null); cur = next; }
     inst._queue = function () { if (!pending) { pending = true; Promise.resolve().then(draw); } };
     while (el.firstChild) el.removeChild(el.firstChild);
-    cur = [];
     draw();
     if (inst.componentDidMount) inst.componentDidMount();
+    if (typeof document !== 'undefined') document.documentElement.classList.remove('jpin');
     return inst;
   }
-  function prerender(Cls, tree, comps) { return html(render(tree, [new Cls({}).renderVals()], comps, [], false)); }
+  function prerender(Cls, tree, comps) { return html(render(tree, [new Cls({}).renderVals()], comps, false)); }
 
   var api = { DCLogic: DCLogic, mount: mount, prerender: prerender };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

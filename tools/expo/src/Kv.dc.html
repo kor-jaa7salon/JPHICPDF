@@ -149,7 +149,7 @@ class Component extends DCLogic {
     return {
       t: t,
       info: t.info || [],
-      boxS: 'position:relative;overflow:hidden;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;background-color:' + (P === 'scashi' ? '#ECEAE6' : P === 'leaflet' ? '#FFFFFF' : t.bg) + ';color:' + t.ink + ";font-family:'Noto Sans KR',sans-serif;" + ct,
+      boxS: 'position:relative;overflow:hidden;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;background-color:' + (P === 'scashi' ? '#ECEAE6' : P === 'leaflet' ? '#FFFFFF' : t.bg) + ';color:' + t.ink + ";font-family:'Noto Sans KR',sans-serif;" + 'transition:width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);',
       s1S: this.shp(g.a, noShape),
       s2S: this.shp(g.b, noShape),
       showZone: !special && P !== 'bars',

@@ -119,6 +119,8 @@ def build(p, kv):
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>try{{if(sessionStorage.getItem('jpNav')==='1')document.documentElement.classList.add('jpin')}}catch(e){{}}</script>
+<style>html.jpin body::after{{content:"";position:fixed;inset:0;z-index:300;background:#1F3FE0}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{html.escape(p['title'])}</title>
 <meta name="description" content="{html.escape(p['desc'], quote=True)}">

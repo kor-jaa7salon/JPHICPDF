@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('jpNav')==='1')document.documentElement.classList.add('jpin')}catch(e){}</script>
+<style>html.jpin body::after{content:"";position:fixed;inset:0;z-index:300;background:#1F3FE0}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>제이픽 JPHIC AGENCY — 고민은 덜고, 브랜드는 쌓고</title>
 <meta name="description" content="관리비는 가볍게, 브랜드 히스토리는 기억해 두고, 문구와 디자인 결정은 제이픽이 함께해요. 플랫폼 리사이징 · 시즌 프로모션 · 브랜드 가이드 전담 디자인.">
@@ -625,7 +627,7 @@ class Component extends DCLogic {
     return {
       t: t,
       info: t.info || [],
-      boxS: 'position:relative;overflow:hidden;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;background-color:' + (P === 'scashi' ? '#ECEAE6' : P === 'leaflet' ? '#FFFFFF' : t.bg) + ';color:' + t.ink + ";font-family:'Noto Sans KR',sans-serif;" + ct,
+      boxS: 'position:relative;overflow:hidden;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;background-color:' + (P === 'scashi' ? '#ECEAE6' : P === 'leaflet' ? '#FFFFFF' : t.bg) + ';color:' + t.ink + ";font-family:'Noto Sans KR',sans-serif;" + 'transition:width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);',
       s1S: this.shp(g.a, noShape),
       s2S: this.shp(g.b, noShape),
       showZone: !special && P !== 'bars',

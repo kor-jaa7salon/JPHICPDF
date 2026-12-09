@@ -293,7 +293,7 @@ a{color:#111111}a:hover{color:#1F3FE0}
 <span style="position: absolute; right: -20px; bottom: -1px; width: 12px; height: 1px; background-color: #5C7BFF"></span>
 <span style="position: absolute; right: -1px; bottom: -20px; width: 1px; height: 12px; background-color: #5C7BFF"></span>
 <div style="position: absolute; inset: 0; overflow: hidden">
-<sc-for list="{{vars}}" as="v" hint-placeholder-count="7"><div style="{{v.layS}}"><dc-import name="Kv" t="{{mtheme}}" m="{{v}}" fade="{{fade}}" hint-size="{{v.hint}}"></dc-import></div></sc-for>
+<div style="{{vLay}}"><dc-import name="Kv" t="{{mtheme}}" m="{{vCur}}" fade="{{fade}}" hint-size="{{vHint}}"></dc-import></div>
 </div>
 <div style="{{personS}}" aria-hidden="true"><div style="width: 34%; aspect-ratio: 1; border-radius: 50%; background-color: #D6D6D6; margin: 0 auto"></div><div style="width: 70%; flex: 1; margin: 6% auto 0; border-radius: 40% 40% 6% 6%; background-color: #D6D6D6"></div></div>
 <p style="{{personCap}}">사람 170cm</p>
@@ -666,6 +666,9 @@ class Component extends DCLogic {
       vTitle: 'position:absolute;left:0;right:0;top:88px;z-index:3;pointer-events:none;opacity:' + (st.vpin ? 1 : 0) + ';transform:translateY(' + (st.vpin ? 0 : 24) + 'px);transition:opacity .6s ease,transform .8s ' + calm + ';',
       vzS: 'position:relative;height:' + (H * 7) + 'px;',
       vzStick: 'position:sticky;top:0;height:' + H + 'px;',
+      vCur: cur,
+      vHint: cur.w + 'px,' + cur.h + 'px',
+      vLay: 'position:absolute;left:0;top:0;width:' + cur.w + 'px;height:' + cur.h + 'px;transform-origin:0 0;transform:scale(' + csc.toFixed(3) + ');transition:transform .8s ' + calm + ',width .8s ' + calm + ',height .8s ' + calm + ';',
       vFrame: 'position:relative;width:' + bw + 'px;height:' + bh + 'px;outline:1px solid rgba(255,255,255,0.18);transition:width .8s ' + calm + ',height .8s ' + calm + ';',
       personS: 'position:absolute;bottom:0;left:-' + (pw + 22) + 'px;width:' + pw + 'px;height:' + ph + 'px;display:flex;flex-direction:column;opacity:' + (cur.big ? 1 : 0) + ';transition:opacity .6s ease;',
       personCap: 'position:absolute;bottom:-28px;left:-' + (pw + 40) + 'px;margin:0;font-size:12px;color:#8A8A8A;white-space:nowrap;opacity:' + (cur.big ? 1 : 0) + ';transition:opacity .6s ease;',
