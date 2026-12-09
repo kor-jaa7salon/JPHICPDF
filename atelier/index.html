@@ -1,15 +1,15 @@
-<!-- 2026-11-20: 첫 문장을 "AI로 뽑은 작은 이미지를, 크고 예쁘게"로 변경. 2026-11-19: JPHIC Atelier 시제품 — 오픈채팅으로 이미 연결된 분께 보내는 갤러리 페이지. 누르지 않아도 스크롤만으로 끝까지 보이게. 사진은 임시(배너·베이커리 이미지)이며 실제 포트폴리오로 교체 예정. -->
+<!-- 2026-12-06: 홈 — /new(상담형 홈 기획)의 내용을 아틀리에 디자인 기준(웜 화이트 벽·먹색·M100, 작품은 배너)으로. 이전 어두운 홈은 /universe 에 보관. -->
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 2026-12-09: 예전 /atelier(지금 /atelier/ai) 위치 주소로 들어오면 그 페이지로 */(function(h){if(h&&['print','printT','room1','room2','room3','room4','r1','r2','r3','r4','salon','lineup','frame','floor','boxes','morph','blind','monA','monB','screenScroll','reshuffle'].indexOf(h.slice(1))>=0)location.replace("/atelier/ai"+h)})(location.hash);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>JPHIC Atelier — AI로 뽑은 작은 이미지를 크고 예쁜 디자인 파일로</title>
-<meta name="description" content="AI로 뽑은 작은 이미지를 크게 써도 깨지지 않는 디자인 파일로. 키비주얼 하나에서 전시월·포토존·게이트, 칼선 굿즈와 매장 사이니지까지 만드는 제이픽 아틀리에.">
+<title>제이픽 JPHIC — 작은 이미지도 크게, 공간에 맞게 디자인하는 곳</title>
 <meta name="theme-color" content="#F5F4F0">
 <meta property="og:type" content="website">
-<meta property="og:title" content="JPHIC Atelier — AI로 뽑은 작은 이미지를, 크고 예쁘게">
-<meta property="og:description" content="출력할 수 있는 디자인 파일로 만드는 곳, 제이픽 JPHIC.">
+<meta property="og:title" content="제이픽 JPHIC — 작은 이미지도 크게, 공간에 맞게">
+<meta property="og:description" content="이야기를 먼저 듣고 만드는 곳, 제이픽 JPHIC.">
 <meta property="og:image" content="https://www.jphic.co.kr/atelier/assets/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F5F4F0'/%3E%3Cpath d='M12 12h10M12 12v10M52 12H42M52 12v10M12 52h10M12 52V42M52 52H42M52 52V42' stroke='%23E4007F' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -21,133 +21,179 @@
 <link rel="stylesheet" href="/atelier/consult.css">
 <link rel="stylesheet" href="/atelier/stage.css">
 <link rel="stylesheet" href="/atelier/site.css">
+<style>
+/* 홈 전용 — 아틀리에 기준(선 1px·각진 모서리·강조색 M100 하나) 안에서 */
+.intro{padding:14vh var(--pad) 8vh}
+.intro .scroll-hint{margin-top:8vh}
+.kv-frame{position:relative;margin:0 var(--pad)}
+.kv-frame .pic{position:relative;aspect-ratio:3/4;background:#E8E6E0}
+.kv-frame video,.kv-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kv-frame .crop{width:14px;height:14px}
+@media(min-width:760px){.kv-frame{width:64%;margin:0 auto}}
+
+/* 바로가기 두 개: 아틀리에 · 영상제작 */
+.doors{margin-top:var(--gap-room);padding:0 var(--pad)}
+.door{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.door:last-child{border-bottom:1px solid var(--line)}
+.door .thumb{aspect-ratio:3/4;background:#E8E6E0;overflow:hidden}
+.door .thumb img{width:100%;height:100%;object-fit:cover}
+.door .thumb.white{background:#fff}.door .thumb.white img{object-fit:contain;padding:14%}
+.door h2{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.01em;margin:0 0 6px}
+.door h2 small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:var(--gray);margin-bottom:6px}
+.door p{font-size:14px;line-height:1.75;color:#3a3a3a;margin:0 0 10px}
+.door .go{display:inline-block;font-size:14px;font-weight:600;color:var(--m100);padding-bottom:2px;border-bottom:1px solid currentColor}
+@media(min-width:760px){.door{grid-template-columns:150px 1fr;gap:28px}.door h2{font-size:26px}}
+
+/* 진행 순서 */
+.steps-room{margin-top:var(--gap-room);padding:0 var(--pad)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:16px 0;border-top:1px solid var(--line);counter-increment:s}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s,decimal-leading-zero);grid-row:span 2;color:var(--m100);font-weight:600;font-size:15px}
+.steps b{font-weight:600;font-size:15px}
+.steps span{font-size:14px;line-height:1.7;color:#3a3a3a}
+
+.consult{margin-top:var(--gap-room)}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:0 0 14px;font-size:12px;letter-spacing:.06em}
+.foot-links a{border-bottom:1px solid var(--line);padding-bottom:1px}
+
+/* 전문 분야 · 제작 범위 (/new에서 가져옴, 아틀리에 기준으로) */
+.sec{margin-top:var(--gap-room);padding:0 var(--pad)}
+.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,6.4vw,40px);line-height:1.4;letter-spacing:-.02em;margin:0 0 18px}
+.sec .body{font-size:16px;line-height:1.9;color:#3a3a3a;margin:0 0 36px}
+.fine{font-size:11px;color:var(--gray);letter-spacing:.02em;line-height:1.7;margin:12px 0 0}
+.dia{display:grid;grid-template-columns:1fr 28px 1fr;align-items:center;gap:8px;padding:28px 18px;background:#fff;border:1px solid var(--line)}
+.dia svg{width:100%;max-width:150px;margin:0 auto;display:block}
+.dia figcaption{text-align:center;margin-top:12px}
+.dia .arr{color:var(--m100);text-align:center;font-size:18px}
+.mlist,.rlist{list-style:none;margin:40px 0 0;padding:0}
+.mlist li,.rlist li{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:18px 0;border-top:1px solid var(--line)}
+.mlist li:last-child,.rlist li:last-child{border-bottom:1px solid var(--line)}
+.mlist .n,.rlist .n{color:var(--m100);font-weight:600;font-size:15px;grid-row:span 3}
+.mlist b,.rlist b{font-weight:600;font-size:15px}
+.mlist b em{font-style:normal;font-size:11px;color:var(--gray);letter-spacing:.08em;margin-left:6px;font-weight:400}
+.mlist span,.rlist span{font-size:14px;line-height:1.7;color:#3a3a3a}
+.rlist li{grid-template-columns:44px 1fr 28px}
+.rlist .n{grid-column:1;grid-row:1 / span 3}
+.rlist b{grid-row:1}.rlist span{grid-row:2}.rlist a{grid-row:3}
+.rlist svg{grid-column:3;grid-row:1 / span 2;width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;align-self:center}
+.rlist b,.rlist span,.rlist a{grid-column:2}
+.rlist a{justify-self:start;margin-top:6px;font-size:13px;color:var(--m100);border-bottom:1px solid currentColor;padding-bottom:1px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-06LPWZ6RLL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-06LPWZ6RLL');</script>
 <!-- SEO:BEGIN (tools/seo_apply.py가 관리 — 직접 고치지 말고 seo/pages.json 수정) -->
 <link rel="canonical" href="https://www.jphic.co.kr/atelier">
 <meta property="og:url" content="https://www.jphic.co.kr/atelier">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.jphic.co.kr/atelier#page", "url": "https://www.jphic.co.kr/atelier", "name": "JPHIC Atelier — AI로 뽑은 작은 이미지를 크고 예쁜 디자인 파일로", "description": "AI로 뽑은 작은 이미지를 크게 써도 깨지지 않는 디자인 파일로. 키비주얼 하나에서 전시월·포토존·게이트, 칼선 굿즈와 매장 사이니지까지 만드는 제이픽 아틀리에.", "inLanguage": "ko", "isPartOf": {"@id": "https://www.jphic.co.kr/#website"}, "publisher": {"@id": "https://www.jphic.co.kr/#org"}}, {"@type": "Service", "@id": "https://www.jphic.co.kr/atelier#service", "name": "대형 출력물·칼선 굿즈·매장 사이니지 디자인과 인쇄 파일 세팅", "url": "https://www.jphic.co.kr/atelier", "description": "AI로 뽑은 작은 이미지를 크게 써도 깨지지 않는 디자인 파일로. 키비주얼 하나에서 전시월·포토존·게이트, 칼선 굿즈와 매장 사이니지까지 만드는 제이픽 아틀리에.", "provider": {"@id": "https://www.jphic.co.kr/#org"}, "areaServed": "KR"}]}</script>
+<meta name="description" content="제이픽 유니버스(JPHIC UNIVERSE) — AI와 협업하는 시각디자인 스튜디오. 기업 굿즈·판촉물, 광고 디자인, 대형 전시월·포토존·등신대, 칼선 제작물, 디지털 사이니지 영상, AI 로고 벡터화까지 직거래로 만듭니다.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.jphic.co.kr/atelier#page", "url": "https://www.jphic.co.kr/atelier", "name": "제이픽 JPHIC — 작은 이미지도 크게, 공간에 맞게 디자인하는 곳", "description": "제이픽 유니버스(JPHIC UNIVERSE) — AI와 협업하는 시각디자인 스튜디오. 기업 굿즈·판촉물, 광고 디자인, 대형 전시월·포토존·등신대, 칼선 제작물, 디지털 사이니지 영상, AI 로고 벡터화까지 직거래로 만듭니다.", "inLanguage": "ko", "isPartOf": {"@id": "https://www.jphic.co.kr/#website"}, "publisher": {"@id": "https://www.jphic.co.kr/#org"}}]}</script>
 <!-- SEO:END -->
 </head>
-<body>
+<body data-source="/atelier">
 <header class="top">
-  <a href="/" class="mark">JPHIC</a>
-  <span class="tag">Atelier</span>
+  <a href="/atelier" class="mark">JPHIC</a>
+  <span class="tag">Universe</span>
 </header>
 
+<a class="moved" href="/atelier/ai">전시출력 · AI 이미지 대형 출력 상담은 여기로 옮겼어요 <b>→</b></a>
+<style>.moved{display:block;padding:11px var(--pad,20px);background:#1A1A1A;color:#F5F4F0;font-size:13px;line-height:1.5;text-align:center;text-decoration:none;letter-spacing:-.01em}.moved b{color:#E4007F;font-weight:600}.moved:hover{background:#000}</style>
 <main>
   <section class="intro">
-    <h1>AI로 뽑은<br>작은 이미지를,<br>크고 예쁘게.</h1>
-    <p class="lead">출력할 수 있는 디자인 파일로 만드는 곳,<br><b>제이픽 JPHIC</b></p>
-    <p class="intro-links"><a class="go-consult" href="#consult">디자인 의뢰 바로가기 ↓</a><a class="go-chat" href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener">오픈채팅 바로가기 ↗</a></p>
-    <p class="meta">JPHIC Atelier · 4 Rooms</p>
-    <p class="scroll-hint" aria-hidden="true">scroll</p>
+    <h1>AI 이미지도,<br>작은 이미지도.<br>크게 쓸 수 있도록.</h1>
+    <p class="lead">출력 크기에 맞춘 보정·벡터화·재제작부터<br>전시월·포토존·칼선 굿즈·매장 영상까지.<br>이야기를 먼저 듣고 만드는 곳, <b class="hl">제이픽 JPHIC</b></p>
+    <p class="intro-links"><a class="go-consult" href="#consult">제작상담 시작하기 ↓</a><a class="go-chat" href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener">오픈채팅 상담 ↗</a></p>
+    <p class="meta">JPHIC UNIVERSE · Design Studio</p>
   </section>
 
-  <!-- 01 Large Format -->
-  <section class="room" id="room1" aria-labelledby="r1">
-    <p class="room-no" id="r1"><b>01</b> Large Format <span>전시월 · 포토존 · 게이트 · 현수막 · X배너</span></p>
-    <figure class="hero-work reveal">
-      <img src="/atelier/assets/kv_hero.jpg" alt="키비주얼 대표 작품 (임시 이미지)" width="1200" height="1600" decoding="async">
-      <figcaption>키비주얼 · 2026 · 대표 작품 자리</figcaption>
-    </figure>
-
-    <div class="morph" id="morph">
-      <div class="morph-stage">
-        <p class="morph-cap">키비주얼 하나, 여러 개의 크기</p>
-        <div class="frame-box">
-          <div class="frame" id="frame">
-            <img src="/atelier/assets/kv_square.webp" alt="" decoding="async">
-            <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
-          </div>
-        </div>
-        <p class="morph-label"><span id="mName">키비주얼 원본</span> · <span id="mSize">1080×1080px</span> · <b id="mRatio">1:1</b></p>
-        <ol class="morph-dots" id="mDots" aria-hidden="true"></ol>
-      </div>
+  <figure class="kv-frame reveal">
+    <div class="pic">
+      <video src="/mov/assets/works/banner_3x4.mp4" poster="/mov/assets/works/banner_3x4.jpg" muted loop playsinline autoplay preload="metadata" aria-label="제이픽 브랜드 배너 영상"></video>
+      <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
     </div>
+  </figure>
 
-    <figure class="lineup reveal" id="lineup" aria-label="실제 크기 비교">
-      <div class="floor" id="floor"></div>
-      <figcaption>실제 크기 비교 · 사람 키 170cm 기준</figcaption>
-    </figure>
-  </section>
-
-  <!-- 02 Cut & Shape -->
-  <section class="room" id="room2" aria-labelledby="r2">
-    <p class="room-no" id="r2"><b>02</b> Cut &amp; Shape <span>칼선 · 아크릴 · 허니콤보드 · 포맥스 · 스티커</span></p>
-    <div class="salon" id="salon"></div>
-  </section>
-
-  <!-- 03 Goods -->
-  <section class="room" id="room3" aria-labelledby="r3">
-    <p class="room-no" id="r3"><b>03</b> Goods <span>기업 행사 · 판촉물 · 굿즈</span></p>
-    <div class="boxes" id="boxes"></div>
-    <p class="note">제작 예시 · <button type="button" id="reshuffle" class="text-btn">다시 섞기</button></p>
-  </section>
-
-  <!-- 04 Screen -->
-  <section class="room screen-room" id="room4" aria-labelledby="r4">
-    <div class="screen-scroll" id="screenScroll">
-      <div class="screen-stage">
-        <div class="blind" id="blind" aria-hidden="true"></div>
-        <p class="room-no on-stage" id="r4"><b>04</b> Screen <span>매장 · 행사 · 은행 · 모니터 간판</span></p>
-        <div class="monitors">
-          <figure class="monitor" id="monA">
-            <div class="screen"><img data-src="/atelier/assets/kv_9x16.jpg" alt="정지 JPG 간판 예시"><video data-src="/atelier/assets/kv_9x16.mp4" muted loop playsinline preload="none" aria-label="JPG에 움직임을 넣은 모션 간판 예시"></video></div>
-            <span class="pole"></span><span class="base"></span>
-            <figcaption>JPG → MOTION</figcaption>
-          </figure>
-          <figure class="monitor" id="monB">
-            <div class="screen"><video data-src="/atelier/assets/kv_9x16.mp4" muted loop playsinline preload="none" aria-label="모션 간판 예시"></video></div>
-            <span class="pole"></span><span class="base"></span>
-            <figcaption>MOTION · 9:16</figcaption>
-          </figure>
-        </div>
+  <section class="doors" id="case" aria-labelledby="caseTitle">
+    <p class="room-no" id="caseTitle"><b>Case Study</b> 작업으로 보는 제이픽</p>
+    <a class="door reveal" href="/atelier/ai">
+      <span class="thumb white"><img src="/atelier/assets/box_cake.webp" alt="" loading="lazy" decoding="async"></span>
+      <div>
+        <h2><small>01 Atelier</small>작품으로 보는 제이픽</h2>
+        <p>키비주얼 하나가 전시월·포토존·게이트로 커지고, 칼선 굿즈와 매장 화면이 되는 과정을 네 개의 방에서 보여드려요.</p>
+        <span class="go">아틀리에 바로가기 →</span>
       </div>
-    </div>
+    </a>
+    <a class="door reveal" href="/mov">
+      <span class="thumb"><img src="/mov/assets/works/banner_9x16.jpg" alt="" loading="lazy" decoding="async"></span>
+      <div>
+        <h2><small>02 Moving</small>브랜드 쇼츠·매장 영상</h2>
+        <p>가지고 계신 사진·로고·디자인으로 쇼츠와 릴스, 매장 모니터용 세로 영상을 만들어요.</p>
+        <span class="go">영상제작 바로가기 →</span>
+      </div>
+    </a>
   </section>
 
-  <!-- 맺음말: 텍스트는 여기에 한 번에 -->
-<!-- CHAPTER:print BEGIN (tools/pages/gen2.py가 관리) -->
-  <section class="chap" id="print" aria-labelledby="printT">
-    <p class="room-no" id="printT"><b>05</b> Print File <span>인쇄 파일 세팅 · 블리드 · CMYK · 패널 분할 · 명찰</span></p>
-    <h2>워딩만 주시면,<br><span class="hl">발주 파일까지.</span></h2>
-    <ul class="pains">
-      <li>인쇄소에서 파일이 반려됐어요.</li>
-      <li>전시장 규격에 맞게 나눠야 한대요.</li>
-      <li>명찰 100명분을 하나씩 만들어야 해요.</li>
-    </ul>
+  <!-- 전문 분야 -->
+  <section class="sec" aria-labelledby="whyTitle">
+    <p class="room-no"><b>Expertise</b> 전문 분야</p>
+    <h2 id="whyTitle">크게 출력하면<br><span class="hl">왜 깨질까요?</span></h2>
+    <p class="body">화면에서 선명하던 이미지도 수 미터 크기로 출력하면 픽셀이 그대로 커져 계단처럼 보입니다. 출력 크기를 기준으로 이미지를 다시 정리해야 합니다.</p>
     <div class="solve">
-      <div class="stage " data-gap="0.3" style="--ar:1">
+      <div class="stage" data-gap=".3" style="--ar:1">
         <div class="stack">
-          <div class="L ground" data-l="0"><img src="/atelier/assets/cut_cake.webp" alt="" style="padding:14%"></div>
-          <div class="L sheet" data-l="1"><span style="position:absolute;inset:6%;border:1px dashed #E4007F"></span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 8h14M4 8v14M96 8H82M96 8v14M4 92h14M4 92V78M96 92H82M96 92V78" stroke="#E4007F" stroke-width=".8" fill="none"/></svg><span class="chip" style="left:8px;top:8px">BLEED 3mm · CMYK</span></div>
-          <div class="L sheet" data-l="2"><span class="panels"><i data-n="PANEL 1"></i><i data-n="2"></i><i data-n="3"></i></span></div>
-          <div class="L sheet" data-l="3"><span class="tags"><span>NAME <b>001</b></span><span>NAME <b>002</b></span><span>NAME <b>003</b></span><span>… <b>100</b></span></span></div>
+          <div class="L ground" data-l="0"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><g fill="#CFCCC5"><rect x="36" y="10" width="48" height="12"/><rect x="12" y="22" width="96" height="12"/><rect x="12" y="34" width="96" height="12"/><rect x="0" y="46" width="120" height="12"/><rect x="0" y="58" width="120" height="12"/><rect x="12" y="70" width="96" height="12"/><rect x="12" y="82" width="96" height="12"/><rect x="24" y="94" width="72" height="12"/></g></svg><span class="chip" style="left:8px;top:8px;border-color:var(--line);color:var(--gray)">원본 그대로 확대</span></div>
+          <div class="L sheet" data-l="1"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><g fill="#B9B5AC"><rect x="44" y="10" width="32" height="4"/><rect x="36" y="14" width="48" height="4"/><rect x="28" y="18" width="64" height="4"/><rect x="24" y="22" width="72" height="4"/><rect x="20" y="26" width="80" height="4"/><rect x="16" y="30" width="88" height="4"/><rect x="16" y="34" width="88" height="4"/><rect x="12" y="38" width="96" height="4"/><rect x="12" y="42" width="96" height="4"/><rect x="8" y="46" width="104" height="4"/><rect x="8" y="50" width="104" height="4"/><rect x="8" y="54" width="104" height="4"/><rect x="8" y="58" width="104" height="4"/><rect x="8" y="62" width="104" height="4"/><rect x="8" y="66" width="104" height="4"/><rect x="8" y="70" width="104" height="4"/><rect x="12" y="74" width="96" height="4"/><rect x="12" y="78" width="96" height="4"/><rect x="16" y="82" width="88" height="4"/><rect x="16" y="86" width="88" height="4"/><rect x="20" y="90" width="80" height="4"/><rect x="24" y="94" width="72" height="4"/><rect x="28" y="98" width="64" height="4"/><rect x="36" y="102" width="48" height="4"/><rect x="44" y="106" width="32" height="4"/></g></svg><span class="chip" style="right:8px;top:8px">RETOUCH</span></div>
+          <div class="L sheet" data-l="2"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><circle cx="60" cy="60" r="50" fill="none" stroke="#1B1B1B" stroke-width="1.6"/><g fill="#fff" stroke="#E4007F" stroke-width="1.5"><rect x="56" y="6" width="8" height="8"/><rect x="106" y="56" width="8" height="8"/><rect x="56" y="106" width="8" height="8"/><rect x="6" y="56" width="8" height="8"/></g></svg><span class="chip" style="left:8px;bottom:8px">VECTOR</span></div>
+          <div class="L sheet" data-l="3"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><path d="M60 10 A50 50 0 0 1 110 60" fill="none" stroke="#E4007F" stroke-width="3"/><path d="M60 10 A50 50 0 0 1 110 60" fill="none" stroke="#E4007F" stroke-width="1" stroke-dasharray="3 3" transform="translate(5 -5)"/></svg><span class="chip" style="right:8px;bottom:8px">TRACING</span></div>
         </div>
         <p class="stage-cap" data-idle="스크롤하면 한 겹씩 보여드려요">스크롤하면 한 겹씩 보여드려요</p>
       </div>
       <ol class="steps-s">
-        <li class="st" data-step="1"><span class="n">5-1</span><h3><span class="t">인쇄 세팅</span><em>Bleed · CMYK</em></h3><p>블리드·재단선·CMYK·해상도를 인쇄소 사양에 맞춰 세팅해 반려 없이 넘겨요.</p></li>
-        <li class="st" data-step="2"><span class="n">5-2</span><h3><span class="t">현장 규격 맞춤</span><em>Panel</em></h3><p>백월·포토존·현수막을 설치 규격에 맞게 나누고, 설치 모습을 미리 시뮬레이션해 확인해요.</p></li>
-        <li class="st" data-step="3"><span class="n">5-3</span><h3><span class="t">명단 자동 치환</span><em>Data</em></h3><p>엑셀 명단으로 명찰·사원증·네임택을 한 번에 만들어 대량으로 전달해요.</p></li>
+        <li class="st" data-step="1"><span class="n">01</span><h3><span class="t">보정</span><em>Retouch</em></h3><p>출력 크기에 맞춰 해상도와 노이즈, 경계를 정리합니다.</p></li>
+        <li class="st" data-step="2"><span class="n">02</span><h3><span class="t">벡터화</span><em>Vector</em></h3><p>로고·도형·글자를 선으로 다시 그려 크기 제약을 줄입니다.</p></li>
+        <li class="st" data-step="3"><span class="n">03</span><h3><span class="t">재제작</span><em>Tracing</em></h3><p>원본 자료가 훼손되었거나 품질이 부족한 부분은 출력 크기에 맞춰 새로 그립니다.</p></li>
       </ol>
     </div>
+    <p class="fine">이해를 돕는 도식이며 실제 작업 결과물이 아닙니다.</p>
+    <p class="fine">원본 상태에 따라 알맞은 방법과 결과가 달라지며, 완전한 복원을 보장하지는 않습니다.</p>
   </section>
-<!-- CHAPTER:print END -->
+
+  <!-- 제작 범위 -->
+  <section class="sec reveal" aria-labelledby="rangeTitle">
+    <p class="room-no"><b>Range</b> 제작 범위</p>
+    <h2 id="rangeTitle">한 장의 이미지에서<br><span class="hl">공간 전체까지.</span></h2>
+    <ol class="rlist">
+      <li><span class="n">01</span><b>포스터·키비주얼</b><span>행사와 캠페인의 얼굴이 되는 메인 비주얼</span><a href="/atelier/ai#room1">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM8 8h8M8 12h5"/></svg></li>
+      <li><span class="n">02</span><b>타이틀 타이포그래픽</b><span>행사명·슬로건을 그래픽 글자로</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></li>
+      <li><span class="n">03</span><b>대형실사·배너·현수막</b><span>크게 출력해도 선명한 실사 출력물</span><a href="/atelier/ai#print">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v10H3zM7 15v5M17 15v5"/></svg></li>
+      <li><span class="n">04</span><b>전시월·가벽·포토존</b><span>공간에 맞춘 벽면과 포토존 그래픽</span><a href="/atelier/ai#room1">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 20V9l8 2v9"/></svg></li>
+      <li><span class="n">05</span><b>입체 등신대·스카시·칼선</b><span>모양대로 잘라 세우는 입체 제작물</span><a href="/atelier/ai#room2">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM7 21v-6l-2-4h14l-2 4v6"/></svg></li>
+      <li><span class="n">06</span><b>전광판 LED용 이미지·영상</b><span>화면 비율에 맞춘 이미지와 모션</span><a href="/mov">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM10 8l4 2-4 2zM8 20h8"/></svg></li>
+      <li><span class="n">07</span><b>기업판촉물·굿즈</b><span>로고와 메시지를 담은 판촉물</span><a href="/atelier/ai#room3">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8a3 3 0 0 1 6 0"/></svg></li>
+    </ol>
+  </section>
+
+  <!-- 바로가기: 작품 보기 · 영상 제작 -->
+
 
   <section class="closing reveal">
     <p class="lead-in">제이픽에게 스토리를 먼저 들려주세요.<br>
     히스토리가 많을수록 선택지는 좁혀지고, 완성도는 높아집니다.</p>
-    <p>키비주얼 하나에서 전시월·포토존·게이트·현수막까지 다양한 크기로 리사이징하고,
-    칼선으로 잘라 아크릴·허니콤보드·스티커·굿즈로 만들고,
-    행사를 위한 판촉물을 준비하고,
-    멈춰 있는 이미지를 매장 화면 속 움직이는 간판으로 바꿉니다.</p>
-    <p>제이픽과 함께하는 여정이<br>조금씩 더 좋아지도록 다듬어 갑니다.</p>
-    <a class="chat-link" href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener">제이픽유니버스 : 카톡 오픈채팅 바로가기 ↗</a>
+    <p>아래 의뢰서에서 만들고 싶은 것을 고르면, 제작 전에 꼭 필요한 질문만 차례로 여쭤봐요. 남겨 주신 내용을 보고 대표 디자이너가 직접 연락드립니다.</p>
   </section>
 
-  <!-- 2026-11-20: 오픈채팅 바로가기 아래 — 초기 상담 기록 의뢰서(/new와 같은 흐름·같은 구글시트, source:/atelier) + FAQ -->
+  <section class="steps-room reveal" id="process" aria-labelledby="stepsTitle">
+    <p class="room-no" id="stepsTitle"><b>Process</b> 상담부터 출고까지</p>
+    <ol class="steps">
+      <li><b>상담</b><span>만들 제작물과 행사일·필요한 날짜를 확인해요.</span></li>
+      <li><b>원본·조건 확인</b><span>파일 상태와 규격·수량·재질을 확인하고 작업 방법을 정해요.</span></li>
+      <li><b>견적 안내</b><span>디자인비와 제작비를 나눠 안내하고, 배송비는 따로 표시해요.</span></li>
+      <li><b>시안·수정</b><span>시안을 확인하고 수정 사항을 모아 반영해요. 수정은 기본 2회예요.</span></li>
+      <li><b>제작·출고</b><span>최종 파일로 제작해요. 배송·설치 범위는 상담 때 따로 확인해요.</span></li>
+    </ol>
+  </section>
+
   <section class="consult" id="consult" aria-label="디자인 의뢰 상담">
-    <p class="room-no"><b>06</b> Request <span>디자인 의뢰서 · 로그인 없이 바로</span></p>
+    <p class="room-no"><b>Request</b> 디자인 의뢰서 <span>로그인 없이 2분 · 이름과 연락처부터</span></p>
     <div class="chat">
       <div class="sheet-head"><span class="sheet-title">디자인 의뢰서</span><span class="sheet-no" id="sheetNo"></span></div>
       <div class="ai-welcome" id="welcome">
@@ -262,14 +308,22 @@
     </div>
     <p class="faq-more">그 밖에 궁금한 점은 <a data-openchat hidden target="_blank" rel="noopener">카카오톡 오픈채팅</a>으로 편하게 물어봐 주세요.</p>
   </section>
+
 </main>
 
-<footer class="foot"><a href="/">JPHIC UNIVERSE</a> · jphic.co.kr</footer>
+<footer class="foot">
+  JPHIC UNIVERSE · jphic.co.kr
+</footer>
 
-<div class="lightbox" id="lightbox" hidden><img alt=""><button type="button" aria-label="닫기">×</button></div>
-
-<script src="/atelier/kv.js"></script>
-<script src="/atelier/atelier.js"></script>
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var ho=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('run',e.isIntersecting)})},{threshold:0});document.querySelectorAll('.hl').forEach(function(el){ho.observe(el)});}
+  var v=document.querySelector('.kv-frame video');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+})();
+</script>
 <script src="/new/config.js"></script>
 <script src="/new/consult-engine.js"></script>
 <script src="/atelier/consult-ui.js"></script>

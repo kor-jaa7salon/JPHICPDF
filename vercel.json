@@ -31,6 +31,14 @@
       "destination": "/atelier/index.html"
     },
     {
+      "source": "/atelier/ai",
+      "destination": "/atelier/ai/index.html"
+    },
+    {
+      "source": "/atelier/agency",
+      "destination": "/atelier/agency/index.html"
+    },
+    {
       "source": "/jp",
       "destination": "/jp/index.html"
     },
@@ -66,7 +74,7 @@
   "redirects": [
     {
       "source": "/pdf",
-      "destination": "/atelier#print",
+      "destination": "/atelier/ai#print",
       "permanent": true
     },
     {

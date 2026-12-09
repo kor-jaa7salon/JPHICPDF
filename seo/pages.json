@@ -63,8 +63,7 @@
       "file": "index.html",
       "type": "home",
       "priority": "1.0",
-      "title": "제이픽 JPHIC UNIVERSE 홈",
-      "desc": "제이픽 유니버스(JPHIC UNIVERSE) — AI와 협업하는 시각디자인 스튜디오. 기업 굿즈·판촉물, 광고 디자인, 대형 전시월·포토존·등신대, 칼선 제작물, 디지털 사이니지 영상, AI 로고 벡터화까지 직거래로 만듭니다."
+      "title": "제이픽 JPHIC UNIVERSE 홈"
     },
     {
       "path": "/logo",
@@ -83,12 +82,24 @@
       "path": "/atelier",
       "file": "atelier/index.html",
       "priority": "0.9",
+      "desc": "제이픽 유니버스(JPHIC UNIVERSE) — AI와 협업하는 시각디자인 스튜디오. 기업 굿즈·판촉물, 광고 디자인, 대형 전시월·포토존·등신대, 칼선 제작물, 디지털 사이니지 영상, AI 로고 벡터화까지 직거래로 만듭니다."
+    },
+    {
+      "path": "/atelier/ai",
+      "file": "atelier/ai/index.html",
+      "priority": "0.8",
       "service": "대형 출력물·칼선 굿즈·매장 사이니지 디자인과 인쇄 파일 세팅"
     },
     {
       "path": "/agency",
       "file": "agency/index.html",
       "priority": "0.8",
+      "service": "전담 디자인 (플랫폼 리사이징·시즌 프로모션·브랜드 가이드)"
+    },
+    {
+      "path": "/atelier/agency",
+      "file": "atelier/agency/index.html",
+      "priority": "0.6",
       "service": "전담 디자인 에이전시 (리사이징·브랜드 자산 관리)"
     },
     {

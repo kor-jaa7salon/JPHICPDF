@@ -18,7 +18,19 @@
 - 구글·네이버·빙 소유권 확인 태그는 `pages.json`의 `verification`에 넣는다(홈에 자동 삽입). 지우면 확인이 풀리니 그대로 둔다. 구글은 2026-12-06 `https://jphic.co.kr/` URL 접두어 속성으로 등록(2026-12-07 www 속성 `https://www.jphic.co.kr/` 추가 안내), 네이버도 2026-12-06 태그 추가.
 - 대표 계정으로 해야 하는 일(코드로 못 함): 구글 서치콘솔(등록됨)·네이버 서치어드바이저(등록·사이트맵 제출됨)·빙 웹마스터 도구에 사이트 등록 후 `https://www.jphic.co.kr/sitemap.xml` 제출.
 
-## 사이트 구조 (2026-12-06 정리)
+## 다크 광고 페이지 (2026-12-09)
+
+- **`/`(홈)과 `/agency`는 다크 광고 페이지**다. 네이버 광고 랜딩용. 상단 '다른 UI로 보기'는 빵 버전(`/atelier`, `/atelier/agency`)으로 간다.
+- 원본은 Claude 디자인 캔버스에서 만든 `tools/expo/src/*.dc.html`(Ad=홈, Agency=/agency, Kv=공용 키비주얼). `index.html`·`agency/index.html`은 `python3 tools/expo/build.py`가 만든다(직접 고치지 않는다). 그 뒤 `python3 tools/seo_apply.py`.
+- 화면 그리기는 `/expo/dclite.js`, 이미지는 `/expo/img/`. 이미지를 바꾸면 build.py의 `BLOBS`(캔버스 업로드 id → 파일)도 맞춘다.
+- 상담지 접수는 /atelier와 같은 견적 시트 웹앱으로 보낸다(source `/`, `/agency`). jphic.co.kr 주소에서만 실제로 보낸다.
+
+## 빵(아틀리에) 페이지 주소 (2026-12-09 이동)
+
+- 빵 메인(예전 홈) → `/atelier`. 예전 `/atelier`(전시출력·AI 이미지 대형 출력 상담챗) → `/atelier/ai`. 빵 전담 → `/atelier/agency`. `/mov`·`/logo`·`/weare`는 그대로.
+- 고객에게 보낸 예전 `/atelier` 링크: 빵 메인 맨 위 안내 띠로 `/atelier/ai`를 알려 주고, `/atelier#print`·`#room1` 같은 위치 주소는 `/atelier/ai`로 자동으로 넘긴다. `/pdf` → `/atelier/ai#print`.
+
+## 사이트 구조 (2026-12-06 정리, 12-09 주소 바뀜은 위 참고)
 
 - 메뉴 4개 + 회사: 홈(/) · 전시출력(/atelier) · 영상(/mov) · 로고(/logo) · 전담(/agency) · 회사 소개(/weare). 기준은 "손님이 머물며 다 보고 신뢰하게, 이탈 없이".
 - 합친 페이지: /pdf→/atelier#print, /motion→/mov#plan, /core→/logo#draft (vercel.json `redirects`). 이전 디자인은 /universe/<이름> (검색 제외).

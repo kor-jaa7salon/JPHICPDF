@@ -1,333 +1,1085 @@
-<!-- 2026-12-06: 홈 — /new(상담형 홈 기획)의 내용을 아틀리에 디자인 기준(웜 화이트 벽·먹색·M100, 작품은 배너)으로. 이전 어두운 홈은 /universe 에 보관. -->
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>제이픽 JPHIC — 작은 이미지도 크게, 공간에 맞게 디자인하는 곳</title>
-<meta name="theme-color" content="#F5F4F0">
+<title>제이픽 JPHIC — 행사 키비주얼 · 전시 그래픽 · 출력 파일 + 발주대행</title>
+<meta name="description" content="학회 · 국제회의 · 포럼 · 전시회 · 팝업스토어 행사 키비주얼을 디자인하고, 포스터 한 장을 현수막 · X배너 · 포토존 · LED · 명찰까지 매체별 출력 파일로 만들어 발주대행까지 챙깁니다.">
+<meta name="theme-color" content="#0E0E0E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="제이픽 JPHIC — 작은 이미지도 크게, 공간에 맞게">
-<meta property="og:description" content="이야기를 먼저 듣고 만드는 곳, 제이픽 JPHIC.">
-<meta property="og:image" content="https://www.jphic.co.kr/atelier/assets/og.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F5F4F0'/%3E%3Cpath d='M12 12h10M12 12v10M52 12H42M52 12v10M12 52h10M12 52V42M52 52H42M52 52V42' stroke='%23E4007F' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="/atelier/atelier.css">
-<link rel="stylesheet" href="/atelier/consult.css">
-<link rel="stylesheet" href="/atelier/stage.css">
-<link rel="stylesheet" href="/atelier/site.css">
-<style>
-/* 홈 전용 — 아틀리에 기준(선 1px·각진 모서리·강조색 M100 하나) 안에서 */
-.intro{padding:14vh var(--pad) 8vh}
-.intro .scroll-hint{margin-top:8vh}
-.kv-frame{position:relative;margin:0 var(--pad)}
-.kv-frame .pic{position:relative;aspect-ratio:3/4;background:#E8E6E0}
-.kv-frame video,.kv-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.kv-frame .crop{width:14px;height:14px}
-@media(min-width:760px){.kv-frame{width:64%;margin:0 auto}}
-
-/* 바로가기 두 개: 아틀리에 · 영상제작 */
-.doors{margin-top:var(--gap-room);padding:0 var(--pad)}
-.door{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
-.door:last-child{border-bottom:1px solid var(--line)}
-.door .thumb{aspect-ratio:3/4;background:#E8E6E0;overflow:hidden}
-.door .thumb img{width:100%;height:100%;object-fit:cover}
-.door .thumb.white{background:#fff}.door .thumb.white img{object-fit:contain;padding:14%}
-.door h2{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.01em;margin:0 0 6px}
-.door h2 small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:var(--gray);margin-bottom:6px}
-.door p{font-size:14px;line-height:1.75;color:#3a3a3a;margin:0 0 10px}
-.door .go{display:inline-block;font-size:14px;font-weight:600;color:var(--m100);padding-bottom:2px;border-bottom:1px solid currentColor}
-@media(min-width:760px){.door{grid-template-columns:150px 1fr;gap:28px}.door h2{font-size:26px}}
-
-/* 진행 순서 */
-.steps-room{margin-top:var(--gap-room);padding:0 var(--pad)}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:16px 0;border-top:1px solid var(--line);counter-increment:s}
-.steps li:last-child{border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(s,decimal-leading-zero);grid-row:span 2;color:var(--m100);font-weight:600;font-size:15px}
-.steps b{font-weight:600;font-size:15px}
-.steps span{font-size:14px;line-height:1.7;color:#3a3a3a}
-
-.consult{margin-top:var(--gap-room)}
-.foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin:0 0 14px;font-size:12px;letter-spacing:.06em}
-.foot-links a{border-bottom:1px solid var(--line);padding-bottom:1px}
-
-/* 전문 분야 · 제작 범위 (/new에서 가져옴, 아틀리에 기준으로) */
-.sec{margin-top:var(--gap-room);padding:0 var(--pad)}
-.sec h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,6.4vw,40px);line-height:1.4;letter-spacing:-.02em;margin:0 0 18px}
-.sec .body{font-size:16px;line-height:1.9;color:#3a3a3a;margin:0 0 36px}
-.fine{font-size:11px;color:var(--gray);letter-spacing:.02em;line-height:1.7;margin:12px 0 0}
-.dia{display:grid;grid-template-columns:1fr 28px 1fr;align-items:center;gap:8px;padding:28px 18px;background:#fff;border:1px solid var(--line)}
-.dia svg{width:100%;max-width:150px;margin:0 auto;display:block}
-.dia figcaption{text-align:center;margin-top:12px}
-.dia .arr{color:var(--m100);text-align:center;font-size:18px}
-.mlist,.rlist{list-style:none;margin:40px 0 0;padding:0}
-.mlist li,.rlist li{display:grid;grid-template-columns:44px 1fr;gap:4px 12px;padding:18px 0;border-top:1px solid var(--line)}
-.mlist li:last-child,.rlist li:last-child{border-bottom:1px solid var(--line)}
-.mlist .n,.rlist .n{color:var(--m100);font-weight:600;font-size:15px;grid-row:span 3}
-.mlist b,.rlist b{font-weight:600;font-size:15px}
-.mlist b em{font-style:normal;font-size:11px;color:var(--gray);letter-spacing:.08em;margin-left:6px;font-weight:400}
-.mlist span,.rlist span{font-size:14px;line-height:1.7;color:#3a3a3a}
-.rlist li{grid-template-columns:44px 1fr 28px}
-.rlist .n{grid-column:1;grid-row:1 / span 3}
-.rlist b{grid-row:1}.rlist span{grid-row:2}.rlist a{grid-row:3}
-.rlist svg{grid-column:3;grid-row:1 / span 2;width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;align-self:center}
-.rlist b,.rlist span,.rlist a{grid-column:2}
-.rlist a{justify-self:start;margin-top:6px;font-size:13px;color:var(--m100);border-bottom:1px solid currentColor;padding-bottom:1px}
-</style>
+<meta property="og:title" content="제이픽 JPHIC — 행사 키비주얼 · 전시 그래픽 · 출력 파일 + 발주대행">
+<meta property="og:description" content="학회 · 국제회의 · 포럼 · 전시회 · 팝업스토어 행사 키비주얼을 디자인하고, 포스터 한 장을 현수막 · X배너 · 포토존 · LED · 명찰까지 매체별 출력 파일로 만들어 발주대행까지 챙깁니다.">
+<meta property="og:image" content="https://www.jphic.co.kr/expo/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E0E0E'/%3E%3Cpath d='M12 12h10M12 12v10M52 12H42M52 12v10M12 52h10M12 52V42M52 52H42M52 52V42' stroke='%231F3FE0' stroke-width='4'/%3E%3C/svg%3E">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-06LPWZ6RLL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-06LPWZ6RLL');</script>
+<!-- 이 파일은 tools/expo/build.py가 만든다. 직접 고치지 말고 tools/expo/src의 원본을 고친 뒤 다시 만든다. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Myeongjo:wght@400;800&family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Myeongjo:wght@400;800&family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFFFFF}
+a{color:#111111}a:hover{color:#1F3FE0}
+.in{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
+.six{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.gl{background-color:rgba(14,14,14,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background-color .4s ease}
+.gl:hover{background-color:rgba(14,14,14,.82)}
+.svc{position:relative;display:flex;align-items:baseline;gap:20px;padding:8px 0 12px;border-top:1px solid rgba(255,255,255,.25);color:#FFFFFF;text-decoration:none}
+.svc .en{font-size:15px;font-weight:700;letter-spacing:.08em;white-space:nowrap;color:#3D5BFF;opacity:0;transform:translateX(-12px);transition:opacity .5s ease,transform .7s cubic-bezier(.76,0,.24,1)}
+.svc:hover,.svc:focus-visible{color:#3D5BFF}
+.svc:hover .en,.svc:focus-visible .en{opacity:1;transform:none}
+.svc:hover .ko,.svc:focus-visible .ko{animation:reg .8s cubic-bezier(.76,0,.24,1)}
+.svc .cm{position:absolute;width:14px;height:14px;opacity:0;transition:opacity .3s ease}
+.svc:hover .cm,.svc:focus-visible .cm{opacity:1}
+.mi{display:block;border-bottom:1px solid rgba(17,17,17,.35);color:#0E0E0E;text-decoration:none;font-size:clamp(52px,8.2vw,124px);font-weight:900;letter-spacing:-.05em;line-height:1.02;transition:color .4s ease}
+.mi:hover{color:#FFFFFF;animation:reg .8s cubic-bezier(.76,0,.24,1)}
+.pill{min-height:44px;padding:0 18px;border:0;border-radius:999px;background-color:#30302F;color:#FFFFFF;font:inherit;font-size:15px;cursor:pointer;transition:background-color .3s ease}
+.pill:hover{background-color:#1F3FE0}
+.fb{display:flex;flex-direction:column;align-items:center;justify-content:center;width:60px;height:60px;color:#FFFFFF;text-decoration:none;font-size:12px;font-weight:700}
+.fb:hover{color:#FFFFFF;background-color:#1F3FE0}
+.big .ar{display:inline-block;transition:transform .7s cubic-bezier(.76,0,.24,1)}
+.big:hover{color:inherit}.big:hover .ar{transform:translateX(28px)}
+.big:hover .bt{animation:reg .8s cubic-bezier(.76,0,.24,1)}
+.nx{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#FFFFFF;text-decoration:none}
+.nx:hover{color:#FFFFFF}
+.nx .wp{position:absolute;inset:0;background-color:#1F3FE0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.nx:hover .wp,.nx:focus-visible .wp{transform:scaleY(1)}
+.nx .rr{display:block;line-height:1.08em;transition:transform .75s cubic-bezier(.76,0,.24,1)}
+.nx:hover .rr,.nx:focus-visible .rr{transform:translateY(-1.08em)}
+.nx .arw{display:block;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.nx:hover .arw,.nx:focus-visible .arw{transform:translateX(24px) rotate(45deg)}
+.nx .lb2{transition:color .5s ease}
+.nx:hover .lb2{color:#FFFFFF}
+.vu .g,.vd .g{display:inline-block}
+.vu:hover .g,.vu:focus-visible .g{animation:nu .9s ease-in-out infinite}
+.vd:hover .g,.vd:focus-visible .g{animation:nd .9s ease-in-out infinite}
+@keyframes nu{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes nd{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.nx{cursor:pointer}
+[data-tx]{transition:opacity .8s ease var(--d,0s),transform 1s cubic-bezier(.22,1,.36,1) var(--d,0s),clip-path 1.1s cubic-bezier(.76,0,.24,1) var(--d,0s)}
+[data-tx="fly"]:not([data-on]){opacity:0;transform:translateY(90px)}
+[data-tx="float"]:not([data-on]){opacity:0;transform:translateY(26px)}
+[data-tx="zoom"]:not([data-on]){opacity:0;transform:scale(.7)}
+[data-tx="zoom"]{transform-origin:0 100%}
+[data-tx="wipe"]{clip-path:inset(-30% -5% -30% 0)}
+[data-tx="wipe"]:not([data-on]){clip-path:inset(-30% 100% -30% 0)}
+.bgi{background-color:#111111;background-position:center;background-size:cover;background-repeat:no-repeat}
+.b02{background-image:url(/expo/img/p02.jpg)}
+.b07{background-image:url(/expo/img/p07.jpg)}
+.b06{background-image:url(/expo/img/p06.jpg)}
+.b05{background-image:url(/expo/img/p05.jpg)}
+.b10{background-image:url(/expo/img/p10.jpg)}
+.b08{background-image:url(/expo/img/p08.jpg)}
+@keyframes wc{0%,24%,100%{color:#111111}12%{color:#1F3FE0}}
+.hd{flex-wrap:nowrap}.hd .lg{white-space:nowrap}.oui{white-space:nowrap}
+@media (max-width:640px){.hd{gap:6px!important;padding-left:16px!important;padding-right:16px!important}.hd .lg{gap:6px!important}.hd .lg span:first-child{font-size:12px!important;letter-spacing:.08em!important}.hd .lg span:last-child{font-size:11px!important}.hd .hq{display:none!important}.oui{padding:0 4px!important;font-size:12px!important}.hd button{padding:0 8px!important;letter-spacing:.04em!important}}
+@keyframes reg{0%{text-shadow:-3px 0 0 #FFE600,3px 2px 0 #E4007F}100%{text-shadow:0 0 0 rgba(255,230,0,0),0 0 0 rgba(228,0,127,0)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (min-width:860px){.in{padding:0 48px}.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}.six{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (hover:none){#jcur{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-tx]{opacity:1!important;transform:none!important;clip-path:none!important}}
+</style>
+<style>#dc{overflow-x:clip}</style>
 <!-- SEO:BEGIN (tools/seo_apply.py가 관리 — 직접 고치지 말고 seo/pages.json 수정) -->
 <link rel="canonical" href="https://www.jphic.co.kr/">
 <meta property="og:url" content="https://www.jphic.co.kr/">
 <meta name="google-site-verification" content="ddo8Fque4vq6DL-Rhu3YfXIvKP6OFc-1x-N3j0Vhtnw">
 <meta name="naver-site-verification" content="9faf8f6658c8472c954f1048a482aac3ffc4b88a">
-<meta name="description" content="제이픽 유니버스(JPHIC UNIVERSE) — AI와 협업하는 시각디자인 스튜디오. 기업 굿즈·판촉물, 광고 디자인, 대형 전시월·포토존·등신대, 칼선 제작물, 디지털 사이니지 영상, AI 로고 벡터화까지 직거래로 만듭니다.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.jphic.co.kr/#org", "name": "제이픽 JPHIC UNIVERSE", "alternateName": ["JPHIC", "제이픽", "JPHIC UNIVERSE", "제이픽유니버스"], "url": "https://www.jphic.co.kr/", "logo": "https://www.jphic.co.kr/favicon-uv.png", "image": "https://www.jphic.co.kr/og-universe.jpg", "email": "jphic_cloud@naver.com", "founder": {"@type": "Person", "name": "한주영"}, "description": "제이픽 유니버스(JPHIC UNIVERSE)는 20년 이상 디자인 기획 실무 경험으로 AI와 협업하는 시각디자인 스튜디오입니다. 기업 굿즈·판촉물, 마케팅 광고 디자인, 대형 전시월·포토존·등신대 출력 디자인, 칼선 제작물, 디지털 사이니지 영상까지 대행사 없이 직거래로 만듭니다.", "areaServed": ["KR", "JP"], "disambiguatingDescription": "브랜드 영문 표기는 JPHIC(J·P·H·I·C, 읽기 '제이픽')입니다. J-Pick·JPick·jpick으로 쓰지 않으며, 그런 이름의 다른 회사·서비스와 관계없습니다.", "sameAs": ["https://open.kakao.com/o/sLyIquni"], "knowsAbout": ["기업 굿즈·판촉물 디자인 (Promotion Goods)", "마케팅 광고 디자인 (Marketing AD Design)", "대형 전시월·백월·포토존 (Back-wall / Photo-zone)", "POP", "칼선 제작물", "디지털 사이니지 (Digital Signage)", "AI 이미지·로고 벡터화 (Branding Graphic Asset)"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "JPHIC 서비스", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "기업 굿즈·판촉물 디자인 (Promotion Goods)", "description": "행사·판촉용 기업 굿즈와 판촉물을 디자인하고 제작까지 연결합니다."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "마케팅 광고 디자인 (Marketing AD Design)", "description": "키비주얼·포스터·SNS·상세페이지 등 광고 디자인과 매체별 리사이징."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "대형 전시월·백월·포토존 (Back-wall / Photo-zone)", "description": "전시월·포토월·게이트·현수막·X배너·등신대 대형 실사출력용 디자인과 인쇄파일."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "POP", "description": "매장·행사장 POP와 안내물 디자인."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "칼선 제작물", "description": "아크릴 스탠드·허니콤보드·포맥스 등신대·스티커·굿즈용 모양칼선 작업."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "디지털 사이니지 (Digital Signage)", "description": "매장 모니터·행사 전광판용 세로 루프 영상, 모션그래픽, 브랜드 쇼츠."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI 이미지·로고 벡터화 (Branding Graphic Asset)", "description": "AI 생성 이미지·저해상도 로고를 크게 출력해도 깨지지 않는 벡터·인쇄용 PDF 파일로 재작업."}}]}}, {"@type": "WebSite", "@id": "https://www.jphic.co.kr/#website", "url": "https://www.jphic.co.kr/", "name": "제이픽 JPHIC UNIVERSE", "inLanguage": "ko", "publisher": {"@id": "https://www.jphic.co.kr/#org"}}]}</script>
 <!-- SEO:END -->
 </head>
-<body data-source="/">
-<header class="top">
-  <a href="/" class="mark">JPHIC</a>
-  <span class="tag">Universe</span>
+<body>
+<div id="dc">
+<div id="top" style="font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; color: #111111; background-color: #FFFFFF; word-break: keep-all">
+<div id="jcur" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 36px; height: 36px; border: 1px solid #FFFFFF; border-radius: 50%; mix-blend-mode: difference; pointer-events: none; z-index: 95; transform: translate(-100px, -100px); transition: transform .14s ease-out"></div>
+
+<header class="gl" style="position: fixed; top: 0; left: 0; right: 0; z-index: 70; color: #FFFFFF">
+<div class="in hd" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a class="lg" href="#top" style="display: flex; align-items: baseline; gap: 10px; color: #FFFFFF; text-decoration: none"><span style="font-size: 15px; font-weight: 700; letter-spacing: 0.2em">JPHIC UNIVERSE</span><span style="font-size: 13px; color: #BDBDBD">| 제이픽유니버스</span></a>
+<div style="display: flex; align-items: center; gap: 10px">
+<a class="oui" href="/atelier" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px">다른 UI로 보기</a>
+<a class="hq" href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background-color: #FFFFFF; color: #111111; font-size: 14px; font-weight: 700; text-decoration: none">견적 상담</a>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.6); background-color: transparent; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .08em; cursor: pointer">MENU</button>
+</div>
+</div>
 </header>
 
-<main>
-  <section class="intro">
-    <h1>AI 이미지도,<br>작은 이미지도.<br>크게 쓸 수 있도록.</h1>
-    <p class="lead">출력 크기에 맞춘 보정·벡터화·재제작부터<br>전시월·포토존·칼선 굿즈·매장 영상까지.<br>이야기를 먼저 듣고 만드는 곳, <b class="hl">제이픽 JPHIC</b></p>
-    <p class="intro-links"><a class="go-consult" href="#consult">제작상담 시작하기 ↓</a><a class="go-chat" href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener">오픈채팅 상담 ↗</a></p>
-    <p class="meta">JPHIC UNIVERSE · Design Studio</p>
-  </section>
-
-  <figure class="kv-frame reveal">
-    <div class="pic">
-      <video src="/mov/assets/works/banner_3x4.mp4" poster="/mov/assets/works/banner_3x4.jpg" muted loop playsinline autoplay preload="metadata" aria-label="제이픽 브랜드 배너 영상"></video>
-      <i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>
-    </div>
-  </figure>
-
-  <section class="doors" id="case" aria-labelledby="caseTitle">
-    <p class="room-no" id="caseTitle"><b>Case Study</b> 작업으로 보는 제이픽</p>
-    <a class="door reveal" href="/atelier">
-      <span class="thumb white"><img src="/atelier/assets/box_cake.webp" alt="" loading="lazy" decoding="async"></span>
-      <div>
-        <h2><small>01 Atelier</small>작품으로 보는 제이픽</h2>
-        <p>키비주얼 하나가 전시월·포토존·게이트로 커지고, 칼선 굿즈와 매장 화면이 되는 과정을 네 개의 방에서 보여드려요.</p>
-        <span class="go">아틀리에 바로가기 →</span>
-      </div>
-    </a>
-    <a class="door reveal" href="/mov">
-      <span class="thumb"><img src="/mov/assets/works/banner_9x16.jpg" alt="" loading="lazy" decoding="async"></span>
-      <div>
-        <h2><small>02 Moving</small>브랜드 쇼츠·매장 영상</h2>
-        <p>가지고 계신 사진·로고·디자인으로 쇼츠와 릴스, 매장 모니터용 세로 영상을 만들어요.</p>
-        <span class="go">영상제작 바로가기 →</span>
-      </div>
-    </a>
-  </section>
-
-  <!-- 전문 분야 -->
-  <section class="sec" aria-labelledby="whyTitle">
-    <p class="room-no"><b>Expertise</b> 전문 분야</p>
-    <h2 id="whyTitle">크게 출력하면<br><span class="hl">왜 깨질까요?</span></h2>
-    <p class="body">화면에서 선명하던 이미지도 수 미터 크기로 출력하면 픽셀이 그대로 커져 계단처럼 보입니다. 출력 크기를 기준으로 이미지를 다시 정리해야 합니다.</p>
-    <div class="solve">
-      <div class="stage" data-gap=".3" style="--ar:1">
-        <div class="stack">
-          <div class="L ground" data-l="0"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><g fill="#CFCCC5"><rect x="36" y="10" width="48" height="12"/><rect x="12" y="22" width="96" height="12"/><rect x="12" y="34" width="96" height="12"/><rect x="0" y="46" width="120" height="12"/><rect x="0" y="58" width="120" height="12"/><rect x="12" y="70" width="96" height="12"/><rect x="12" y="82" width="96" height="12"/><rect x="24" y="94" width="72" height="12"/></g></svg><span class="chip" style="left:8px;top:8px;border-color:var(--line);color:var(--gray)">원본 그대로 확대</span></div>
-          <div class="L sheet" data-l="1"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><g fill="#B9B5AC"><rect x="44" y="10" width="32" height="4"/><rect x="36" y="14" width="48" height="4"/><rect x="28" y="18" width="64" height="4"/><rect x="24" y="22" width="72" height="4"/><rect x="20" y="26" width="80" height="4"/><rect x="16" y="30" width="88" height="4"/><rect x="16" y="34" width="88" height="4"/><rect x="12" y="38" width="96" height="4"/><rect x="12" y="42" width="96" height="4"/><rect x="8" y="46" width="104" height="4"/><rect x="8" y="50" width="104" height="4"/><rect x="8" y="54" width="104" height="4"/><rect x="8" y="58" width="104" height="4"/><rect x="8" y="62" width="104" height="4"/><rect x="8" y="66" width="104" height="4"/><rect x="8" y="70" width="104" height="4"/><rect x="12" y="74" width="96" height="4"/><rect x="12" y="78" width="96" height="4"/><rect x="16" y="82" width="88" height="4"/><rect x="16" y="86" width="88" height="4"/><rect x="20" y="90" width="80" height="4"/><rect x="24" y="94" width="72" height="4"/><rect x="28" y="98" width="64" height="4"/><rect x="36" y="102" width="48" height="4"/><rect x="44" y="106" width="32" height="4"/></g></svg><span class="chip" style="right:8px;top:8px">RETOUCH</span></div>
-          <div class="L sheet" data-l="2"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><circle cx="60" cy="60" r="50" fill="none" stroke="#1B1B1B" stroke-width="1.6"/><g fill="#fff" stroke="#E4007F" stroke-width="1.5"><rect x="56" y="6" width="8" height="8"/><rect x="106" y="56" width="8" height="8"/><rect x="56" y="106" width="8" height="8"/><rect x="6" y="56" width="8" height="8"/></g></svg><span class="chip" style="left:8px;bottom:8px">VECTOR</span></div>
-          <div class="L sheet" data-l="3"><svg viewBox="0 0 120 120" style="inset:12%;width:76%;height:76%;left:12%;top:12%"><path d="M60 10 A50 50 0 0 1 110 60" fill="none" stroke="#E4007F" stroke-width="3"/><path d="M60 10 A50 50 0 0 1 110 60" fill="none" stroke="#E4007F" stroke-width="1" stroke-dasharray="3 3" transform="translate(5 -5)"/></svg><span class="chip" style="right:8px;bottom:8px">TRACING</span></div>
-        </div>
-        <p class="stage-cap" data-idle="스크롤하면 한 겹씩 보여드려요">스크롤하면 한 겹씩 보여드려요</p>
-      </div>
-      <ol class="steps-s">
-        <li class="st" data-step="1"><span class="n">01</span><h3><span class="t">보정</span><em>Retouch</em></h3><p>출력 크기에 맞춰 해상도와 노이즈, 경계를 정리합니다.</p></li>
-        <li class="st" data-step="2"><span class="n">02</span><h3><span class="t">벡터화</span><em>Vector</em></h3><p>로고·도형·글자를 선으로 다시 그려 크기 제약을 줄입니다.</p></li>
-        <li class="st" data-step="3"><span class="n">03</span><h3><span class="t">재제작</span><em>Tracing</em></h3><p>원본 자료가 훼손되었거나 품질이 부족한 부분은 출력 크기에 맞춰 새로 그립니다.</p></li>
-      </ol>
-    </div>
-    <p class="fine">이해를 돕는 도식이며 실제 작업 결과물이 아닙니다.</p>
-    <p class="fine">원본 상태에 따라 알맞은 방법과 결과가 달라지며, 완전한 복원을 보장하지는 않습니다.</p>
-  </section>
-
-  <!-- 제작 범위 -->
-  <section class="sec reveal" aria-labelledby="rangeTitle">
-    <p class="room-no"><b>Range</b> 제작 범위</p>
-    <h2 id="rangeTitle">한 장의 이미지에서<br><span class="hl">공간 전체까지.</span></h2>
-    <ol class="rlist">
-      <li><span class="n">01</span><b>포스터·키비주얼</b><span>행사와 캠페인의 얼굴이 되는 메인 비주얼</span><a href="/atelier#room1">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM8 8h8M8 12h5"/></svg></li>
-      <li><span class="n">02</span><b>타이틀 타이포그래픽</b><span>행사명·슬로건을 그래픽 글자로</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></li>
-      <li><span class="n">03</span><b>대형실사·배너·현수막</b><span>크게 출력해도 선명한 실사 출력물</span><a href="/atelier#print">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v10H3zM7 15v5M17 15v5"/></svg></li>
-      <li><span class="n">04</span><b>전시월·가벽·포토존</b><span>공간에 맞춘 벽면과 포토존 그래픽</span><a href="/atelier#room1">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6l8-3v17M12 20V9l8 2v9"/></svg></li>
-      <li><span class="n">05</span><b>입체 등신대·스카시·칼선</b><span>모양대로 잘라 세우는 입체 제작물</span><a href="/atelier#room2">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM7 21v-6l-2-4h14l-2 4v6"/></svg></li>
-      <li><span class="n">06</span><b>전광판 LED용 이미지·영상</b><span>화면 비율에 맞춘 이미지와 모션</span><a href="/mov">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM10 8l4 2-4 2zM8 20h8"/></svg></li>
-      <li><span class="n">07</span><b>기업판촉물·굿즈</b><span>로고와 메시지를 담은 판촉물</span><a href="/atelier#room3">작업 보기 →</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8a3 3 0 0 1 6 0"/></svg></li>
-    </ol>
-  </section>
-
-  <!-- 바로가기: 작품 보기 · 영상 제작 -->
 
 
-  <section class="closing reveal">
-    <p class="lead-in">제이픽에게 스토리를 먼저 들려주세요.<br>
-    히스토리가 많을수록 선택지는 좁혀지고, 완성도는 높아집니다.</p>
-    <p>아래 의뢰서에서 만들고 싶은 것을 고르면, 제작 전에 꼭 필요한 질문만 차례로 여쭤봐요. 남겨 주신 내용을 보고 대표 디자이너가 직접 연락드립니다.</p>
-  </section>
+<nav aria-label="바로가기" class="gl" style="position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 72; display: flex; flex-direction: column">
+<a class="fb" href="#contact">상담하기</a>
+<a class="fb" href="https://open.kakao.com/o/sLyIquni" style="border-top: 1px solid rgba(255,255,255,.2); border-bottom: 1px solid rgba(255,255,255,.2)">오픈챗</a>
+<a class="fb" href="#top" aria-label="맨 위로"><span style="font-size: 18px; line-height: 1">↑</span>위로</a>
+</nav>
 
-  <section class="steps-room reveal" id="process" aria-labelledby="stepsTitle">
-    <p class="room-no" id="stepsTitle"><b>Process</b> 상담부터 출고까지</p>
-    <ol class="steps">
-      <li><b>상담</b><span>만들 제작물과 행사일·필요한 날짜를 확인해요.</span></li>
-      <li><b>원본·조건 확인</b><span>파일 상태와 규격·수량·재질을 확인하고 작업 방법을 정해요.</span></li>
-      <li><b>견적 안내</b><span>디자인비와 제작비를 나눠 안내하고, 배송비는 따로 표시해요.</span></li>
-      <li><b>시안·수정</b><span>시안을 확인하고 수정 사항을 모아 반영해요. 수정은 기본 2회예요.</span></li>
-      <li><b>제작·출고</b><span>최종 파일로 제작해요. 배송·설치 범위는 상담 때 따로 확인해요.</span></li>
-    </ol>
-  </section>
+<section id="jhero" style="position: relative; height: clamp(660px, 64vw, 920px); overflow: hidden; background-color: #0E0E0E; color: #FFFFFF">
 
-  <section class="consult" id="consult" aria-label="디자인 의뢰 상담">
-    <p class="room-no"><b>Request</b> 디자인 의뢰서 <span>로그인 없이 2분 · 이름과 연락처부터</span></p>
-    <div class="chat">
-      <div class="sheet-head"><span class="sheet-title">디자인 의뢰서</span><span class="sheet-no" id="sheetNo"></span></div>
-      <div class="ai-welcome" id="welcome">
-        <p class="order-label">디자인 제작상담</p>
-        <h2 id="welcomeTitle">무엇을 <span>만들고 싶으세요?</span></h2>
-        <p class="lead-note" id="welcomeNote">로그인 없이 바로 의뢰할 수 있어요.<br>창이 닫혀도 이어서 연락드릴 수 있게 <b>이름(닉네임)과 연락처</b>만 먼저 알려주세요.</p>
-        <form id="startForm" class="start-form" novalidate>
-          <label>이름 또는 닉네임<input id="cName" autocomplete="name" maxlength="40" placeholder="홍길동"></label>
-          <label>연락처 <small id="cContactHint">휴대폰 번호</small><input id="cContact" type="tel" inputmode="tel" autocomplete="tel" maxlength="80" placeholder="010-1234-5678"></label>
-          <button type="button" id="cMailToggle" class="link-btn mini">이메일로 남길게요</button>
-          <label>회사·단체명 <small>선택</small><input id="cCompany" autocomplete="organization" maxlength="80"></label>
-          <input id="cWebsite" class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="check"><input id="cConsent" type="checkbox"> 개인정보 수집·이용에 동의해요 <em>(필수)</em></label>
-          <details class="consent-detail">
-            <summary>수집 안내 보기</summary>
-            <ul>
-              <li>항목: 이름(닉네임), 연락처, 회사·단체명, 의뢰 내용 요약</li>
-              <li>목적: 디자인 의뢰 회신과 견적 안내</li>
-              <li id="retentionLine">보관 기간: 운영 정책 확정 후 안내</li>
-            </ul>
-          </details>
-          <p id="startMsg" class="form-msg" role="status"></p>
-          <button type="submit" class="start-btn" id="startBtn">상담 시작할게요</button>
-          <button type="button" id="browseOnly" class="link-btn">연락처 없이 둘러보기 <small>창을 닫으면 내용이 사라져요</small></button>
-        </form>
-      </div>
-      <dl class="sheet-fields" id="sheetFields" hidden aria-label="의뢰서 확인 항목"></dl>
-      <div class="messages" id="messages" role="log" aria-live="polite"></div>
-      <button id="toLatest" class="to-latest" type="button" hidden>새 메시지 ↓</button>
-      <div class="choices" id="choices" hidden aria-label="의뢰 종류 바로 선택">
-        <button type="button">이미지 보정·벡터화</button>
-        <button type="button">포스터·키비주얼</button>
-        <button type="button">대형실사·현수막</button>
-        <button type="button">전시월·포토존</button>
-        <button type="button">LED 이미지·영상</button>
-        <button type="button">판촉물·굿즈</button>
-      </div>
-      <div class="confirm-bar" id="confirmBar" hidden>
-        <button type="button" id="confirmBtn">이대로 의뢰 접수하기</button>
-        <a href="#summarySection">내용 확인·수정 ↓</a>
-      </div>
-      <p class="sync-note" id="syncNote" hidden role="status"></p>
-      <form id="chatForm" hidden>
-        <textarea id="input" rows="2" maxlength="2000" aria-label="의뢰 내용" placeholder="필요한 작업을 편하게 적어주세요"></textarea>
-        <button type="submit" aria-label="메시지 보내기" title="보내기 (Enter)">↑</button>
-      </form>
-    </div>
-    <div class="line-row">
-      <div class="file-ways" id="file" aria-label="파일 보내는 방법">
-        <p class="room-no"><b>File</b> 파일 보내는 방법</p>
-        <ol>
-          <li><b>카카오톡</b><span><a data-openchat hidden target="_blank" rel="noopener">오픈채팅</a>에 바로 전달</span></li>
-          <li><b>이메일</b><span><a data-mail href="mailto:jphic_cloud@naver.com">jphic_cloud@naver.com</a></span></li>
-          <li><b>구글드라이브</b><span>큰 파일은 「링크가 있는 모든 사용자」로 공유한 링크를 오픈채팅이나 메일로 보내주세요</span></li>
-        </ol>
-        <p class="fw-note" data-reqno hidden>보낼 때 접수번호 <b></b>를 함께 적어주세요.</p>
-      </div>
-    </div>
-  </section>
+<div style="position:absolute;inset:0;overflow:hidden;z-index:2;clip-path:inset(0% 0% 0% 0%);transition:clip-path 1.6s cubic-bezier(.76,0,.24,1);"><div class="bgi b02" style="position:absolute;inset:0;transform-origin:60% 50%;transform:scale(1.1);transition:transform 9s linear;"></div></div>
 
-  <section class="sumsec" id="summarySection" hidden aria-labelledby="summaryTitle">
-    <h2 id="summaryTitle">의뢰 내용</h2>
-    <p>제작 전에 필요한 정보만 요약했어요. 빠졌거나 바뀐 내용은 직접 고칠 수 있어요.</p>
-    <p class="who" id="who" hidden></p>
-    <div id="summary"></div>
-    <p class="inquiries" id="inquiries" hidden></p>
-    <div class="tools">
-      <input id="itemName" maxlength="30" aria-label="추가할 품목" placeholder="추가할 품목 이름">
-      <button id="addItem" type="button">품목 추가</button>
-    </div>
-    <div class="order-box">
-      <button id="submitOrder" type="button">의뢰 접수하기</button>
-      <p id="orderMsg" class="form-msg" role="status"></p>
-    </div>
-    <div class="tools">
-      <button id="copySummary" type="button" class="sub">요약 복사</button>
-      <button id="reset" type="button" class="sub">새 의뢰</button>
-    </div>
-    <p class="fineprint">금액은 원본과 제작 조건을 확인한 뒤 안내합니다.</p>
-  </section>
+<div style="position:absolute;inset:0;overflow:hidden;z-index:0;clip-path:inset(100% 0% 0% 0%);transition:none;"><div class="bgi b07" style="position:absolute;inset:0;transform-origin:60% 50%;transform:scale(1);transition:none;"></div></div>
 
-  <section class="faqsec" id="faq" aria-labelledby="faqTitle">
-    <p class="room-no" id="faqTitle"><b>Q&amp;A</b> 자주 묻는 질문</p>
-    <div class="faq">
-      <details><summary>로그인해야 하나요?</summary><p>아니요. 이름(닉네임)과 연락처만 남기면 바로 의뢰할 수 있어요.</p></details>
-      <details><summary>어떤 파일을, 어떻게 보내면 되나요?</summary>
-        <p>가지고 계신 파일 그대로 보내주세요. AI·일러스트 원본이나 PDF, 고해상도 이미지가 가장 좋고, JPG·PPT·캡처 이미지도 상태를 확인해 방법을 안내해 드려요.</p>
-        <p>보내실 때는 카카오톡 오픈채팅, 이메일(jphic_cloud@naver.com), 구글드라이브 공유 링크 중 편한 방법을 쓰시면 돼요. 용량이 큰 파일은 구글드라이브에서 「링크가 있는 모든 사용자」로 공유한 뒤 링크를 보내주시면 확실해요. 접수번호가 있으면 함께 적어주세요.</p>
-      </details>
-      <details><summary>AI로 만든 이미지도 크게 출력할 수 있나요?</summary><p>출력 크기와 이미지 상태를 확인한 뒤 보정·벡터화·재제작 중 맞는 방법을 안내해요. 원본에 따라 결과가 달라질 수 있어요.</p></details>
-      <details><summary>크기를 아직 모르겠어요.</summary><p>설치할 공간 사진이나 대략적인 가로·높이, 기존 거치대 규격을 알려주시면 함께 정해요.</p></details>
-      <details><summary>견적은 어떻게 나오나요?</summary>
-        <p>견적은 처음 보내주신 원고를 기준으로 안내해 드려요.</p>
-        <ul>
-          <li>디자인 난이도와 테마 개수에 따라 조금씩 달라져요. 챕터(테마)별로 간단한 작업은 4만 원부터, 복잡한 작업은 20만 원까지예요. (VAT 별도)</li>
-          <li>이미지와 영상은 작업 방식이 달라서, 나눠서 견적을 요청해 주세요.</li>
-          <li>원본 파일 제공은 견적 금액의 50%로 따로 책정돼요.</li>
-          <li>칼선 작업과 발주 대행은 별도 책정되어 안내해 드려요.</li>
-          <li>작업 기간이 길어지면 예상 견적과 최종 견적이 조금 달라질 수 있어요.</li>
-          <li>의뢰하신 당일에 최종 컨펌해 주시면 <b>5% 기분 좋은 할인</b>을 드려요.</li>
-        </ul>
-      </details>
-      <details><summary>수정은 어디까지 가능한가요?</summary>
-        <p>수정은 시안 안에서 오탈자, 배치, 삭제처럼 기존 구성을 다듬는 것을 말해요. 기본 2회 제공되니, 수정할 내용은 모아서 한 번에 전달해 주세요.</p>
-        <ul>
-          <li>사이즈가 바뀌면 전체를 다시 배치해야 해서 추가 견적이 생길 수 있어요.</li>
-          <li>제작 중에 디자인 방향을 바꾸거나 원고를 전면 수정해야 하면 신규 제작으로 보고 견적을 다시 안내해 드려요.</li>
-        </ul>
-      </details>
-      <details><summary>진행 중에 취소하면 어떻게 되나요?</summary><p>디자인 제작을 중지하거나 취소하시면 견적의 80%만 청구돼요. 시작 전에 충분히 상담하고 결정하실 수 있도록 도와드릴게요.</p></details>
-      <details><summary>설치도 해주시나요?</summary><p>배송과 설치 포함 범위는 품목과 장소에 따라 달라서 상담 때 따로 확인해요.</p></details>
-    </div>
-    <p class="faq-more">그 밖에 궁금한 점은 <a data-openchat hidden target="_blank" rel="noopener">카카오톡 오픈채팅</a>으로 편하게 물어봐 주세요.</p>
-  </section>
+<div style="position:absolute;inset:0;overflow:hidden;z-index:0;clip-path:inset(100% 0% 0% 0%);transition:none;"><div class="bgi b06" style="position:absolute;inset:0;transform-origin:60% 50%;transform:scale(1);transition:none;"></div></div>
 
-</main>
+<div style="position:absolute;inset:0;overflow:hidden;z-index:1;clip-path:inset(0% 0% 0% 0%);transition:none;"><div class="bgi b05" style="position:absolute;inset:0;transform-origin:60% 50%;transform:scale(1.1);transition:none;"></div></div>
 
-<footer class="foot">
-  JPHIC UNIVERSE · jphic.co.kr
-</footer>
+<div style="position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.55) 40%, rgba(0,0,0,.62) 70%, rgba(0,0,0,.8) 100%); z-index: 5"></div>
+<div class="in" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 6; display: flex; flex-direction: column; justify-content: space-between; padding-top: 104px; padding-bottom: 36px">
+<h1 style="margin: 0; font-size: clamp(56px, 11.6vw, 172px); line-height: 0.98; font-weight: 900; letter-spacing: -0.05em; transform: translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 6px)); transition: transform .6s cubic-bezier(.22,.61,.36,1)">포스터 한 장이<br>행사장 전체로.</h1>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<div>
+<p style="margin: 0; font-size: 17px; color: #EDEDED">One key visual, resized for every screen and print surface.</p>
+<a href="#contact" style="display: inline-flex; align-items: center; min-height: 52px; margin-top: 20px; padding: 0 24px; background-color: #FFFFFF; color: #111111; font-size: 16px; font-weight: 700; text-decoration: none">견적 상담 →</a>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-end">
 
-<script>
-(function(){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var ho=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('run',e.isIntersecting)})},{threshold:0});document.querySelectorAll('.hl').forEach(function(el){ho.observe(el)});}
-  var v=document.querySelector('.kv-frame video');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
-})();
-</script>
-<script src="/new/config.js"></script>
-<script src="/new/consult-engine.js"></script>
-<script src="/atelier/consult-ui.js"></script>
-<script src="/atelier/consult-app.js"></script>
-<script src="/atelier/service.js"></script>
-<script src="/atelier/site.js"></script>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
+<svg width="56" height="32" viewBox="0 0 64 36" aria-hidden="true"><path d="M2 34 C48.6 34 15.4 2 62 2" style="fill: none; stroke: rgba(255,255,255,0.28); stroke-width: 1.5"></path><path d="M2 34 C48.6 34 15.4 2 62 2" pathLength="100" style="fill:none;stroke:#FFFFFF;stroke-width:1.5;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 6s linear forwards;"></path></svg>
+<span style="font-size:12px;letter-spacing:0.04em;color:#FFFFFF;">01</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
+<svg width="56" height="32" viewBox="0 0 64 36" aria-hidden="true"><path d="M2 34 C48.6 34 15.4 2 62 2" style="fill: none; stroke: rgba(255,255,255,0.28); stroke-width: 1.5"></path><path d="M2 34 C48.6 34 15.4 2 62 2" pathLength="100" style="fill:none;stroke:#FFFFFF;stroke-width:1.5;stroke-dasharray:100;stroke-dashoffset:100;animation:none;"></path></svg>
+<span style="font-size:12px;letter-spacing:0.04em;color:rgba(255,255,255,0.45);">02</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
+<svg width="56" height="32" viewBox="0 0 64 36" aria-hidden="true"><path d="M2 34 C48.6 34 15.4 2 62 2" style="fill: none; stroke: rgba(255,255,255,0.28); stroke-width: 1.5"></path><path d="M2 34 C48.6 34 15.4 2 62 2" pathLength="100" style="fill:none;stroke:#FFFFFF;stroke-width:1.5;stroke-dasharray:100;stroke-dashoffset:100;animation:none;"></path></svg>
+<span style="font-size:12px;letter-spacing:0.04em;color:rgba(255,255,255,0.45);">03</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start">
+<svg width="56" height="32" viewBox="0 0 64 36" aria-hidden="true"><path d="M2 34 C48.6 34 15.4 2 62 2" style="fill: none; stroke: rgba(255,255,255,0.28); stroke-width: 1.5"></path><path d="M2 34 C48.6 34 15.4 2 62 2" pathLength="100" style="fill:none;stroke:#FFFFFF;stroke-width:1.5;stroke-dasharray:100;stroke-dashoffset:100;animation:none;"></path></svg>
+<span style="font-size:12px;letter-spacing:0.04em;color:rgba(255,255,255,0.45);">04</span>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="작업 분야" style="background-color: #111111; color: #FFFFFF; overflow: hidden; padding: 20px 0; border-top: 1px solid #262626">
+<div style="display: flex; align-items: center; width: max-content; animation: mq 80s linear infinite">
+<span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">학회</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">학술대회</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">국제회의</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">포럼</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">세미나</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">워크숍</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">컨퍼런스</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">전시회</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">가벽</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">팝업스토어</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">포토존</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">브랜딩</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span>
+<span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">학회</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">학술대회</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">국제회의</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">포럼</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">세미나</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">워크숍</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">컨퍼런스</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">전시회</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">가벽</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">팝업스토어</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">포토존</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span><span aria-hidden="true" style="font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap">브랜딩</span><span aria-hidden="true" style="font-size: 21px; color: #5C7BFF">·</span>
+</div>
+</section>
+
+<section class="in" data-rv="s" style="padding-top: 160px; padding-bottom: 160px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap">
+<p data-tx="float" style="margin: 0; padding: 4px 12px; border: 1px solid #111111; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em">JPHIC SPIRIT</p>
+<p style="margin: 0; max-width: 340px; font-size: 15px; line-height: 1.7; color: #4A4A4A">학회 · 국제회의부터 팝업스토어까지, 행사 그래픽을 디자인하고 매체별 출력 파일과 발주까지 챙깁니다.</p>
+</div>
+<p style="margin: 48px 0 0; font-size: clamp(40px, 6.4vw, 96px); line-height: 1.16; font-weight: 800; letter-spacing: -0.045em"><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 0ms;animation:wc 8s ease-in-out 1.00s infinite;">제이픽은</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 70ms;animation:wc 8s ease-in-out 1.14s infinite;">행사의</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 140ms;animation:wc 8s ease-in-out 1.28s infinite;">목적과</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 210ms;animation:wc 8s ease-in-out 1.42s infinite;">이야기를</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 280ms;animation:wc 8s ease-in-out 1.56s infinite;">먼저</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 350ms;animation:wc 8s ease-in-out 1.70s infinite;">듣고,</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 420ms;animation:wc 8s ease-in-out 1.84s infinite;">그</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 490ms;animation:wc 8s ease-in-out 1.98s infinite;">중심을</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 560ms;animation:wc 8s ease-in-out 2.12s infinite;">키비주얼</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 630ms;animation:wc 8s ease-in-out 2.26s infinite;">한</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 700ms;animation:wc 8s ease-in-out 2.40s infinite;">장에</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 770ms;animation:wc 8s ease-in-out 2.54s infinite;">담습니다.</span><span style="display:block;height:0;"></span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 840ms;animation:wc 8s ease-in-out 2.68s infinite;">그</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 910ms;animation:wc 8s ease-in-out 2.82s infinite;">키비주얼이</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 980ms;animation:wc 8s ease-in-out 2.96s infinite;">행사장</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 1050ms;animation:wc 8s ease-in-out 3.10s infinite;">전체에</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 1120ms;animation:wc 8s ease-in-out 3.24s infinite;">압도적인</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 1190ms;animation:wc 8s ease-in-out 3.38s infinite;">무드와</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 1260ms;animation:wc 8s ease-in-out 3.52s infinite;">집중을</span><span style="display:inline-block;margin-right:.24em;opacity:0.12;transition:opacity .6s ease 1330ms;animation:wc 8s ease-in-out 3.66s infinite;">만듭니다.</span></p>
+</section>
+
+<section id="svc" style="background-color: #1C1C1C; color: #FFFFFF">
+<div class="in" style="padding-top: 112px; padding-bottom: 112px">
+<div style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-end">
+<p data-tx="float" style="margin: 0; padding: 4px 12px; border: 1px solid #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em">OUR FIELDS</p>
+</div>
+<div class="two" style="margin-top: 56px">
+<div style="border-bottom: 1px solid rgba(255,255,255,.25)">
+
+<a href="#contact" class="svc">
+<span class="cm" style="left: -10px; top: -1px; border-left: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"></span>
+<span class="cm" style="right: -10px; top: -1px; border-right: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"></span>
+<span class="cm" style="left: -10px; bottom: -1px; border-left: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"></span>
+<span class="cm" style="right: -10px; bottom: -1px; border-right: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"></span>
+<span class="ko" style="font-size: clamp(32px, 4.3vw, 62px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.12; white-space: nowrap">학회·국제회의</span>
+<span class="en">CONFERENCE</span>
+</a>
+
+<a href="#contact" class="svc">
+<span class="cm" style="left: -10px; top: -1px; border-left: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"></span>
+<span class="cm" style="right: -10px; top: -1px; border-right: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"></span>
+<span class="cm" style="left: -10px; bottom: -1px; border-left: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"></span>
+<span class="cm" style="right: -10px; bottom: -1px; border-right: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"></span>
+<span class="ko" style="font-size: clamp(32px, 4.3vw, 62px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.12; white-space: nowrap">포럼·세미나·전시회</span>
+<span class="en">FORUM</span>
+</a>
+
+<a href="#contact" class="svc">
+<span class="cm" style="left: -10px; top: -1px; border-left: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"></span>
+<span class="cm" style="right: -10px; top: -1px; border-right: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"></span>
+<span class="cm" style="left: -10px; bottom: -1px; border-left: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"></span>
+<span class="cm" style="right: -10px; bottom: -1px; border-right: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"></span>
+<span class="ko" style="font-size: clamp(32px, 4.3vw, 62px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.12; white-space: nowrap">가벽·포토존·스카시</span>
+<span class="en">BACKWALL</span>
+</a>
+
+<a href="#contact" class="svc">
+<span class="cm" style="left: -10px; top: -1px; border-left: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"></span>
+<span class="cm" style="right: -10px; top: -1px; border-right: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"></span>
+<span class="cm" style="left: -10px; bottom: -1px; border-left: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"></span>
+<span class="cm" style="right: -10px; bottom: -1px; border-right: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"></span>
+<span class="ko" style="font-size: clamp(32px, 4.3vw, 62px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.12; white-space: nowrap">팝업스토어</span>
+<span class="en">POP-UP</span>
+</a>
+
+<a href="#contact" class="svc">
+<span class="cm" style="left: -10px; top: -1px; border-left: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"></span>
+<span class="cm" style="right: -10px; top: -1px; border-right: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"></span>
+<span class="cm" style="left: -10px; bottom: -1px; border-left: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"></span>
+<span class="cm" style="right: -10px; bottom: -1px; border-right: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"></span>
+<span class="ko" style="font-size: clamp(32px, 4.3vw, 62px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.12; white-space: nowrap">브랜딩 디자인</span>
+<span class="en">BRANDING</span>
+</a>
+
+</div>
+<div style="position: relative; height: 560px; background-color: #3D5BFF; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div style="width:319px;height:450px;overflow:hidden;outline:1px solid rgba(255,255,255,0.35);"><div style="width:220px;height:310px;transform-origin:0 0;transform:scale(1.452);">
+<div style="position:relative;overflow:hidden;width:220px;height:310px;box-sizing:border-box;background-color:#0E2A55;color:#FFFFFF;font-family:'Noto Sans KR',sans-serif;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">
+<div style="position:absolute;left:22px;top:186px;width:286px;height:286px;border-radius:50%;box-sizing:border-box;background-color:#173D78;border:0px solid transparent;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+<div style="position:absolute;left:142.77999999999997px;top:153.825px;width:128.70000000000002px;height:128.70000000000002px;border-radius:50%;box-sizing:border-box;background-color:transparent;border:5.148000000000001px solid #5EA2FF;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+
+<div style="position:absolute;left:18px;top:18px;width:184px;height:168px;display:flex;flex-direction:column;gap:4px;opacity:1;transition:opacity .28s ease;">
+<div style="font-size:12px;line-height:1.3;font-weight:700;color:#5EA2FF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">2027 파트너스 데이</div>
+<div style="margin:0;font-family:'IBM Plex Sans KR', sans-serif;font-size:22px;line-height:1.15;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">함께 쌓아온 신뢰, 다음 10년으로</div>
+
+
+
+
+<div style="display:flex;align-items:center;gap:5px;font-family:'IBM Plex Sans KR', sans-serif;font-weight:700;font-size:13px;line-height:1.2;color:#FFFFFF;word-break:keep-all;margin-top:auto;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"><span style="flex:none;width:7px;height:7px;border-radius:2px;background-color:#5EA2FF;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"></span><span>한빛 파트너스</span></div>
+</div>
+
+
+
+
+</div>
+</div></div>
+<p style="position: absolute; left: 18px; bottom: 14px; margin: 0; font-size: 13px; font-weight: 700">포스터 · A2 세로</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="in" style="padding-top: 88px; padding-bottom: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-end">
+<div><p data-tx="zoom" style="margin: 0; font-size: clamp(56px, 7vw, 104px); font-weight: 900; letter-spacing: -0.05em; line-height: 1">25년</p><p data-tx="float" style="--d: 0.25s; margin: 10px 0 0; font-size: 14px; color: #6B6B6B">행사 · 전시 그래픽 실무 · 25 years</p></div>
+<div><p data-tx="zoom" style="--d: 0.15s; margin: 0; font-size: clamp(56px, 7vw, 104px); font-weight: 900; letter-spacing: -0.05em; line-height: 1">연 100건+</p><p data-tx="float" style="--d: 0.4s; margin: 10px 0 0; font-size: 14px; color: #6B6B6B">해마다 진행하는 행사 · 100+ events a year</p></div>
+</div>
+<div style="margin-top: 56px; padding: 32px 0; border-top: 2px solid #111111; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: baseline">
+<p data-tx="fly" style="margin: 0; font-size: clamp(32px, 4vw, 56px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.1">AI로 만든 이미지도,<br>깨지지 않게 크게.</p>
+<p data-tx="float" style="--d: 0.25s; margin: 0; max-width: 420px; font-size: 15px; line-height: 1.7; color: #4A4A4A">작은 이미지나 AI로 만든 이미지도 대형 실사출력에서 깨지지 않도록, 해상도를 맞춘 출력용 디자인 파일로 다시 만듭니다.</p>
+</div>
+<div class="six" style="margin-top: 24px">
+<div style="height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A">[고객사 로고]</div>
+<div style="height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A">[고객사 로고]</div>
+<div style="height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A">[고객사 로고]</div>
+<div style="height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A">[고객사 로고]</div>
+<div style="height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A">[고객사 로고]</div>
+<div style="height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A">[고객사 로고]</div>
+</div>
+</section>
+
+<section id="how" style="position: relative; height: clamp(640px, 62vw, 900px); overflow: hidden; background-color: #0E0E0E; color: #FFFFFF; margin-top: 120px">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: #5E5E5E"><span style="font-size: 14px; font-weight: 700">영상 자리</span><span style="font-size: 13px">행사장 무드 영상 · 받으면 배경으로 깔림</span></div>
+<div class="in" style="position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 64px">
+<p data-tx="float" style="margin: 0; font-size: 15px; color: #BDBDBD">How we work</p>
+<h2 data-tx="fly" style="--d: 0.1s; margin: 12px 0 0; font-size: clamp(56px, 10.4vw, 156px); line-height: 0.98; font-weight: 900; letter-spacing: -0.05em">압도적인 무드를,<br>행사장에.</h2>
+<p data-tx="float" style="--d: 0.35s; margin: 24px 0 0; font-size: 17px; color: #D6D6D6">이야기를 듣고, 키비주얼 한 장으로 현장의 집중을 만듭니다.</p>
+</div>
+</section>
+
+<section data-rv="a" style="position: relative; height: 640px; overflow: hidden; background-color: #0E0E0E">
+<div style="position:absolute;inset:0;clip-path:inset(12% 10% 12% 10%);transition:clip-path 1.2s cubic-bezier(.76,0,.24,1);background-color:#1D1D1D;overflow:hidden;"><div class="bgi b10" style="position:absolute;inset:0;transform:scale(1.15);transition:transform 1.6s cubic-bezier(.76,0,.24,1);"></div><div style="position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.62) 100%)"></div></div>
+<div class="in" style="position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 56px; color: #FFFFFF">
+<p data-tx="float" style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5C7BFF">STEP 01</p>
+<p data-tx="wipe" style="--d: 0.1s; margin: 4px 0 0; font-size: clamp(88px, 16vw, 236px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.95">듣기</p>
+<p data-tx="float" style="--d: 0.35s; margin: 16px 0 0; font-size: 17px; color: #D6D6D6">목적 · 장소 · 일정 · 예산. 원고가 없으면 원고부터.</p>
+</div>
+</section>
+
+<section style="position: relative; height: 640px; overflow: hidden; background-color: #F4F4F2">
+<div role="img" aria-label="인쇄 영역과 디자인 영역 도식: 실측 3,000 × 2,400mm 바깥에 재단 여백을 더한 인쇄 영역, 안쪽에 디자인 안전 영역" style="position: absolute; right: calc(max(0px, (100% - 1240px) / 2) + 96px); top: 56px; width: 440px; height: 250px">
+<div style="position: absolute; left: 0; right: 60px; top: 30px; bottom: 26px; border: 1px dashed #1F3FE0; background-color: rgba(31,63,224,0.06)"></div>
+<div style="position: absolute; left: 16px; right: 76px; top: 46px; bottom: 42px; border: 2px solid #111111; background-color: #FFFFFF"></div>
+<div style="position: absolute; left: 44px; right: 104px; top: 74px; bottom: 70px; border: 1px dotted #8A8A8A"></div>
+<div style="position: absolute; left: 16px; right: 76px; top: 14px; height: 1px; background-color: #111111"></div>
+<div style="position: absolute; left: 16px; top: 8px; width: 1px; height: 13px; background-color: #111111"></div>
+<div style="position: absolute; right: 76px; top: 8px; width: 1px; height: 13px; background-color: #111111"></div>
+<div style="position: absolute; left: 34%; top: 0; padding: 0 8px; background-color: #F4F4F2; font-size: 12px; font-weight: 700">실측 W 3,000 mm</div>
+<div style="position: absolute; right: 40px; top: 46px; bottom: 42px; width: 1px; background-color: #111111"></div>
+<div style="position: absolute; right: 34px; top: 46px; width: 13px; height: 1px; background-color: #111111"></div>
+<div style="position: absolute; right: 34px; bottom: 42px; width: 13px; height: 1px; background-color: #111111"></div>
+<div style="position: absolute; right: -14px; top: 50%; transform: translateY(-50%) rotate(90deg); font-size: 12px; font-weight: 700; white-space: nowrap; background-color: #F4F4F2; padding: 0 6px">H 2,400</div>
+<div style="position: absolute; left: 4px; bottom: 6px; font-size: 12px; font-weight: 700; color: #1F3FE0">인쇄 영역 · 재단 여백 포함</div>
+<div style="position: absolute; left: 24px; top: 52px; font-size: 11px; font-weight: 700">마감선 (실측)</div>
+<div style="position: absolute; left: 52px; bottom: 76px; font-size: 11px; color: #6B6B6B">디자인 영역</div>
+</div>
+<div class="in" style="position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 56px">
+<p data-tx="float" style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #1F3FE0">STEP 02</p>
+<p data-tx="wipe" style="--d: 0.1s; margin: 4px 0 0; font-size: clamp(88px, 16vw, 236px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.95; white-space: nowrap">인쇄 영역</p>
+<p data-tx="float" style="--d: 0.35s; margin: 16px 0 0; max-width: 560px; font-size: 17px; color: #4A4A4A">주신 실측에 재단 여백을 더한 인쇄 영역과, 글자 · 로고가 잘리지 않는 디자인 영역을 나눠 잡습니다.</p>
+</div>
+</section>
+
+<section id="kv" data-rv="b" style="position: relative; height: 640px; overflow: hidden; background-color: #0E0E0E">
+<div style="position:absolute;inset:0;clip-path:inset(12% 10% 12% 10%);transition:clip-path 1.2s cubic-bezier(.76,0,.24,1);background-color:#1D1D1D;overflow:hidden;"><div class="bgi b08" style="position:absolute;inset:0;transform:scale(1.15);transition:transform 1.6s cubic-bezier(.76,0,.24,1);"></div><div style="position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.62) 100%)"></div></div>
+<div class="in" style="position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 56px; color: #FFFFFF">
+<p data-tx="float" style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5C7BFF">STEP 03</p>
+<p data-tx="wipe" style="--d: 0.1s; margin: 4px 0 0; font-size: clamp(88px, 16vw, 236px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.95">키비주얼</p>
+<p data-tx="float" style="--d: 0.35s; margin: 16px 0 0; font-size: 17px; color: #D6D6D6">포스터 한 장으로 행사의 얼굴을 정합니다.</p>
+</div>
+</section>
+
+<section id="media" style="background-color: #0E0E0E; color: #FFFFFF; border-top: 1px solid #262626">
+<div class="in" style="padding-top: 140px; padding-bottom: 24px">
+<p data-tx="float" style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5C7BFF">STEP 04</p>
+<p data-tx="wipe" style="--d: 0.1s; margin: 4px 0 0; font-size: clamp(88px, 16vw, 236px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.95">베리에이션</p>
+<p data-tx="float" style="--d: 0.35s; margin: 16px 0 0; font-size: 17px; color: #D6D6D6">키비주얼 한 장을 매체마다 크기와 비율에 맞춰 다시 짭니다.</p>
+</div>
+<div id="vz" data-rv="v" style="position:relative;height:6020px;">
+<div style="position:sticky;top:0;height:860px;">
+<div class="in" style="position:absolute;left:0;right:0;top:88px;z-index:3;pointer-events:none;opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .8s cubic-bezier(.65,0,.35,1);">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5C7BFF">STEP 04</p>
+<p style="margin: 2px 0 0; font-size: clamp(36px, 4vw, 56px); font-weight: 900; letter-spacing: -0.04em; line-height: 1">베리에이션</p>
+</div>
+<a class="vu" href="#kv" aria-label="이전 섹션으로 이동" style="position: absolute; left: 50%; top: 88px; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #FFFFFF; color: #FFFFFF; font-size: 18px; text-decoration: none"><span class="g">↑</span></a>
+<a class="vd" href="#mat" aria-label="다음 섹션으로 이동" style="position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #FFFFFF; color: #FFFFFF; font-size: 18px; text-decoration: none"><span class="g">↓</span></a>
+<div class="in" style="height: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center">
+<div style="position: relative; height: 70%">
+
+<div style="position:absolute;left:0;right:0;top:42%;opacity:1;transform:translateY(-50%);transition:opacity .6s ease,transform .9s cubic-bezier(.65,0,.35,1);">
+<p style="margin: 0; font-size: clamp(48px, 6.4vw, 100px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">포스터</p>
+<p style="margin: 16px 0 0; font-size: 16px; color: #BDBDBD">A2 · 420×594mm · 세로</p>
+<p style="margin: 8px 0 0; max-width: 360px; font-size: 15px; line-height: 1.6; color: #8A8A8A">행사의 얼굴이자, 모든 크기의 기준이에요.</p>
+</div>
+
+<div style="position:absolute;left:0;right:0;top:42%;opacity:0;transform:translateY(-5%);transition:opacity .6s ease,transform .9s cubic-bezier(.65,0,.35,1);">
+<p style="margin: 0; font-size: clamp(48px, 6.4vw, 100px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">X배너</p>
+<p style="margin: 16px 0 0; font-size: 16px; color: #BDBDBD">600×1800mm · 1:3</p>
+<p style="margin: 8px 0 0; max-width: 360px; font-size: 15px; line-height: 1.6; color: #8A8A8A">세로로 길게, 멀리서도 읽히게.</p>
+</div>
+
+<div style="position:absolute;left:0;right:0;top:42%;opacity:0;transform:translateY(-5%);transition:opacity .6s ease,transform .9s cubic-bezier(.65,0,.35,1);">
+<p style="margin: 0; font-size: clamp(48px, 6.4vw, 100px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">현수막</p>
+<p style="margin: 16px 0 0; font-size: 16px; color: #BDBDBD">5000×900mm · 가로</p>
+<p style="margin: 8px 0 0; max-width: 360px; font-size: 15px; line-height: 1.6; color: #8A8A8A">제목과 일정만 크게, 가로로 길게.</p>
+</div>
+
+<div style="position:absolute;left:0;right:0;top:42%;opacity:0;transform:translateY(-5%);transition:opacity .6s ease,transform .9s cubic-bezier(.65,0,.35,1);">
+<p style="margin: 0; font-size: clamp(48px, 6.4vw, 100px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">포토존</p>
+<p style="margin: 16px 0 0; font-size: 16px; color: #BDBDBD">4740×2450mm · 백월</p>
+<p style="margin: 8px 0 0; max-width: 360px; font-size: 15px; line-height: 1.6; color: #8A8A8A">사진에 담기는 면이라 인물 자리를 비워 둬요.</p>
+</div>
+
+<div style="position:absolute;left:0;right:0;top:42%;opacity:0;transform:translateY(-5%);transition:opacity .6s ease,transform .9s cubic-bezier(.65,0,.35,1);">
+<p style="margin: 0; font-size: clamp(48px, 6.4vw, 100px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">LED</p>
+<p style="margin: 16px 0 0; font-size: 16px; color: #BDBDBD">1920×1080px · 16:9</p>
+<p style="margin: 8px 0 0; max-width: 360px; font-size: 15px; line-height: 1.6; color: #8A8A8A">화면용은 RGB로, 움직이는 영상까지.</p>
+</div>
+
+<div style="position:absolute;left:0;right:0;top:42%;opacity:0;transform:translateY(-5%);transition:opacity .6s ease,transform .9s cubic-bezier(.65,0,.35,1);">
+<p style="margin: 0; font-size: clamp(48px, 6.4vw, 100px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">명찰</p>
+<p style="margin: 16px 0 0; font-size: 16px; color: #BDBDBD">60×90mm · 명단 일괄</p>
+<p style="margin: 8px 0 0; max-width: 360px; font-size: 15px; line-height: 1.6; color: #8A8A8A">엑셀 명단으로 명찰을 한 번에 만들어요.</p>
+</div>
+
+<div style="position:absolute;left:0;right:0;top:42%;opacity:0;transform:translateY(-5%);transition:opacity .6s ease,transform .9s cubic-bezier(.65,0,.35,1);">
+<p style="margin: 0; font-size: clamp(48px, 6.4vw, 100px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; white-space: nowrap">대형 출력</p>
+<p style="margin: 16px 0 0; font-size: 16px; color: #BDBDBD">게이트 6×3m · 사람 170cm 기준</p>
+<p style="margin: 8px 0 0; max-width: 360px; font-size: 15px; line-height: 1.6; color: #8A8A8A">작은 이미지 · AI 이미지도 깨지지 않게, 대형 실사출력용 파일로.</p>
+</div>
+
+<p style="position: absolute; left: 0; bottom: 0; margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -0.02em"><span style="color: #5C7BFF">01</span><span style="color: #5A5A5A"> / 07</span></p>
+</div>
+<div style="position: relative; height: 100%; display: flex; align-items: center; justify-content: center">
+<div style="position:relative;width:366px;height:516px;outline:1px solid rgba(255,255,255,0.18);transition:width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1);">
+<span style="position: absolute; left: -20px; top: -1px; width: 12px; height: 1px; background-color: #5C7BFF"></span>
+<span style="position: absolute; left: -1px; top: -20px; width: 1px; height: 12px; background-color: #5C7BFF"></span>
+<span style="position: absolute; right: -20px; top: -1px; width: 12px; height: 1px; background-color: #5C7BFF"></span>
+<span style="position: absolute; right: -1px; top: -20px; width: 1px; height: 12px; background-color: #5C7BFF"></span>
+<span style="position: absolute; left: -20px; bottom: -1px; width: 12px; height: 1px; background-color: #5C7BFF"></span>
+<span style="position: absolute; left: -1px; bottom: -20px; width: 1px; height: 12px; background-color: #5C7BFF"></span>
+<span style="position: absolute; right: -20px; bottom: -1px; width: 12px; height: 1px; background-color: #5C7BFF"></span>
+<span style="position: absolute; right: -1px; bottom: -20px; width: 1px; height: 12px; background-color: #5C7BFF"></span>
+<div style="position: absolute; inset: 0; overflow: hidden">
+<div style="position:absolute;left:0;top:0;width:170px;height:240px;transform-origin:0 0;transform:scale(2.150);opacity:1;transition:opacity .6s ease;">
+<div style="position:relative;overflow:hidden;width:170px;height:240px;box-sizing:border-box;background-color:#0E2A55;color:#FFFFFF;font-family:'Noto Sans KR',sans-serif;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">
+<div style="position:absolute;left:17px;top:144px;width:221px;height:221px;border-radius:50%;box-sizing:border-box;background-color:#173D78;border:0px solid transparent;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+<div style="position:absolute;left:110.33px;top:119.1375px;width:99.45px;height:99.45px;border-radius:50%;box-sizing:border-box;background-color:transparent;border:3.978px solid #5EA2FF;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+
+<div style="position:absolute;left:14px;top:14px;width:142px;height:130px;display:flex;flex-direction:column;gap:4px;opacity:1;transition:opacity .28s ease;">
+<div style="font-size:11px;line-height:1.3;font-weight:700;color:#5EA2FF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">2027 파트너스 데이</div>
+<div style="margin:0;font-family:'IBM Plex Sans KR', sans-serif;font-size:18px;line-height:1.15;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">함께 쌓아온 신뢰, 다음 10년으로</div>
+
+
+
+
+<div style="display:flex;align-items:center;gap:4px;font-family:'IBM Plex Sans KR', sans-serif;font-weight:700;font-size:12px;line-height:1.2;color:#FFFFFF;word-break:keep-all;margin-top:auto;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"><span style="flex:none;width:7px;height:7px;border-radius:2px;background-color:#5EA2FF;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"></span><span>한빛 파트너스</span></div>
+</div>
+
+
+
+
+</div>
+</div><div style="position:absolute;left:0;top:0;width:110px;height:330px;transform-origin:0 0;transform:scale(1.564);opacity:0;transition:opacity .6s ease;">
+<div style="position:relative;overflow:hidden;width:110px;height:330px;box-sizing:border-box;background-color:#0E2A55;color:#FFFFFF;font-family:'Noto Sans KR',sans-serif;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">
+<div style="position:absolute;left:11px;top:241.34px;width:143px;height:143px;border-radius:50%;box-sizing:border-box;background-color:#173D78;border:0px solid transparent;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+<div style="position:absolute;left:71.38999999999999px;top:225.2525px;width:64.35000000000001px;height:64.35000000000001px;border-radius:50%;box-sizing:border-box;background-color:transparent;border:2.5740000000000003px solid #5EA2FF;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+
+<div style="position:absolute;left:12px;top:12px;width:86px;height:186px;display:flex;flex-direction:column;gap:4px;opacity:1;transition:opacity .28s ease;">
+<div style="font-size:11px;line-height:1.3;font-weight:700;color:#5EA2FF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">2027 파트너스 데이</div>
+<div style="margin:0;font-family:'IBM Plex Sans KR', sans-serif;font-size:15px;line-height:1.15;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">함께 쌓아온 신뢰, 다음 10년으로</div>
+
+<div style="display: flex; flex-direction: column; gap: 1px"><div style="font-size:11px;line-height:1.3;font-weight:500;color:#FFFFFF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">2027.03.18 · 코엑스 그랜드볼룸</div></div>
+
+
+<div style="display:flex;align-items:center;gap:4px;font-family:'IBM Plex Sans KR', sans-serif;font-weight:700;font-size:12px;line-height:1.2;color:#FFFFFF;word-break:keep-all;margin-top:auto;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"><span style="flex:none;width:7px;height:7px;border-radius:2px;background-color:#5EA2FF;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"></span><span>한빛 파트너스</span></div>
+</div>
+
+
+
+
+</div>
+</div><div style="position:absolute;left:0;top:0;width:392px;height:70px;transform-origin:0 0;transform:scale(1.199);opacity:0;transition:opacity .6s ease;">
+<div style="position:relative;overflow:hidden;width:392px;height:70px;box-sizing:border-box;background-color:#0E2A55;color:#FFFFFF;font-family:'Noto Sans KR',sans-serif;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">
+<div style="position:absolute;left:337.75px;top:-8.4px;width:87.5px;height:87.5px;border-radius:50%;box-sizing:border-box;background-color:#173D78;border:0px solid transparent;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+<div style="position:absolute;left:322.4375px;top:35px;width:43.75px;height:43.75px;border-radius:50%;box-sizing:border-box;background-color:transparent;border:2px solid #5EA2FF;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+
+<div style="position:absolute;left:10px;top:10px;width:233.04px;height:50px;display:flex;flex-direction:column;gap:4px;opacity:1;transition:opacity .28s ease;">
+
+<div style="margin:0;font-family:'IBM Plex Sans KR', sans-serif;font-size:16px;line-height:1.15;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">함께 쌓아온 신뢰, 다음 10년으로</div>
+
+
+
+
+
+</div>
+
+
+
+
+</div>
+</div><div style="position:absolute;left:0;top:0;width:300px;height:155px;transform-origin:0 0;transform:scale(1.567);opacity:0;transition:opacity .6s ease;">
+<div style="position:relative;overflow:hidden;width:300px;height:155px;box-sizing:border-box;background-color:#0E2A55;color:#FFFFFF;font-family:'Noto Sans KR',sans-serif;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">
+<div style="position:absolute;left:179.875px;top:-18.599999999999998px;width:193.75px;height:193.75px;border-radius:50%;box-sizing:border-box;background-color:#173D78;border:0px solid transparent;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+<div style="position:absolute;left:145.96875px;top:77.5px;width:96.875px;height:96.875px;border-radius:50%;box-sizing:border-box;background-color:transparent;border:3.875px solid #5EA2FF;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+
+<div style="position:absolute;left:16px;top:16px;width:170px;height:123px;display:flex;flex-direction:column;gap:4px;opacity:1;transition:opacity .28s ease;">
+<div style="font-size:11px;line-height:1.3;font-weight:700;color:#5EA2FF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">2027 파트너스 데이</div>
+<div style="margin:0;font-family:'IBM Plex Sans KR', sans-serif;font-size:18px;line-height:1.15;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">함께 쌓아온 신뢰, 다음 10년으로</div>
+
+
+
+
+<div style="display:flex;align-items:center;gap:4px;font-family:'IBM Plex Sans KR', sans-serif;font-weight:700;font-size:12px;line-height:1.2;color:#FFFFFF;word-break:keep-all;margin-top:auto;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"><span style="flex:none;width:7px;height:7px;border-radius:2px;background-color:#5EA2FF;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"></span><span>한빛 파트너스</span></div>
+</div>
+
+
+
+
+</div>
+</div><div style="position:absolute;left:0;top:0;width:288px;height:162px;transform-origin:0 0;transform:scale(1.632);opacity:0;transition:opacity .6s ease;">
+<div style="position:relative;overflow:hidden;width:288px;height:162px;box-sizing:border-box;background-color:#0E2A55;color:#FFFFFF;font-family:'Noto Sans KR',sans-serif;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">
+<div style="position:absolute;left:162.45px;top:-19.439999999999998px;width:202.5px;height:202.5px;border-radius:50%;box-sizing:border-box;background-color:#173D78;border:0px solid transparent;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+<div style="position:absolute;left:127.01249999999999px;top:81px;width:101.25px;height:101.25px;border-radius:50%;box-sizing:border-box;background-color:transparent;border:4.05px solid #5EA2FF;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+
+<div style="position:absolute;left:16px;top:16px;width:162.56px;height:130px;display:flex;flex-direction:column;gap:4px;opacity:1;transition:opacity .28s ease;">
+<div style="font-size:11px;line-height:1.3;font-weight:700;color:#5EA2FF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">2027 파트너스 데이</div>
+<div style="margin:0;font-family:'IBM Plex Sans KR', sans-serif;font-size:18px;line-height:1.15;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">함께 쌓아온 신뢰, 다음 10년으로</div>
+
+
+
+
+<div style="display:flex;align-items:center;gap:4px;font-family:'IBM Plex Sans KR', sans-serif;font-weight:700;font-size:12px;line-height:1.2;color:#FFFFFF;word-break:keep-all;margin-top:auto;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"><span style="flex:none;width:7px;height:7px;border-radius:2px;background-color:#5EA2FF;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"></span><span>한빛 파트너스</span></div>
+</div>
+
+
+
+
+</div>
+</div><div style="position:absolute;left:0;top:0;width:120px;height:180px;transform-origin:0 0;transform:scale(2.867);opacity:0;transition:opacity .6s ease;">
+<div style="position:relative;overflow:hidden;width:120px;height:180px;box-sizing:border-box;background-color:#0E2A55;color:#FFFFFF;font-family:'Noto Sans KR',sans-serif;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">
+<div style="position:absolute;left:12px;top:108px;width:156px;height:156px;border-radius:50%;box-sizing:border-box;background-color:#173D78;border:0px solid transparent;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+<div style="position:absolute;left:77.88px;top:90.45px;width:70.2px;height:70.2px;border-radius:50%;box-sizing:border-box;background-color:transparent;border:2.8080000000000003px solid #5EA2FF;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+
+<div style="position:absolute;left:12px;top:12px;width:96px;height:96px;display:flex;flex-direction:column;gap:4px;opacity:1;transition:opacity .28s ease;">
+<div style="font-size:11px;line-height:1.3;font-weight:700;color:#5EA2FF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">2027 파트너스 데이</div>
+
+
+
+<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-family:'IBM Plex Sans KR', sans-serif;font-size:22px;line-height:1.15;font-weight:700;color:#FFFFFF;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">홍길동</div><div style="font-size:11px;line-height:1.3;color:고객과 파트너가 함께하는 연례 행사;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">소속 · 직함</div></div>
+
+
+</div>
+
+
+
+
+</div>
+</div><div style="position:absolute;left:0;top:0;width:320px;height:160px;transform-origin:0 0;transform:scale(1.469);opacity:0;transition:opacity .6s ease;">
+<div style="position:relative;overflow:hidden;width:320px;height:160px;box-sizing:border-box;background-color:#0E2A55;color:#FFFFFF;font-family:'Noto Sans KR',sans-serif;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">
+<div style="position:absolute;left:196px;top:-19.2px;width:200px;height:200px;border-radius:50%;box-sizing:border-box;background-color:#173D78;border:0px solid transparent;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+<div style="position:absolute;left:161px;top:80px;width:100px;height:100px;border-radius:50%;box-sizing:border-box;background-color:transparent;border:4px solid #5EA2FF;background-image:none;opacity:1;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;"></div>
+
+<div style="position:absolute;left:16px;top:16px;width:182.4px;height:128px;display:flex;flex-direction:column;gap:4px;opacity:1;transition:opacity .28s ease;">
+<div style="font-size:12px;line-height:1.3;font-weight:700;color:#5EA2FF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">2027 파트너스 데이</div>
+<div style="margin:0;font-family:'IBM Plex Sans KR', sans-serif;font-size:20px;line-height:1.15;font-weight:700;letter-spacing:-0.02em;color:#FFFFFF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">함께 쌓아온 신뢰, 다음 10년으로</div>
+
+<div style="display: flex; flex-direction: column; gap: 1px"><div style="font-size:12px;line-height:1.3;font-weight:500;color:#FFFFFF;word-break:keep-all;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);">2027.03.18 · 코엑스 그랜드볼룸</div></div>
+
+
+<div style="display:flex;align-items:center;gap:5px;font-family:'IBM Plex Sans KR', sans-serif;font-weight:700;font-size:13px;line-height:1.2;color:#FFFFFF;word-break:keep-all;margin-top:auto;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"><span style="flex:none;width:7px;height:7px;border-radius:2px;background-color:#5EA2FF;transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);"></span><span>한빛 파트너스</span></div>
+</div>
+
+
+
+
+</div>
+</div>
+</div>
+<div style="position:absolute;bottom:0;left:-110px;width:88px;height:292px;display:flex;flex-direction:column;opacity:0;transition:opacity .6s ease;" aria-hidden="true"><div style="width: 34%; aspect-ratio: 1; border-radius: 50%; background-color: #D6D6D6; margin: 0 auto"></div><div style="width: 70%; flex: 1; margin: 6% auto 0; border-radius: 40% 40% 6% 6%; background-color: #D6D6D6"></div></div>
+<p style="position:absolute;bottom:-28px;left:-128px;margin:0;font-size:12px;color:#8A8A8A;white-space:nowrap;opacity:0;transition:opacity .6s ease;">사람 170cm</p>
+</div>
+<div style="position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 18px">
+<div style="position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px; background-color: #3A3A3A"><div style="width:1px;background-color:#5C7BFF;height:0%;transition:height .8s cubic-bezier(.65,0,.35,1);"></div></div>
+<div style="position: relative; display: flex; align-items: center; gap: 10px"><span style="position:relative;z-index:1;flex:none;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1px solid #5C7BFF;background-color:#5C7BFF;transition:background-color .5s ease,border-color .5s ease;"></span><span style="font-size:13px;white-space:nowrap;font-weight:700;color:#FFFFFF;transition:color .5s ease;">포스터</span></div><div style="position: relative; display: flex; align-items: center; gap: 10px"><span style="position:relative;z-index:1;flex:none;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1px solid #5A5A5A;background-color:#0E0E0E;transition:background-color .5s ease,border-color .5s ease;"></span><span style="font-size:13px;white-space:nowrap;font-weight:400;color:#6E6E6E;transition:color .5s ease;">X배너</span></div><div style="position: relative; display: flex; align-items: center; gap: 10px"><span style="position:relative;z-index:1;flex:none;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1px solid #5A5A5A;background-color:#0E0E0E;transition:background-color .5s ease,border-color .5s ease;"></span><span style="font-size:13px;white-space:nowrap;font-weight:400;color:#6E6E6E;transition:color .5s ease;">현수막</span></div><div style="position: relative; display: flex; align-items: center; gap: 10px"><span style="position:relative;z-index:1;flex:none;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1px solid #5A5A5A;background-color:#0E0E0E;transition:background-color .5s ease,border-color .5s ease;"></span><span style="font-size:13px;white-space:nowrap;font-weight:400;color:#6E6E6E;transition:color .5s ease;">포토존</span></div><div style="position: relative; display: flex; align-items: center; gap: 10px"><span style="position:relative;z-index:1;flex:none;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1px solid #5A5A5A;background-color:#0E0E0E;transition:background-color .5s ease,border-color .5s ease;"></span><span style="font-size:13px;white-space:nowrap;font-weight:400;color:#6E6E6E;transition:color .5s ease;">LED</span></div><div style="position: relative; display: flex; align-items: center; gap: 10px"><span style="position:relative;z-index:1;flex:none;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1px solid #5A5A5A;background-color:#0E0E0E;transition:background-color .5s ease,border-color .5s ease;"></span><span style="font-size:13px;white-space:nowrap;font-weight:400;color:#6E6E6E;transition:color .5s ease;">명찰</span></div><div style="position: relative; display: flex; align-items: center; gap: 10px"><span style="position:relative;z-index:1;flex:none;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1px solid #5A5A5A;background-color:#0E0E0E;transition:background-color .5s ease,border-color .5s ease;"></span><span style="font-size:13px;white-space:nowrap;font-weight:400;color:#6E6E6E;transition:color .5s ease;">대형 출력</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="mat" class="in" style="padding-top: 160px">
+<p data-tx="float" style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #1F3FE0">MATERIAL</p>
+<p data-tx="wipe" style="--d: 0.1s; margin: 4px 0 0; font-size: clamp(88px, 16vw, 236px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.95">소재</p>
+<p data-tx="float" style="--d: 0.35s; margin: 16px 0 0; font-size: 17px; color: #4A4A4A">같은 키비주얼도 소재마다 색과 질감이 달라요.</p>
+<div style="margin-top: 40px; border-top: 1px solid #111111">
+
+<div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #E2E2E2"><span style="font-size: 16px; font-weight: 700">패브릭 (장력 원단)</span><span style="font-size: 15px; line-height: 1.6; color: #4A4A4A">시스템 부스 프레임 백월. 이음선 없이 크게</span></div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #E2E2E2"><span style="font-size: 16px; font-weight: 700">현수막</span><span style="font-size: 15px; line-height: 1.6; color: #4A4A4A">외부 · 무대 배경. 가볍고 빠르게</span></div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #E2E2E2"><span style="font-size: 16px; font-weight: 700">폼보드</span><span style="font-size: 15px; line-height: 1.6; color: #4A4A4A">가벼운 가벽 · 안내판 · 포토존 패널</span></div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #E2E2E2"><span style="font-size: 16px; font-weight: 700">포맥스</span><span style="font-size: 15px; line-height: 1.6; color: #4A4A4A">스카시 글자 · 입체 로고 · 명패</span></div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #E2E2E2"><span style="font-size: 16px; font-weight: 700">허니콤보드</span><span style="font-size: 15px; line-height: 1.6; color: #4A4A4A">대형 조형 · 포디움 · 무대 조형</span></div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #E2E2E2"><span style="font-size: 16px; font-weight: 700">아크릴</span><span style="font-size: 15px; line-height: 1.6; color: #4A4A4A">사인 · 표찰 · 굿즈</span></div>
+
+</div>
+</section>
+
+<section id="contact" style="margin-top: 160px; background-color: #F4F4F2">
+<div class="in two" style="padding-top: 112px; padding-bottom: 112px; align-items: start">
+<div>
+<p data-tx="float" style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #1F3FE0">CONTACT</p>
+<h2 data-tx="fly" style="--d: 0.1s; margin: 8px 0 0; font-size: clamp(44px, 6.4vw, 92px); line-height: 1.02; font-weight: 900; letter-spacing: -0.05em">스토리를<br>먼저<br>들려주세요.</h2>
+<p data-tx="float" style="--d: 0.3s; margin: 20px 0 0; font-size: 15px; line-height: 1.7; color: #4A4A4A">로그인 없이 바로 의뢰할 수 있어요. 창이 닫혀도 연락드릴 수 있게 이름과 연락처만 먼저 알려주세요.</p>
+<a href="https://open.kakao.com/o/sLyIquni" style="display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 700; text-underline-offset: 6px">카카오톡 오픈채팅 ↗</a>
+</div>
+<div style="background-color: #FFFFFF; border: 1px solid #DADADA; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-height: 520px; box-sizing: border-box">
+<div style="align-self:flex-start;max-width:85%;padding:12px 16px;background-color:#F1F2F4;font-size:15px;line-height:1.6;border-radius:4px 16px 16px 16px;">무엇을 만들고 싶으세요? 로그인 없이 바로 의뢰할 수 있어요.</div><div style="align-self:flex-start;max-width:85%;padding:12px 16px;background-color:#F1F2F4;font-size:15px;line-height:1.6;border-radius:4px 16px 16px 16px;">창이 닫혀도 연락드릴 수 있게, 이름(닉네임)과 연락처만 먼저 알려주세요.</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700">이름 또는 닉네임<input id="cn" type="text" placeholder="홍길동" style="height: 44px; padding: 0 12px; border: 1px solid #BDBDBD; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700">연락처<input id="cc" type="text" placeholder="휴대폰 번호 또는 이메일" style="height: 44px; padding: 0 12px; border: 1px solid #BDBDBD; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700">회사 · 단체명 (선택)<input id="co" type="text" placeholder="회사 · 단체명" style="height: 44px; padding: 0 12px; border: 1px solid #BDBDBD; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px; min-height: 44px"><input id="cg" type="checkbox" style="width: 18px; height: 18px">개인정보 수집 · 이용에 동의해요 (필수)</label>
+
+<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap">
+<button type="button" class="pill" style="background-color: #1F3FE0">상담 시작할게요</button>
+<button type="button" style="min-height: 44px; padding: 0; border: 0; background-color: transparent; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; color: #4A4A4A; cursor: pointer">연락처 없이 둘러보기</button>
+</div>
+</div>
+
+
+
+
+
+</div>
+</div>
+</section>
+
+<div class="nx" role="link" tabindex="0" data-rv="n" aria-label="다음 페이지: 디자인 전담 상담" style="min-height:780px;padding:56px 0 64px;background-color:#0E0E0E;box-sizing:border-box;">
+<span class="wp" aria-hidden="true"></span>
+<span class="in" style="position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.2em">
+<span>NEXT</span><span class="lb2" style="color: #8A8FA3; letter-spacing: 0.08em">리사이징 · 시즌 프로모션 · 브랜드 가이드</span>
+</span>
+<span class="in" style="position: relative; z-index: 1; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+<span aria-hidden="true" style="display: flex; flex-wrap: wrap; font-size: clamp(64px, 11.4vw, 184px); font-weight: 900; letter-spacing: -0.055em; line-height: 1.08">
+<span style="display:block;overflow:hidden;height:1.08em;"><span style="display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.65,0,.35,1) 0s;"><span class="rr" style="transition-delay:0.000s;">디<br>디</span></span></span><span style="display:block;overflow:hidden;height:1.08em;"><span style="display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.65,0,.35,1) 0s;"><span class="rr" style="transition-delay:0.030s;">자<br>자</span></span></span><span style="display:block;overflow:hidden;height:1.08em;"><span style="display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.65,0,.35,1) 0s;"><span class="rr" style="transition-delay:0.060s;">인<br>인</span></span></span><span style="display:block;width:.26em;"><span style=""><span class="rr" style=""><br></span></span></span><span style="display:block;overflow:hidden;height:1.08em;"><span style="display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.65,0,.35,1) 0s;"><span class="rr" style="transition-delay:0.090s;">전<br>전</span></span></span><span style="display:block;overflow:hidden;height:1.08em;"><span style="display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.65,0,.35,1) 0s;"><span class="rr" style="transition-delay:0.120s;">담<br>담</span></span></span><span style="flex-basis:100%;height:0;"><span style=""><span class="rr" style=""><br></span></span></span><span style="display:block;overflow:hidden;height:1.08em;"><span style="display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.65,0,.35,1) 0s;"><span class="rr" style="transition-delay:0.150s;">상<br>상</span></span></span><span style="display:block;overflow:hidden;height:1.08em;"><span style="display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.65,0,.35,1) 0s;"><span class="rr" style="transition-delay:0.180s;">담<br>담</span></span></span>
+</span>
+<span aria-hidden="true" style="flex: none; width: clamp(96px, 15vw, 232px); height: clamp(96px, 15vw, 232px); margin-bottom: 0.14em"><svg class="arw" viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="#FFFFFF" stroke-width="3"><path d="M14 86 L86 14"></path><path d="M34 14 H86 V66"></path></svg></span>
+</span>
+</div>
+
+<a id="goNext" href="/agency" tabindex="-1" aria-hidden="true" style="display: none">디자인 전담 상담</a>
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:200;background-color:#1F3FE0;pointer-events:none;transform:translateY(100%);transition:none;"><div class="in" style="height: 100%; display: flex; align-items: flex-end; padding-bottom: 56px"><span style="font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: #FFFFFF">JPHIC UNIVERSE</span></div></div>
+</div>
+</div>
+<script src="/expo/dclite.js"></script>
+<script>var TREE=["\n", {"t": "div", "a": [["id", "top"], ["style", "font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; color: #111111; background-color: #FFFFFF; word-break: keep-all"]], "c": ["\n", {"t": "div", "a": [["id", "jcur"], ["aria-hidden", "true"], ["style", "position: fixed; left: 0; top: 0; width: 36px; height: 36px; border: 1px solid #FFFFFF; border-radius: 50%; mix-blend-mode: difference; pointer-events: none; z-index: 95; transform: translate(-100px, -100px); transition: transform .14s ease-out"]], "c": []}, "\n\n", {"t": "header", "a": [["class", "gl"], ["style", "position: fixed; top: 0; left: 0; right: 0; z-index: 70; color: #FFFFFF"]], "c": ["\n", {"t": "div", "a": [["class", "in hd"], ["style", "display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px"]], "c": ["\n", {"t": "a", "a": [["class", "lg"], ["href", "#top"], ["style", "display: flex; align-items: baseline; gap: 10px; color: #FFFFFF; text-decoration: none"]], "c": [{"t": "span", "a": [["style", "font-size: 15px; font-weight: 700; letter-spacing: 0.2em"]], "c": ["JPHIC UNIVERSE"]}, {"t": "span", "a": [["style", "font-size: 13px; color: #BDBDBD"]], "c": ["| 제이픽유니버스"]}]}, "\n", {"t": "div", "a": [["style", "display: flex; align-items: center; gap: 10px"]], "c": ["\n", {"t": "a", "a": [["class", "oui"], ["href", "/atelier"], ["style", "display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px"]], "c": ["다른 UI로 보기"]}, "\n", {"t": "a", "a": [["class", "hq"], ["href", "#contact"], ["style", "display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background-color: #FFFFFF; color: #111111; font-size: 14px; font-weight: 700; text-decoration: none"]], "c": ["견적 상담"]}, "\n", {"t": "button", "a": [["type", "button"], ["onclick", "{{openMenu}}"], ["style", "min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.6); background-color: transparent; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .08em; cursor: pointer"]], "c": ["MENU"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "sc-if", "a": [["value", "{{menu}}"], ["hint-placeholder-val", "{{ false }}"]], "c": ["\n", {"t": "div", "a": [["role", "dialog"], ["aria-label", "전체 메뉴"], ["style", "position: fixed; inset: 0; z-index: 90; background-color: #1F3FE0; overflow: auto"]], "c": ["\n", {"t": "div", "a": [["class", "in"], ["style", "display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px"]], "c": ["\n", {"t": "span", "a": [["style", "font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: #0E0E0E"]], "c": ["JPHIC UNIVERSE"]}, "\n", {"t": "span", "a": [["style", "padding: 4px 14px; border: 1px solid #0E0E0E; border-radius: 999px; font-size: 13px; font-weight: 700; color: #0E0E0E"]], "c": ["어디로 갈까요?"]}, "\n", {"t": "button", "a": [["type", "button"], ["onclick", "{{closeMenu}}"], ["style", "min-height: 44px; padding: 0; border: 0; background-color: transparent; color: #0E0E0E; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer"]], "c": ["✕ 닫기"]}, "\n"]}, "\n", {"t": "nav", "a": [["class", "in"], ["aria-label", "전체 메뉴 목록"], ["style", "padding-bottom: 40px"]], "c": ["\n", {"t": "a", "a": [["class", "mi"], ["href", "#svc"], ["onclick", "{{closeMenu}}"]], "c": ["분야"]}, "\n", {"t": "a", "a": [["class", "mi"], ["href", "#how"], ["onclick", "{{closeMenu}}"]], "c": ["진행 방식"]}, "\n", {"t": "a", "a": [["class", "mi"], ["href", "#media"], ["onclick", "{{closeMenu}}"]], "c": ["베리에이션"]}, "\n", {"t": "a", "a": [["class", "mi"], ["href", "#contact"], ["onclick", "{{closeMenu}}"]], "c": ["상담"]}, "\n", {"t": "a", "a": [["class", "mi"], ["href", "/agency"]], "c": ["디자인 전담"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "nav", "a": [["aria-label", "바로가기"], ["class", "gl"], ["style", "position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 72; display: flex; flex-direction: column"]], "c": ["\n", {"t": "a", "a": [["class", "fb"], ["href", "#contact"]], "c": ["상담하기"]}, "\n", {"t": "a", "a": [["class", "fb"], ["href", "https://open.kakao.com/o/sLyIquni"], ["style", "border-top: 1px solid rgba(255,255,255,.2); border-bottom: 1px solid rgba(255,255,255,.2)"]], "c": ["오픈챗"]}, "\n", {"t": "a", "a": [["class", "fb"], ["href", "#top"], ["aria-label", "맨 위로"]], "c": [{"t": "span", "a": [["style", "font-size: 18px; line-height: 1"]], "c": ["↑"]}, "위로"]}, "\n"]}, "\n\n", {"t": "section", "a": [["id", "jhero"], ["style", "position: relative; height: clamp(660px, 64vw, 920px); overflow: hidden; background-color: #0E0E0E; color: #FFFFFF"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{slides}}"], ["as", "sl"], ["hint-placeholder-count", "4"]], "c": ["\n", {"t": "div", "a": [["style", "{{sl.clip}}"]], "c": [{"t": "div", "a": [["class", "{{sl.cls}}"], ["style", "{{sl.kb}}"]], "c": []}]}, "\n"]}, "\n", {"t": "div", "a": [["style", "position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,.58) 0%, rgba(0,0,0,.55) 40%, rgba(0,0,0,.62) 70%, rgba(0,0,0,.8) 100%); z-index: 5"]], "c": []}, "\n", {"t": "div", "a": [["class", "in"], ["style", "position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 6; display: flex; flex-direction: column; justify-content: space-between; padding-top: 104px; padding-bottom: 36px"]], "c": ["\n", {"t": "h1", "a": [["style", "margin: 0; font-size: clamp(56px, 11.6vw, 172px); line-height: 0.98; font-weight: 900; letter-spacing: -0.05em; transform: translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 6px)); transition: transform .6s cubic-bezier(.22,.61,.36,1)"]], "c": ["포스터 한 장이", {"t": "br", "a": [], "c": []}, "행사장 전체로."]}, "\n", {"t": "div", "a": [["style", "display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap"]], "c": ["\n", {"t": "div", "a": [], "c": ["\n", {"t": "p", "a": [["style", "margin: 0; font-size: 17px; color: #EDEDED"]], "c": ["One key visual, resized for every screen and print surface."]}, "\n", {"t": "a", "a": [["href", "#contact"], ["style", "display: inline-flex; align-items: center; min-height: 52px; margin-top: 20px; padding: 0 24px; background-color: #FFFFFF; color: #111111; font-size: 16px; font-weight: 700; text-decoration: none"]], "c": ["견적 상담 →"]}, "\n"]}, "\n", {"t": "div", "a": [["style", "display: flex; gap: 14px; align-items: flex-end"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{slides}}"], ["as", "sl"], ["hint-placeholder-count", "4"]], "c": ["\n", {"t": "div", "a": [["style", "display: flex; flex-direction: column; gap: 6px; align-items: flex-start"]], "c": ["\n", {"t": "svg", "a": [["width", "56"], ["height", "32"], ["viewBox", "0 0 64 36"], ["aria-hidden", "true"]], "c": [{"t": "path", "a": [["d", "M2 34 C48.6 34 15.4 2 62 2"], ["style", "fill: none; stroke: rgba(255,255,255,0.28); stroke-width: 1.5"]], "c": []}, {"t": "path", "a": [["d", "M2 34 C48.6 34 15.4 2 62 2"], ["pathLength", "100"], ["style", "{{sl.draw}}"]], "c": []}]}, "\n", {"t": "span", "a": [["style", "{{sl.numS}}"]], "c": ["{{sl.num}}"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["aria-label", "작업 분야"], ["style", "background-color: #111111; color: #FFFFFF; overflow: hidden; padding: 20px 0; border-top: 1px solid #262626"]], "c": ["\n", {"t": "div", "a": [["style", "display: flex; align-items: center; width: max-content; animation: mq 80s linear infinite"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{kw}}"], ["as", "k"], ["hint-placeholder-count", "12"]], "c": [{"t": "span", "a": [["style", "font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap"]], "c": ["{{k}}"]}, {"t": "span", "a": [["aria-hidden", "true"], ["style", "font-size: 21px; color: #5C7BFF"]], "c": ["·"]}]}, "\n", {"t": "sc-for", "a": [["list", "{{kw}}"], ["as", "k"], ["hint-placeholder-count", "12"]], "c": [{"t": "span", "a": [["aria-hidden", "true"], ["style", "font-size: 21px; font-weight: 700; letter-spacing: -0.01em; padding: 0 40px; white-space: nowrap"]], "c": ["{{k}}"]}, {"t": "span", "a": [["aria-hidden", "true"], ["style", "font-size: 21px; color: #5C7BFF"]], "c": ["·"]}]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["class", "in"], ["data-rv", "s"], ["style", "padding-top: 160px; padding-bottom: 160px"]], "c": ["\n", {"t": "div", "a": [["style", "display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap"]], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; padding: 4px 12px; border: 1px solid #111111; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em"]], "c": ["JPHIC SPIRIT"]}, "\n", {"t": "p", "a": [["style", "margin: 0; max-width: 340px; font-size: 15px; line-height: 1.7; color: #4A4A4A"]], "c": ["학회 · 국제회의부터 팝업스토어까지, 행사 그래픽을 디자인하고 매체별 출력 파일과 발주까지 챙깁니다."]}, "\n"]}, "\n", {"t": "p", "a": [["style", "margin: 48px 0 0; font-size: clamp(40px, 6.4vw, 96px); line-height: 1.16; font-weight: 800; letter-spacing: -0.045em"]], "c": [{"t": "sc-for", "a": [["list", "{{words}}"], ["as", "w"], ["hint-placeholder-count", "16"]], "c": [{"t": "span", "a": [["style", "{{w.s}}"]], "c": ["{{w.t}}"]}]}]}, "\n"]}, "\n\n", {"t": "section", "a": [["id", "svc"], ["style", "background-color: #1C1C1C; color: #FFFFFF"]], "c": ["\n", {"t": "div", "a": [["class", "in"], ["style", "padding-top: 112px; padding-bottom: 112px"]], "c": ["\n", {"t": "div", "a": [["style", "display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-end"]], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; padding: 4px 12px; border: 1px solid #FFFFFF; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em"]], "c": ["OUR FIELDS"]}, "\n"]}, "\n", {"t": "div", "a": [["class", "two"], ["style", "margin-top: 56px"]], "c": ["\n", {"t": "div", "a": [["style", "border-bottom: 1px solid rgba(255,255,255,.25)"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{svcs}}"], ["as", "s"], ["hint-placeholder-count", "5"]], "c": ["\n", {"t": "a", "a": [["href", "#contact"], ["class", "svc"], ["onmouseenter", "{{s.enter}}"], ["onfocus", "{{s.enter}}"]], "c": ["\n", {"t": "span", "a": [["class", "cm"], ["style", "left: -10px; top: -1px; border-left: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"]], "c": []}, "\n", {"t": "span", "a": [["class", "cm"], ["style", "right: -10px; top: -1px; border-right: 1px solid #3D5BFF; border-top: 1px solid #3D5BFF"]], "c": []}, "\n", {"t": "span", "a": [["class", "cm"], ["style", "left: -10px; bottom: -1px; border-left: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"]], "c": []}, "\n", {"t": "span", "a": [["class", "cm"], ["style", "right: -10px; bottom: -1px; border-right: 1px solid #3D5BFF; border-bottom: 1px solid #3D5BFF"]], "c": []}, "\n", {"t": "span", "a": [["class", "ko"], ["style", "font-size: clamp(32px, 4.3vw, 62px); font-weight: 900; letter-spacing: -0.045em; line-height: 1.12; white-space: nowrap"]], "c": ["{{s.ko}}"]}, "\n", {"t": "span", "a": [["class", "en"]], "c": ["{{s.en}}"]}, "\n"]}, "\n"]}, "\n"]}, "\n", {"t": "div", "a": [["style", "position: relative; height: 560px; background-color: #3D5BFF; display: flex; align-items: center; justify-content: center; overflow: hidden"]], "c": ["\n", {"t": "div", "a": [["style", "{{svcBox}}"]], "c": [{"t": "div", "a": [["style", "{{svcInner}}"]], "c": [{"t": "dc-import", "a": [["name", "Kv"], ["t", "{{mtheme}}"], ["m", "{{svcM}}"], ["fade", "{{fade}}"], ["hint-size", "{{svcHint}}"]], "c": []}]}]}, "\n", {"t": "p", "a": [["style", "position: absolute; left: 18px; bottom: 14px; margin: 0; font-size: 13px; font-weight: 700"]], "c": ["{{svcLabel}}"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["class", "in"], ["style", "padding-top: 88px; padding-bottom: 24px"]], "c": ["\n", {"t": "div", "a": [["style", "display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-end"]], "c": ["\n", {"t": "div", "a": [], "c": [{"t": "p", "a": [["data-tx", "zoom"], ["style", "margin: 0; font-size: clamp(56px, 7vw, 104px); font-weight: 900; letter-spacing: -0.05em; line-height: 1"]], "c": ["25년"]}, {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.25s; margin: 10px 0 0; font-size: 14px; color: #6B6B6B"]], "c": ["행사 · 전시 그래픽 실무 · 25 years"]}]}, "\n", {"t": "div", "a": [], "c": [{"t": "p", "a": [["data-tx", "zoom"], ["style", "--d: 0.15s; margin: 0; font-size: clamp(56px, 7vw, 104px); font-weight: 900; letter-spacing: -0.05em; line-height: 1"]], "c": ["연 100건+"]}, {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.4s; margin: 10px 0 0; font-size: 14px; color: #6B6B6B"]], "c": ["해마다 진행하는 행사 · 100+ events a year"]}]}, "\n"]}, "\n", {"t": "div", "a": [["style", "margin-top: 56px; padding: 32px 0; border-top: 2px solid #111111; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: baseline"]], "c": ["\n", {"t": "p", "a": [["data-tx", "fly"], ["style", "margin: 0; font-size: clamp(32px, 4vw, 56px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.1"]], "c": ["AI로 만든 이미지도,", {"t": "br", "a": [], "c": []}, "깨지지 않게 크게."]}, "\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.25s; margin: 0; max-width: 420px; font-size: 15px; line-height: 1.7; color: #4A4A4A"]], "c": ["작은 이미지나 AI로 만든 이미지도 대형 실사출력에서 깨지지 않도록, 해상도를 맞춘 출력용 디자인 파일로 다시 만듭니다."]}, "\n"]}, "\n", {"t": "div", "a": [["class", "six"], ["style", "margin-top: 24px"]], "c": ["\n", {"t": "div", "a": [["style", "height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A"]], "c": ["[고객사 로고]"]}, "\n", {"t": "div", "a": [["style", "height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A"]], "c": ["[고객사 로고]"]}, "\n", {"t": "div", "a": [["style", "height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A"]], "c": ["[고객사 로고]"]}, "\n", {"t": "div", "a": [["style", "height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A"]], "c": ["[고객사 로고]"]}, "\n", {"t": "div", "a": [["style", "height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A"]], "c": ["[고객사 로고]"]}, "\n", {"t": "div", "a": [["style", "height: 56px; background-color: #F2F2F0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #8A8A8A"]], "c": ["[고객사 로고]"]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["id", "how"], ["style", "position: relative; height: clamp(640px, 62vw, 900px); overflow: hidden; background-color: #0E0E0E; color: #FFFFFF; margin-top: 120px"]], "c": ["\n", {"t": "div", "a": [["style", "position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: #5E5E5E"]], "c": [{"t": "span", "a": [["style", "font-size: 14px; font-weight: 700"]], "c": ["영상 자리"]}, {"t": "span", "a": [["style", "font-size: 13px"]], "c": ["행사장 무드 영상 · 받으면 배경으로 깔림"]}]}, "\n", {"t": "div", "a": [["class", "in"], ["style", "position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 64px"]], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 15px; color: #BDBDBD"]], "c": ["How we work"]}, "\n", {"t": "h2", "a": [["data-tx", "fly"], ["style", "--d: 0.1s; margin: 12px 0 0; font-size: clamp(56px, 10.4vw, 156px); line-height: 0.98; font-weight: 900; letter-spacing: -0.05em"]], "c": ["압도적인 무드를,", {"t": "br", "a": [], "c": []}, "행사장에."]}, "\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.35s; margin: 24px 0 0; font-size: 17px; color: #D6D6D6"]], "c": ["이야기를 듣고, 키비주얼 한 장으로 현장의 집중을 만듭니다."]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["data-rv", "a"], ["style", "position: relative; height: 640px; overflow: hidden; background-color: #0E0E0E"]], "c": ["\n", {"t": "div", "a": [["style", "{{rvA}}"]], "c": [{"t": "div", "a": [["class", "bgi b10"], ["style", "{{rvAi}}"]], "c": []}, {"t": "div", "a": [["style", "position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.62) 100%)"]], "c": []}]}, "\n", {"t": "div", "a": [["class", "in"], ["style", "position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 56px; color: #FFFFFF"]], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5C7BFF"]], "c": ["STEP 01"]}, "\n", {"t": "p", "a": [["data-tx", "wipe"], ["style", "--d: 0.1s; margin: 4px 0 0; font-size: clamp(88px, 16vw, 236px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.95"]], "c": ["듣기"]}, "\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.35s; margin: 16px 0 0; font-size: 17px; color: #D6D6D6"]], "c": ["목적 · 장소 · 일정 · 예산. 원고가 없으면 원고부터."]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["style", "position: relative; height: 640px; overflow: hidden; background-color: #F4F4F2"]], "c": ["\n", {"t": "div", "a": [["role", "img"], ["aria-label", "인쇄 영역과 디자인 영역 도식: 실측 3,000 × 2,400mm 바깥에 재단 여백을 더한 인쇄 영역, 안쪽에 디자인 안전 영역"], ["style", "position: absolute; right: calc(max(0px, (100% - 1240px) / 2) + 96px); top: 56px; width: 440px; height: 250px"]], "c": ["\n", {"t": "div", "a": [["style", "position: absolute; left: 0; right: 60px; top: 30px; bottom: 26px; border: 1px dashed #1F3FE0; background-color: rgba(31,63,224,0.06)"]], "c": []}, "\n", {"t": "div", "a": [["style", "position: absolute; left: 16px; right: 76px; top: 46px; bottom: 42px; border: 2px solid #111111; background-color: #FFFFFF"]], "c": []}, "\n", {"t": "div", "a": [["style", "position: absolute; left: 44px; right: 104px; top: 74px; bottom: 70px; border: 1px dotted #8A8A8A"]], "c": []}, "\n", {"t": "div", "a": [["style", "position: absolute; left: 16px; right: 76px; top: 14px; height: 1px; background-color: #111111"]], "c": []}, "\n", {"t": "div", "a": [["style", "position: absolute; left: 16px; top: 8px; width: 1px; height: 13px; background-color: #111111"]], "c": []}, "\n", {"t": "div", "a": [["style", "position: absolute; right: 76px; top: 8px; width: 1px; height: 13px; background-color: #111111"]], "c": []}, "\n", {"t": "div", "a": [["style", "position: absolute; left: 34%; top: 0; padding: 0 8px; background-color: #F4F4F2; font-size: 12px; font-weight: 700"]], "c": ["실측 W 3,000 mm"]}, "\n", {"t": "div", "a": [["style", "position: absolute; right: 40px; top: 46px; bottom: 42px; width: 1px; background-color: #111111"]], "c": []}, "\n", {"t": "div", "a": [["style", "position: absolute; right: 34px; top: 46px; width: 13px; height: 1px; background-color: #111111"]], "c": []}, "\n", {"t": "div", "a": [["style", "position: absolute; right: 34px; bottom: 42px; width: 13px; height: 1px; background-color: #111111"]], "c": []}, "\n", {"t": "div", "a": [["style", "position: absolute; right: -14px; top: 50%; transform: translateY(-50%) rotate(90deg); font-size: 12px; font-weight: 700; white-space: nowrap; background-color: #F4F4F2; padding: 0 6px"]], "c": ["H 2,400"]}, "\n", {"t": "div", "a": [["style", "position: absolute; left: 4px; bottom: 6px; font-size: 12px; font-weight: 700; color: #1F3FE0"]], "c": ["인쇄 영역 · 재단 여백 포함"]}, "\n", {"t": "div", "a": [["style", "position: absolute; left: 24px; top: 52px; font-size: 11px; font-weight: 700"]], "c": ["마감선 (실측)"]}, "\n", {"t": "div", "a": [["style", "position: absolute; left: 52px; bottom: 76px; font-size: 11px; color: #6B6B6B"]], "c": ["디자인 영역"]}, "\n"]}, "\n", {"t": "div", "a": [["class", "in"], ["style", "position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 56px"]], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #1F3FE0"]], "c": ["STEP 02"]}, "\n", {"t": "p", "a": [["data-tx", "wipe"], ["style", "--d: 0.1s; margin: 4px 0 0; font-size: clamp(88px, 16vw, 236px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.95; white-space: nowrap"]], "c": ["인쇄 영역"]}, "\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.35s; margin: 16px 0 0; max-width: 560px; font-size: 17px; color: #4A4A4A"]], "c": ["주신 실측에 재단 여백을 더한 인쇄 영역과, 글자 · 로고가 잘리지 않는 디자인 영역을 나눠 잡습니다."]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["id", "kv"], ["data-rv", "b"], ["style", "position: relative; height: 640px; overflow: hidden; background-color: #0E0E0E"]], "c": ["\n", {"t": "div", "a": [["style", "{{rvB}}"]], "c": [{"t": "div", "a": [["class", "bgi b08"], ["style", "{{rvBi}}"]], "c": []}, {"t": "div", "a": [["style", "position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.62) 100%)"]], "c": []}]}, "\n", {"t": "div", "a": [["class", "in"], ["style", "position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: 56px; color: #FFFFFF"]], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5C7BFF"]], "c": ["STEP 03"]}, "\n", {"t": "p", "a": [["data-tx", "wipe"], ["style", "--d: 0.1s; margin: 4px 0 0; font-size: clamp(88px, 16vw, 236px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.95"]], "c": ["키비주얼"]}, "\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.35s; margin: 16px 0 0; font-size: 17px; color: #D6D6D6"]], "c": ["포스터 한 장으로 행사의 얼굴을 정합니다."]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["id", "media"], ["style", "background-color: #0E0E0E; color: #FFFFFF; border-top: 1px solid #262626"]], "c": ["\n", {"t": "div", "a": [["class", "in"], ["style", "padding-top: 140px; padding-bottom: 24px"]], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #5C7BFF"]], "c": ["STEP 04"]}, "\n", {"t": "p", "a": [["data-tx", "wipe"], ["style", "--d: 0.1s; margin: 4px 0 0; font-size: clamp(88px, 16vw, 236px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.95"]], "c": ["베리에이션"]}, "\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.35s; margin: 16px 0 0; font-size: 17px; color: #D6D6D6"]], "c": ["키비주얼 한 장을 매체마다 크기와 비율에 맞춰 다시 짭니다."]}, "\n"]}, "\n", {"t": "div", "a": [["id", "vz"], ["data-rv", "v"], ["style", "{{vzS}}"]], "c": ["\n", {"t": "div", "a": [["style", "{{vzStick}}"]], "c": ["\n", {"t": "div", "a": [["class", "in"], ["style", "{{vTitle}}"]], "c": ["\n", {"t": "p", "a": [["style", "margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #5C7BFF"]], "c": ["STEP 04"]}, "\n", {"t": "p", "a": [["style", "margin: 2px 0 0; font-size: clamp(36px, 4vw, 56px); font-weight: 900; letter-spacing: -0.04em; line-height: 1"]], "c": ["베리에이션"]}, "\n"]}, "\n", {"t": "a", "a": [["class", "vu"], ["href", "#kv"], ["aria-label", "이전 섹션으로 이동"], ["style", "position: absolute; left: 50%; top: 88px; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #FFFFFF; color: #FFFFFF; font-size: 18px; text-decoration: none"]], "c": [{"t": "span", "a": [["class", "g"]], "c": ["↑"]}]}, "\n", {"t": "a", "a": [["class", "vd"], ["href", "#mat"], ["aria-label", "다음 섹션으로 이동"], ["style", "position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #FFFFFF; color: #FFFFFF; font-size: 18px; text-decoration: none"]], "c": [{"t": "span", "a": [["class", "g"]], "c": ["↓"]}]}, "\n", {"t": "div", "a": [["class", "in"], ["style", "height: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center"]], "c": ["\n", {"t": "div", "a": [["style", "position: relative; height: 70%"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{vars}}"], ["as", "v"], ["hint-placeholder-count", "7"]], "c": ["\n", {"t": "div", "a": [["style", "{{v.labS}}"]], "c": ["\n", {"t": "p", "a": [["style", "margin: 0; font-size: clamp(48px, 6.4vw, 100px); font-weight: 900; letter-spacing: -0.05em; line-height: 1; white-space: nowrap"]], "c": ["{{v.label}}"]}, "\n", {"t": "p", "a": [["style", "margin: 16px 0 0; font-size: 16px; color: #BDBDBD"]], "c": ["{{v.spec}}"]}, "\n", {"t": "p", "a": [["style", "margin: 8px 0 0; max-width: 360px; font-size: 15px; line-height: 1.6; color: #8A8A8A"]], "c": ["{{v.note}}"]}, "\n"]}, "\n"]}, "\n", {"t": "p", "a": [["style", "position: absolute; left: 0; bottom: 0; margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -0.02em"]], "c": [{"t": "span", "a": [["style", "color: #5C7BFF"]], "c": ["{{vNum}}"]}, {"t": "span", "a": [["style", "color: #5A5A5A"]], "c": [" / 07"]}]}, "\n"]}, "\n", {"t": "div", "a": [["style", "position: relative; height: 100%; display: flex; align-items: center; justify-content: center"]], "c": ["\n", {"t": "div", "a": [["style", "{{vFrame}}"]], "c": ["\n", {"t": "span", "a": [["style", "position: absolute; left: -20px; top: -1px; width: 12px; height: 1px; background-color: #5C7BFF"]], "c": []}, "\n", {"t": "span", "a": [["style", "position: absolute; left: -1px; top: -20px; width: 1px; height: 12px; background-color: #5C7BFF"]], "c": []}, "\n", {"t": "span", "a": [["style", "position: absolute; right: -20px; top: -1px; width: 12px; height: 1px; background-color: #5C7BFF"]], "c": []}, "\n", {"t": "span", "a": [["style", "position: absolute; right: -1px; top: -20px; width: 1px; height: 12px; background-color: #5C7BFF"]], "c": []}, "\n", {"t": "span", "a": [["style", "position: absolute; left: -20px; bottom: -1px; width: 12px; height: 1px; background-color: #5C7BFF"]], "c": []}, "\n", {"t": "span", "a": [["style", "position: absolute; left: -1px; bottom: -20px; width: 1px; height: 12px; background-color: #5C7BFF"]], "c": []}, "\n", {"t": "span", "a": [["style", "position: absolute; right: -20px; bottom: -1px; width: 12px; height: 1px; background-color: #5C7BFF"]], "c": []}, "\n", {"t": "span", "a": [["style", "position: absolute; right: -1px; bottom: -20px; width: 1px; height: 12px; background-color: #5C7BFF"]], "c": []}, "\n", {"t": "div", "a": [["style", "position: absolute; inset: 0; overflow: hidden"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{vars}}"], ["as", "v"], ["hint-placeholder-count", "7"]], "c": [{"t": "div", "a": [["style", "{{v.layS}}"]], "c": [{"t": "dc-import", "a": [["name", "Kv"], ["t", "{{mtheme}}"], ["m", "{{v}}"], ["fade", "{{fade}}"], ["hint-size", "{{v.hint}}"]], "c": []}]}]}, "\n"]}, "\n", {"t": "div", "a": [["style", "{{personS}}"], ["aria-hidden", "true"]], "c": [{"t": "div", "a": [["style", "width: 34%; aspect-ratio: 1; border-radius: 50%; background-color: #D6D6D6; margin: 0 auto"]], "c": []}, {"t": "div", "a": [["style", "width: 70%; flex: 1; margin: 6% auto 0; border-radius: 40% 40% 6% 6%; background-color: #D6D6D6"]], "c": []}]}, "\n", {"t": "p", "a": [["style", "{{personCap}}"]], "c": ["사람 170cm"]}, "\n"]}, "\n", {"t": "div", "a": [["style", "position: absolute; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 18px"]], "c": ["\n", {"t": "div", "a": [["style", "position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px; background-color: #3A3A3A"]], "c": [{"t": "div", "a": [["style", "{{railFill}}"]], "c": []}]}, "\n", {"t": "sc-for", "a": [["list", "{{vars}}"], ["as", "v"], ["hint-placeholder-count", "7"]], "c": [{"t": "div", "a": [["style", "position: relative; display: flex; align-items: center; gap: 10px"]], "c": [{"t": "span", "a": [["style", "{{v.dotS}}"]], "c": []}, {"t": "span", "a": [["style", "{{v.railT}}"]], "c": ["{{v.label}}"]}]}]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["id", "mat"], ["class", "in"], ["style", "padding-top: 160px"]], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #1F3FE0"]], "c": ["MATERIAL"]}, "\n", {"t": "p", "a": [["data-tx", "wipe"], ["style", "--d: 0.1s; margin: 4px 0 0; font-size: clamp(88px, 16vw, 236px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.95"]], "c": ["소재"]}, "\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.35s; margin: 16px 0 0; font-size: 17px; color: #4A4A4A"]], "c": ["같은 키비주얼도 소재마다 색과 질감이 달라요."]}, "\n", {"t": "div", "a": [["style", "margin-top: 40px; border-top: 1px solid #111111"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{materials}}"], ["as", "mt"], ["hint-placeholder-count", "6"]], "c": ["\n", {"t": "div", "a": [["style", "display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #E2E2E2"]], "c": [{"t": "span", "a": [["style", "font-size: 16px; font-weight: 700"]], "c": ["{{mt.name}}"]}, {"t": "span", "a": [["style", "font-size: 15px; line-height: 1.6; color: #4A4A4A"]], "c": ["{{mt.use}}"]}]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["id", "contact"], ["style", "margin-top: 160px; background-color: #F4F4F2"]], "c": ["\n", {"t": "div", "a": [["class", "in two"], ["style", "padding-top: 112px; padding-bottom: 112px; align-items: start"]], "c": ["\n", {"t": "div", "a": [], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: #1F3FE0"]], "c": ["CONTACT"]}, "\n", {"t": "h2", "a": [["data-tx", "fly"], ["style", "--d: 0.1s; margin: 8px 0 0; font-size: clamp(44px, 6.4vw, 92px); line-height: 1.02; font-weight: 900; letter-spacing: -0.05em"]], "c": ["스토리를", {"t": "br", "a": [], "c": []}, "먼저", {"t": "br", "a": [], "c": []}, "들려주세요."]}, "\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.3s; margin: 20px 0 0; font-size: 15px; line-height: 1.7; color: #4A4A4A"]], "c": ["로그인 없이 바로 의뢰할 수 있어요. 창이 닫혀도 연락드릴 수 있게 이름과 연락처만 먼저 알려주세요."]}, "\n", {"t": "a", "a": [["href", "https://open.kakao.com/o/sLyIquni"], ["style", "display: inline-block; margin-top: 18px; font-size: 15px; font-weight: 700; text-underline-offset: 6px"]], "c": ["카카오톡 오픈채팅 ↗"]}, "\n"]}, "\n", {"t": "div", "a": [["style", "background-color: #FFFFFF; border: 1px solid #DADADA; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-height: 520px; box-sizing: border-box"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{chat}}"], ["as", "c"], ["hint-placeholder-count", "3"]], "c": [{"t": "div", "a": [["style", "{{c.s}}"]], "c": ["{{c.t}}"]}]}, "\n", {"t": "sc-if", "a": [["value", "{{showStart}}"], ["hint-placeholder-val", "{{ true }}"]], "c": ["\n", {"t": "div", "a": [["style", "display: flex; flex-direction: column; gap: 10px"]], "c": ["\n", {"t": "label", "a": [["style", "display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700"]], "c": ["이름 또는 닉네임", {"t": "input", "a": [["id", "cn"], ["type", "text"], ["placeholder", "홍길동"], ["style", "height: 44px; padding: 0 12px; border: 1px solid #BDBDBD; font: inherit; font-size: 16px; font-weight: 400"]], "c": []}]}, "\n", {"t": "label", "a": [["style", "display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700"]], "c": ["연락처", {"t": "input", "a": [["id", "cc"], ["type", "text"], ["placeholder", "휴대폰 번호 또는 이메일"], ["style", "height: 44px; padding: 0 12px; border: 1px solid #BDBDBD; font: inherit; font-size: 16px; font-weight: 400"]], "c": []}]}, "\n", {"t": "label", "a": [["style", "display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700"]], "c": ["회사 · 단체명 (선택)", {"t": "input", "a": [["id", "co"], ["type", "text"], ["placeholder", "회사 · 단체명"], ["style", "height: 44px; padding: 0 12px; border: 1px solid #BDBDBD; font: inherit; font-size: 16px; font-weight: 400"]], "c": []}]}, "\n", {"t": "label", "a": [["style", "display: flex; align-items: center; gap: 8px; font-size: 14px; min-height: 44px"]], "c": [{"t": "input", "a": [["id", "cg"], ["type", "checkbox"], ["style", "width: 18px; height: 18px"]], "c": []}, "개인정보 수집 · 이용에 동의해요 (필수)"]}, "\n", {"t": "sc-if", "a": [["value", "{{whoErr}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "p", "a": [["style", "margin: 0; font-size: 13px; color: #C62828"]], "c": ["이름 · 연락처를 적고 동의에 체크해 주세요."]}]}, "\n", {"t": "div", "a": [["style", "display: flex; gap: 14px; align-items: center; flex-wrap: wrap"]], "c": ["\n", {"t": "button", "a": [["type", "button"], ["class", "pill"], ["onclick", "{{startChat}}"], ["style", "background-color: #1F3FE0"]], "c": ["상담 시작할게요"]}, "\n", {"t": "button", "a": [["type", "button"], ["onclick", "{{browseChat}}"], ["style", "min-height: 44px; padding: 0; border: 0; background-color: transparent; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; color: #4A4A4A; cursor: pointer"]], "c": ["연락처 없이 둘러보기"]}, "\n"]}, "\n"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{showOpts}}"], ["hint-placeholder-val", "{{ true }}"]], "c": ["\n", {"t": "div", "a": [["style", "display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{opts}}"], ["as", "o"], ["hint-placeholder-count", "4"]], "c": [{"t": "button", "a": [["type", "button"], ["class", "pill"], ["onclick", "{{o.pick}}"], ["style", "{{o.s}}"]], "c": ["{{o.t}}"]}]}, "\n"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{showNext}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "button", "a": [["type", "button"], ["class", "pill"], ["onclick", "{{nextStep}}"], ["style", "align-self: flex-start; background-color: #1F3FE0"]], "c": ["다음 →"]}]}, "\n", {"t": "sc-if", "a": [["value", "{{showWhen}}"], ["hint-placeholder-val", "{{ false }}"]], "c": ["\n", {"t": "div", "a": [["style", "display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"]], "c": ["\n", {"t": "label", "a": [["style", "display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700"]], "c": ["일정", {"t": "input", "a": [["id", "cw"], ["type", "text"], ["placeholder", "3월 18일"], ["style", "height: 44px; padding: 0 12px; border: 1px solid #BDBDBD; font: inherit; font-size: 16px; font-weight: 400"]], "c": []}]}, "\n", {"t": "label", "a": [["style", "display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700"]], "c": ["장소", {"t": "input", "a": [["id", "cp"], ["type", "text"], ["placeholder", "코엑스 B홀"], ["style", "height: 44px; padding: 0 12px; border: 1px solid #BDBDBD; font: inherit; font-size: 16px; font-weight: 400"]], "c": []}]}, "\n"]}, "\n", {"t": "button", "a": [["type", "button"], ["class", "pill"], ["onclick", "{{saveWhen}}"], ["style", "align-self: flex-start; background-color: #1F3FE0"]], "c": ["접수하기"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{showDone}}"], ["hint-placeholder-val", "{{ false }}"]], "c": ["\n", {"t": "div", "a": [["style", "display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px"]], "c": ["\n", {"t": "a", "a": [["href", "https://open.kakao.com/o/sLyIquni"], ["style", "font-size: 15px; font-weight: 700; text-underline-offset: 6px"]], "c": ["오픈채팅으로 이어서 ↗"]}, "\n", {"t": "button", "a": [["type", "button"], ["onclick", "{{resetChat}}"], ["style", "min-height: 44px; padding: 0; border: 0; background-color: transparent; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; color: #4A4A4A; cursor: pointer"]], "c": ["처음부터 다시"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "div", "a": [["class", "nx"], ["role", "link"], ["tabindex", "0"], ["onclick", "{{goNext}}"], ["onkeydown", "{{goKey}}"], ["data-rv", "n"], ["aria-label", "다음 페이지: 디자인 전담 상담"], ["style", "{{nxS}}"]], "c": ["\n", {"t": "span", "a": [["class", "wp"], ["aria-hidden", "true"]], "c": []}, "\n", {"t": "span", "a": [["class", "in"], ["style", "position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.2em"]], "c": ["\n", {"t": "span", "a": [], "c": ["NEXT"]}, {"t": "span", "a": [["class", "lb2"], ["style", "color: #8A8FA3; letter-spacing: 0.08em"]], "c": ["리사이징 · 시즌 프로모션 · 브랜드 가이드"]}, "\n"]}, "\n", {"t": "span", "a": [["class", "in"], ["style", "position: relative; z-index: 1; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px"]], "c": ["\n", {"t": "span", "a": [["aria-hidden", "true"], ["style", "display: flex; flex-wrap: wrap; font-size: clamp(64px, 11.4vw, 184px); font-weight: 900; letter-spacing: -0.055em; line-height: 1.08"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{nxChars}}"], ["as", "c"], ["hint-placeholder-count", "8"]], "c": [{"t": "span", "a": [["style", "{{c.box}}"]], "c": [{"t": "span", "a": [["style", "{{c.rin}}"]], "c": [{"t": "span", "a": [["class", "rr"], ["style", "{{c.rr}}"]], "c": ["{{c.c}}", {"t": "br", "a": [], "c": []}, "{{c.c}}"]}]}]}]}, "\n"]}, "\n", {"t": "span", "a": [["aria-hidden", "true"], ["style", "flex: none; width: clamp(96px, 15vw, 232px); height: clamp(96px, 15vw, 232px); margin-bottom: 0.14em"]], "c": [{"t": "svg", "a": [["class", "arw"], ["viewBox", "0 0 100 100"], ["width", "100%"], ["height", "100%"], ["fill", "none"], ["stroke", "#FFFFFF"], ["stroke-width", "3"]], "c": [{"t": "path", "a": [["d", "M14 86 L86 14"]], "c": []}, {"t": "path", "a": [["d", "M34 14 H86 V66"]], "c": []}]}]}, "\n"]}, "\n"]}, "\n\n", {"t": "a", "a": [["id", "goNext"], ["href", "/agency"], ["tabindex", "-1"], ["aria-hidden", "true"], ["style", "display: none"]], "c": ["디자인 전담 상담"]}, "\n", {"t": "div", "a": [["aria-hidden", "true"], ["style", "{{ovS}}"]], "c": [{"t": "div", "a": [["class", "in"], ["style", "height: 100%; display: flex; align-items: flex-end; padding-bottom: 56px"]], "c": [{"t": "span", "a": [["style", "font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: #FFFFFF"]], "c": ["JPHIC UNIVERSE"]}]}]}, "\n"]}, "\n"];var PAGE=(function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ov: 'off', cur: 0, prev: 3, mIdx: 0, fade: false, seen: {}, svc: 0, vstep: 0, vpin: false, vh: 860, menu: false, q: 0, ans: {}, media: [], whoErr: false, browse: false };
+    try { if (sessionStorage.getItem('jpNav') === '1') { sessionStorage.removeItem('jpNav'); this.state.ov = 'cover'; } } catch (err) {}
+  }
+  componentDidMount() {
+    this.txWatch = () => {
+      const els = document.querySelectorAll('[data-tx]');
+      if (!('IntersectionObserver' in window)) { els.forEach((el) => el.setAttribute('data-on', '')); return; }
+      if (this.txio) this.txio.disconnect();
+      this.txio = new IntersectionObserver((list) => {
+        list.forEach((en) => { if (en.isIntersecting) en.target.setAttribute('data-on', ''); else en.target.removeAttribute('data-on'); });
+      }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+      els.forEach((el) => this.txio.observe(el));
+    };
+    this.txWatch();
+    this.txT = setTimeout(this.txWatch, 1300);
+    if (this.state.ov === 'cover') this.ovT = setTimeout(() => { this.setState({ ov: 'out' }); this.ovT2 = setTimeout(() => this.setState({ ov: 'off' }), 1200); }, 120);
+    this.tm = setInterval(() => {
+      const n = (this.state.cur + 1) % 4;
+      this.setState({ prev: this.state.cur, cur: n, fade: true });
+      clearTimeout(this.ft);
+      this.ft = setTimeout(() => this.setState({ mIdx: (this.state.mIdx + 1) % 6, fade: false }), 300);
+    }, 6000);
+    this.onMove = (e) => {
+      const c = document.getElementById('jcur');
+      if (c) c.style.transform = 'translate(' + (e.clientX - 18) + 'px,' + (e.clientY - 18) + 'px)';
+      const h = document.getElementById('jhero');
+      if (!h) return;
+      const r = h.getBoundingClientRect();
+      if (e.clientY < r.top || e.clientY > r.bottom) return;
+      h.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+      h.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+    };
+    window.addEventListener('mousemove', this.onMove);
+    this.fit = () => {
+      const vh = Math.max(600, Math.min(window.innerHeight || 860, 920));
+      if (vh !== this.state.vh) this.setState({ vh: vh });
+      const h = document.getElementById('jhero');
+      if (h) h.style.setProperty('--hs', Math.max((h.clientWidth + 80) / 1600, (h.clientHeight + 60) / 900).toFixed(4));
+    };
+    window.addEventListener('resize', this.fit);
+    this.N = 7;
+    this.onScroll = () => {
+      const s = document.getElementById('vz');
+      if (!s) return;
+      const r = s.getBoundingClientRect();
+      const H = this.state.vh;
+      if (r.bottom < 0 || r.top > (window.innerHeight || H)) { if (this.state.vpin) this.setState({ vpin: false }); return; }
+      const k = Math.max(0, Math.min(this.N - 1, Math.round(-r.top / H)));
+      const pin = r.top <= 8 && r.bottom > H * 0.6;
+      if (k !== this.state.vstep || pin !== this.state.vpin) this.setState({ vstep: k, vpin: pin });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onWheel = (e) => {
+      const s = document.getElementById('vz');
+      if (!s) return;
+      const r = s.getBoundingClientRect();
+      const H = this.state.vh;
+      if (r.top > 2 || r.bottom < H - 2) return;
+      const next = this.state.vstep + (e.deltaY > 0 ? 1 : -1);
+      if (next < 0 || next > this.N - 1) return;
+      e.preventDefault();
+      if (this.lock) return;
+      this.lock = true;
+      setTimeout(() => { this.lock = false; }, 850);
+      this.setState({ vstep: next });
+      window.scrollTo({ top: window.scrollY + r.top + next * H, behavior: 'smooth' });
+    };
+    window.addEventListener('wheel', this.onWheel, { passive: false });
+    this.watch = () => {
+      this.fit();
+      if (!('IntersectionObserver' in window)) { this.setState({ seen: { a: true, b: true, s: true, n: true } }); return; }
+      if (this.io) this.io.disconnect();
+      this.io = new IntersectionObserver((list) => {
+        list.forEach((en) => {
+          const k = en.target.getAttribute('data-rv');
+          if (k === 'n' || k === 's') { if (!!this.state.seen[k] !== en.isIntersecting) this.setState({ seen: Object.assign({}, this.state.seen, { [k]: en.isIntersecting }) }); return; }
+          if (en.isIntersecting && !this.state.seen[k]) this.setState({ seen: Object.assign({}, this.state.seen, { [k]: true }) });
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('[data-rv]').forEach((el) => this.io.observe(el));
+    };
+    this.watch();
+    this.wt = setTimeout(this.watch, 1200);
+  }
+  componentWillUnmount() {
+    clearTimeout(this.txT);
+    if (this.txio) this.txio.disconnect();
+    clearTimeout(this.ovT); clearTimeout(this.ovT2); clearTimeout(this.goT); clearTimeout(this.goT2);
+    clearInterval(this.tm);
+    clearTimeout(this.ft);
+    clearTimeout(this.wt);
+    window.removeEventListener('mousemove', this.onMove);
+    window.removeEventListener('resize', this.fit);
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('wheel', this.onWheel);
+    if (this.io) this.io.disconnect();
+  }
+  themes() {
+    return [
+      { name: '브랜드 신뢰형', font: "'IBM Plex Sans KR', sans-serif", hw: 700, ls: '-0.02em', bg: '#0E2A55', ink: '#FFFFFF', accent: '#5EA2FF', sub: '#B8C9E6', s1: '#173D78', s2: '#5EA2FF', mark: '#0E2A55', motif: 'orb', brand: '한빛 파트너스', eyebrow: '2027 파트너스 데이', head: '함께 쌓아온 신뢰, 다음 10년으로', sub: '고객과 파트너가 함께하는 연례 행사', info: ['2027.03.18 · 코엑스 그랜드볼룸'] },
+      { name: '컨퍼런스 · 토론회형', font: "'Noto Sans KR', sans-serif", hw: 900, ls: '-0.03em', bg: '#161616', ink: '#F2F2F2', accent: '#FF5B2E', sub: '#A3A3A3', s1: '#FF5B2E', s2: '#262626', mark: '#FF5B2E', motif: 'bar', brand: '미래정책포럼', eyebrow: '제12회 정책 토론회', head: 'AI 시대, 일의 기준을 다시 묻다', sub: '발제 3인 · 지정토론 4인 · 온라인 생중계', info: ['2027.04.02 · 국회의원회관 대회의실'] },
+      { name: '정보 나열형', font: "'Noto Sans KR', sans-serif", hw: 900, ls: '-0.03em', bg: '#F3F6F8', ink: '#0F1E2E', accent: '#00796B', sub: '#4C5B6B', s1: '#DCE3E9', s2: '#00796B', mark: '#00796B', motif: 'grid', brand: '지역창업센터', eyebrow: '2027 지역 창업 박람회', head: '창업의 모든 것, 하루에', sub: '', info: ['상담 부스 40곳', '투자 IR 데모데이', '지원사업 설명회'] },
+      { name: '제품 레이아웃형', font: "'Nanum Myeongjo', serif", hw: 800, ls: '-0.02em', bg: '#F2E8E1', ink: '#3A2A22', accent: '#9A5440', sub: '#6E5A50', s1: '#FFFFFF', s2: '#9A5440', mark: '#9A5440', motif: 'bottle', brand: '루미 스킨', eyebrow: '신제품 런칭 팝업', head: '하루 한 방울, 맑은 피부 루틴', sub: '첫 방문 고객 샘플 증정', info: ['2027.05.10 – 05.23 · 백화점 B1'] },
+      { name: '캠페인 메시지형', font: "'Black Han Sans', sans-serif", hw: 400, ls: '0em', bg: '#FFD23F', ink: '#111111', accent: '#111111', sub: '#3D3300', s1: '#111111', s2: '#FFFFFF', mark: '#111111', motif: 'band', brand: '다시 쓰는 서울', eyebrow: '자원순환 캠페인', head: '버리는 순간, 다시 시작됩니다', sub: '', info: ['2027 시민 참여 주간'] },
+      { name: '팝업 감성형', font: "'Gowun Dodum', sans-serif", hw: 400, ls: '-0.01em', bg: '#FCE6EF', ink: '#4A2340', accent: '#7B4FC9', sub: '#7A4C6B', s1: '#F7BFD5', s2: '#D8C8F5', mark: '#7B4FC9', motif: 'blobs', brand: '봄날 상점', eyebrow: 'Spring pop-up store', head: '봄을 담은 작은 가게', sub: '굿즈 · 포토존 · 원데이 클래스', info: ['2027.03.01 – 03.14 · 성수'] }
+    ];
+  }
+  questions() {
+    return [
+      null,
+      { k: 'kind', t: '어떤 행사인가요?', o: ['학회 · 국제회의', '포럼 · 세미나 · 전시회', '가벽 · 포토존 · 스카시', '팝업스토어', '브랜딩 · 기타'] },
+      { k: 'media', t: '필요한 매체를 골라주세요. 여러 개 골라도 돼요.', multi: true, o: ['포스터', '현수막', '포토존', 'X배너 · 사인', '등록대', '명찰 · 명패', 'LED · 모니터', '자리배치도'] },
+      { k: 'vendor', t: '거래하는 발주처(출력소)가 있으신가요?', o: ['있어요', '없어요'] },
+      { k: 'order', t: '발주대행도 필요하신가요?', o: ['발주까지 맡길게요', '최종 파일만 받을게요'] },
+      { k: 'when', t: '일정과 장소를 알려주세요. 아직 몰라도 괜찮아요.', input: 'when' }
+    ];
+  }
+  pickOpt(q, v) {
+    if (q.multi) {
+      const m = this.state.media.indexOf(v) >= 0 ? this.state.media.filter((x) => x !== v) : this.state.media.concat([v]);
+      this.setState({ media: m });
+      return;
+    }
+    this.setState({ ans: Object.assign({}, this.state.ans, { [q.k]: v }), q: this.state.q + 1 });
+  }
+  send(src, items, inquiries) {
+    if (this.state.browse) return;
+    const a = this.state.ans;
+    const body = JSON.stringify({ requestId: 'JPHIC-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), seq: 1, status: '접수완료', source: src, contact: { name: a.name || '', contact: a.contact || '', company: a.company || '' }, consent: true, website: '', items: items, inquiries: inquiries, missing: [] });
+    const live = typeof location !== 'undefined' && /(^|\.)jphic\.co\.kr$/.test(location.hostname);
+    if (!live) { this.setState({ sent: 'ok' }); return; }
+    this.setState({ sent: 'busy' });
+    const go = (left) => fetch('https://script.google.com/macros/s/AKfycbyhnxwYEDekHRTdjCdOkiMEs6ZxMwNG3JwVL6hXoLT9LSHL1YWmdL2-OlAYOkcdasXTEA/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+      .then((r) => r.json().catch(() => ({})).then((j) => { if (!(r.ok && j.ok === true)) throw new Error('fail'); this.setState({ sent: 'ok', no: j.no ? String(j.no) : '' }); }))
+      .catch(() => { if (left > 0) setTimeout(() => go(left - 1), 3000); else this.setState({ sent: 'fail' }); });
+    go(2);
+  }
+  val(id) {
+    const el = document.getElementById(id);
+    return el ? String(el.value || '').trim() : '';
+  }
+  go(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (this.state.ov === 'in') return;
+    this.setState({ ov: 'in' });
+    try { sessionStorage.setItem('jpNav', '1'); } catch (err) {}
+    this.goT = setTimeout(() => { const l = document.getElementById('goNext'); if (l) l.click(); this.goT2 = setTimeout(() => { try { sessionStorage.removeItem('jpNav'); } catch (err) {} this.setState({ ov: 'out' }); this.ovT2 = setTimeout(() => this.setState({ ov: 'off' }), 1200); }, 900); }, 1150);
+  }
+  renderVals() {
+    const ts = this.themes();
+    const st = this.state;
+    const ease = 'cubic-bezier(.76,0,.24,1)';
+    const calm = 'cubic-bezier(.65,0,.35,1)';
+    const base = ts[0];
+    const heroT = [
+      Object.assign({}, base),
+      Object.assign({}, ts[1]),
+      Object.assign({}, base, { bg: '#0F3B2C', s1: '#2E6B4F', s2: '#C9A24A', motif: 'blobs' }),
+      Object.assign({}, base, { bg: '#0F1B5C', s1: '#1F3FE0', s2: '#5C7BFF', motif: 'grid' })
+    ];
+    const heroImg = ['bgi b02', 'bgi b07', 'bgi b06', 'bgi b05'];
+    const slides = heroT.map((t, i) => {
+      const on = i === st.cur, was = i === st.prev;
+      return {
+        t: t,
+        num: '0' + (i + 1),
+        clip: 'position:absolute;inset:0;overflow:hidden;z-index:' + (on ? 2 : was ? 1 : 0) + ';clip-path:inset(' + (on || was ? '0% 0% 0% 0%' : '100% 0% 0% 0%') + ');transition:' + (on ? 'clip-path 1.6s ' + ease : 'none') + ';',
+        cls: heroImg[i],
+        kb: 'position:absolute;inset:0;transform-origin:60% 50%;transform:scale(' + (on || was ? 1.1 : 1) + ');transition:' + (on ? 'transform 9s linear' : 'none') + ';',
+        draw: 'fill:none;stroke:#FFFFFF;stroke-width:1.5;stroke-dasharray:100;stroke-dashoffset:100;' + (on ? 'animation:draw 6s linear forwards;' : 'animation:none;'),
+        numS: 'font-size:12px;letter-spacing:0.04em;color:' + (on ? '#FFFFFF' : 'rgba(255,255,255,0.45)') + ';'
+      };
+    });
+    const rv = (k) => 'position:absolute;inset:0;clip-path:inset(' + (st.seen[k] ? '0% 0% 0% 0%' : '12% 10% 12% 10%') + ');transition:clip-path 1.2s ' + ease + ';background-color:#1D1D1D;overflow:hidden;';
+    const rvi = (k) => 'position:absolute;inset:0;transform:scale(' + (st.seen[k] ? 1 : 1.15) + ');transition:transform 1.6s ' + ease + ';';
+    const spirit = '제이픽은 행사의 목적과 이야기를 먼저 듣고, 그 중심을 키비주얼 한 장에 담습니다. 그 키비주얼이 행사장 전체에 압도적인 무드와 집중을 만듭니다.';
+    const words = [];
+    spirit.split(' ').forEach((w, i) => {
+      if (w === '그' && i > 8) words.push({ t: '', s: 'display:block;height:0;' });
+      words.push({ t: w, s: 'display:inline-block;margin-right:.24em;opacity:' + (st.seen.s ? 1 : 0.12) + ';transition:opacity .6s ease ' + (i * 70) + 'ms;animation:wc 8s ease-in-out ' + (1 + i * 0.14).toFixed(2) + 's infinite;' });
+    });
+    const scale = (m, mw, mh, cap) => Math.min(mw / m.w, mh / m.h, cap);
+    const svcs = [
+      { ko: '학회·국제회의', en: 'CONFERENCE', label: '포스터 · A2 세로', m: { w: 220, h: 310, hs: 22, es: 12, pad: 18, parts: 'mid' } },
+      { ko: '포럼·세미나·전시회', en: 'FORUM', label: 'LED · 16:9 화면', m: { w: 384, h: 216, hs: 24, es: 12, ss: 12, pad: 22, parts: 'tall' } },
+      { ko: '가벽·포토존·스카시', en: 'BACKWALL', label: '가벽 백월 · 가로형', m: { w: 400, h: 170, hs: 24, es: 12, ss: 12, pad: 20, parts: 'tall' } },
+      { ko: '팝업스토어', en: 'POP-UP', label: '포토존 백월', m: { w: 360, h: 186, hs: 22, es: 12, pad: 18, parts: 'mid' } },
+      { ko: '브랜딩 디자인', en: 'BRANDING', label: '명함 · 90×50', m: { w: 270, h: 150, hs: 22, es: 12, pad: 18, parts: 'card' } }
+    ].map((s, i) => Object.assign({}, s, { enter: () => { if (this.state.svc !== i) this.setState({ svc: i }); } }));
+    const sv = svcs[st.svc];
+    const ssc = scale(sv.m, 470, 450, 2.2);
+    const H = st.vh;
+    const vlist = [
+      { label: '포스터', spec: 'A2 · 420×594mm · 세로', note: '행사의 얼굴이자, 모든 크기의 기준이에요.', w: 170, h: 240, hs: 18, es: 11, pad: 14, parts: 'mid' },
+      { label: 'X배너', spec: '600×1800mm · 1:3', note: '세로로 길게, 멀리서도 읽히게.', w: 110, h: 330, hs: 15, es: 11, ss: 11, pad: 12, parts: 'tall' },
+      { label: '현수막', spec: '5000×900mm · 가로', note: '제목과 일정만 크게, 가로로 길게.', w: 392, h: 70, hs: 16, pad: 10, parts: 'head' },
+      { label: '포토존', spec: '4740×2450mm · 백월', note: '사진에 담기는 면이라 인물 자리를 비워 둬요.', w: 300, h: 155, hs: 18, es: 11, pad: 16, parts: 'mid' },
+      { label: 'LED', spec: '1920×1080px · 16:9', note: '화면용은 RGB로, 움직이는 영상까지.', w: 288, h: 162, hs: 18, es: 11, pad: 16, parts: 'mid' },
+      { label: '명찰', spec: '60×90mm · 명단 일괄', note: '엑셀 명단으로 명찰을 한 번에 만들어요.', w: 120, h: 180, hs: 22, es: 11, pad: 12, parts: 'nametag' },
+      { label: '대형 출력', spec: '게이트 6×3m · 사람 170cm 기준', note: '작은 이미지 · AI 이미지도 깨지지 않게, 대형 실사출력용 파일로.', w: 320, h: 160, hs: 20, es: 12, ss: 12, pad: 16, parts: 'tall', big: true }
+    ];
+    const maxW = 470, maxH = Math.round(H * 0.6);
+    const cur = vlist[st.vstep];
+    const csc = scale(cur, maxW, maxH, 3);
+    const bw = Math.round(cur.w * csc), bh = Math.round(cur.h * csc);
+    const ph = Math.round(bh * 1.7 / 3), pw = Math.round(ph * 0.3);
+    const vars = vlist.map((x, i) => {
+      const d = i - st.vstep;
+      const sc = scale(x, maxW, maxH, 3);
+      const on = d === 0, past = d <= 0;
+      return Object.assign({}, x, {
+        hint: x.w + 'px,' + x.h + 'px',
+        labS: 'position:absolute;left:0;right:0;top:42%;opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (on ? -50 : d < 0 ? -95 : -5) + '%);transition:opacity .6s ease,transform .9s ' + calm + ';',
+        layS: 'position:absolute;left:0;top:0;width:' + x.w + 'px;height:' + x.h + 'px;transform-origin:0 0;transform:scale(' + sc.toFixed(3) + ');opacity:' + (on ? 1 : 0) + ';transition:opacity .6s ease;',
+        dotS: 'position:relative;z-index:1;flex:none;width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1px solid ' + (past ? '#5C7BFF' : '#5A5A5A') + ';background-color:' + (past ? '#5C7BFF' : '#0E0E0E') + ';transition:background-color .5s ease,border-color .5s ease;',
+        railT: 'font-size:13px;white-space:nowrap;font-weight:' + (on ? 700 : 400) + ';color:' + (on ? '#FFFFFF' : '#6E6E6E') + ';transition:color .5s ease;'
+      });
+    });
+    let ci = 0;
+    const nxChars = [];
+    ['디자인 전담', '상담'].forEach((line, li) => {
+      if (li > 0) nxChars.push({ c: '', box: 'flex-basis:100%;height:0;', rin: '', rr: '' });
+      Array.from(line).forEach((ch) => {
+        if (ch === ' ') { nxChars.push({ c: '', box: 'display:block;width:.26em;', rin: '', rr: '' }); return; }
+        const d = ci++;
+        nxChars.push({
+          c: ch,
+          box: 'display:block;overflow:hidden;height:1.08em;',
+          rin: 'display:block;transform:translateY(' + (st.seen.n ? 0 : 110) + '%);transition:transform 1s ' + calm + ' ' + (st.seen.n ? (d * 0.045).toFixed(3) : 0) + 's;',
+          rr: 'transition-delay:' + (d * 0.03).toFixed(3) + 's;'
+        });
+      });
+    });
+    const qs = this.questions();
+    const done = st.q >= qs.length;
+    const q = done ? null : qs[st.q];
+    const bot = (t) => ({ t: t, s: 'align-self:flex-start;max-width:85%;padding:12px 16px;background-color:#F1F2F4;font-size:15px;line-height:1.6;border-radius:4px 16px 16px 16px;' });
+    const me = (t) => ({ t: t, s: 'align-self:flex-end;max-width:85%;padding:10px 16px;background-color:#1F3FE0;color:#FFFFFF;font-size:15px;line-height:1.5;border-radius:16px 4px 16px 16px;' });
+    const chat = [bot('무엇을 만들고 싶으세요? 로그인 없이 바로 의뢰할 수 있어요.')];
+    if (st.q === 0) chat.push(bot('창이 닫혀도 연락드릴 수 있게, 이름(닉네임)과 연락처만 먼저 알려주세요.'));
+    if (st.q > 0) chat.push(me(st.browse ? '연락처 없이 둘러볼게요' : st.ans.who));
+    for (let i = 1; i < qs.length && i <= st.q; i++) {
+      chat.push(bot(qs[i].t));
+      const a = qs[i].k === 'media' ? (st.ans.media || []).join(', ') : st.ans[qs[i].k];
+      if (a && i < st.q) chat.push(me(a));
+    }
+    if (done) chat.push(bot(st.browse ? '둘러보기라 저장되지 않았어요. 의뢰하시려면 처음부터 연락처를 남겨주세요.' : st.sent === 'busy' ? '접수하는 중이에요…' : st.sent === 'fail' ? '연결이 잠깐 불안정해 접수가 안 됐어요. 아래 오픈채팅으로 알려주시면 바로 확인할게요.' : '접수됐어요. 내용 확인하고 남겨주신 연락처로 연락드릴게요.' + (st.no ? ' 의뢰번호는 ' + st.no + '예요.' : '')));
+    const opts = q && q.o ? q.o.map((v) => {
+      const on = q.multi && st.media.indexOf(v) >= 0;
+      return { t: v, pick: () => this.pickOpt(q, v), s: on ? 'background-color:#1F3FE0;' : '' };
+    }) : [];
+    return {
+      ovS: 'position:fixed;inset:0;z-index:200;background-color:#1F3FE0;pointer-events:' + (st.ov === 'in' || st.ov === 'cover' ? 'auto' : 'none') + ';transform:translateY(' + (st.ov === 'off' ? 100 : st.ov === 'out' ? -100 : 0) + '%);transition:' + (st.ov === 'in' || st.ov === 'out' ? 'transform 1.1s cubic-bezier(.76,0,.24,1)' : 'none') + ';',
+      goNext: (e) => this.go(e),
+      goKey: (e) => { if (e && (e.key === 'Enter' || e.key === ' ')) this.go(e); },
+      menu: st.menu,
+      openMenu: () => this.setState({ menu: true }),
+      closeMenu: () => this.setState({ menu: false }),
+      slides: slides,
+      heroM: { w: 1600, h: 900, pad: 0, parts: 'none' },
+      mtheme: ts[st.mIdx],
+      fade: st.fade,
+      kw: ['학회', '학술대회', '국제회의', '포럼', '세미나', '워크숍', '컨퍼런스', '전시회', '가벽', '팝업스토어', '포토존', '브랜딩'],
+      words: words,
+      svcs: svcs,
+      svcM: sv.m,
+      svcHint: sv.m.w + 'px,' + sv.m.h + 'px',
+      svcBox: 'width:' + Math.round(sv.m.w * ssc) + 'px;height:' + Math.round(sv.m.h * ssc) + 'px;overflow:hidden;outline:1px solid rgba(255,255,255,0.35);',
+      svcInner: 'width:' + sv.m.w + 'px;height:' + sv.m.h + 'px;transform-origin:0 0;transform:scale(' + ssc.toFixed(3) + ');',
+      svcLabel: sv.label,
+      rvA: rv('a'), rvAi: rvi('a'), rvB: rv('b'), rvBi: rvi('b'),
+      vars: vars,
+      vNum: '0' + (st.vstep + 1),
+      vTitle: 'position:absolute;left:0;right:0;top:88px;z-index:3;pointer-events:none;opacity:' + (st.vpin ? 1 : 0) + ';transform:translateY(' + (st.vpin ? 0 : 24) + 'px);transition:opacity .6s ease,transform .8s ' + calm + ';',
+      vzS: 'position:relative;height:' + (H * 7) + 'px;',
+      vzStick: 'position:sticky;top:0;height:' + H + 'px;',
+      vFrame: 'position:relative;width:' + bw + 'px;height:' + bh + 'px;outline:1px solid rgba(255,255,255,0.18);transition:width .8s ' + calm + ',height .8s ' + calm + ';',
+      personS: 'position:absolute;bottom:0;left:-' + (pw + 22) + 'px;width:' + pw + 'px;height:' + ph + 'px;display:flex;flex-direction:column;opacity:' + (cur.big ? 1 : 0) + ';transition:opacity .6s ease;',
+      personCap: 'position:absolute;bottom:-28px;left:-' + (pw + 40) + 'px;margin:0;font-size:12px;color:#8A8A8A;white-space:nowrap;opacity:' + (cur.big ? 1 : 0) + ';transition:opacity .6s ease;',
+      railFill: 'width:1px;background-color:#5C7BFF;height:' + Math.round(st.vstep / 6 * 100) + '%;transition:height .8s ' + calm + ';',
+      nxS: 'min-height:' + Math.max(560, st.vh - 80) + 'px;padding:56px 0 64px;background-color:#0E0E0E;box-sizing:border-box;',
+      nxChars: nxChars,
+      chat: chat,
+      opts: opts,
+      showStart: st.q === 0,
+      showOpts: !!(q && q.o),
+      showNext: !!(q && q.multi && st.media.length > 0),
+      showWhen: !!(q && q.input === 'when'),
+      showDone: done,
+      whoErr: st.whoErr,
+      startChat: () => {
+        const n = this.val('cn'), c = this.val('cc'), o = this.val('co');
+        const g = document.getElementById('cg');
+        if (!n || !c || !(g && g.checked)) { this.setState({ whoErr: true }); return; }
+        this.setState({ whoErr: false, browse: false, ans: { who: [n, c, o].filter(Boolean).join(' · '), name: n, contact: c, company: o }, q: 1, sent: '' });
+      },
+      browseChat: () => this.setState({ whoErr: false, browse: true, ans: {}, q: 1 }),
+      nextStep: () => this.setState({ ans: Object.assign({}, this.state.ans, { media: this.state.media }), q: this.state.q + 1 }),
+      saveWhen: () => {
+        const w = this.val('cw'), p = this.val('cp');
+        this.setState({ ans: Object.assign({}, this.state.ans, { when: [w, p].filter(Boolean).join(' · ') || '아직 미정', whenD: w, placeD: p }), q: this.state.q + 1 });
+        const a = this.state.ans, md = this.state.ans.media || [];
+        this.send('/', (md.length ? md : [a.kind || '행사 그래픽']).map((nm) => ({ name: nm, deadline: w || '미정', place: p || '미정', size: '', quantity: '', assets: '', scope: a.order || '', changed: [] })), ['행사 종류: ' + (a.kind || '-'), '발주처: ' + (a.vendor || '-'), '발주대행: ' + (a.order || '-')]);
+      },
+      resetChat: () => this.setState({ q: 0, ans: {}, media: [], whoErr: false, browse: false, sent: '', no: '' }),
+      materials: [
+        { name: '패브릭 (장력 원단)', use: '시스템 부스 프레임 백월. 이음선 없이 크게' },
+        { name: '현수막', use: '외부 · 무대 배경. 가볍고 빠르게' },
+        { name: '폼보드', use: '가벼운 가벽 · 안내판 · 포토존 패널' },
+        { name: '포맥스', use: '스카시 글자 · 입체 로고 · 명패' },
+        { name: '허니콤보드', use: '대형 조형 · 포디움 · 무대 조형' },
+        { name: '아크릴', use: '사인 · 표찰 · 굿즈' }
+      ]
+    };
+  }
+}
+
+return Component;})();var COMPS={Kv:{tree:["\n", {"t": "div", "a": [["style", "{{boxS}}"]], "c": ["\n", {"t": "div", "a": [["style", "{{s1S}}"]], "c": []}, "\n", {"t": "div", "a": [["style", "{{s2S}}"]], "c": []}, "\n", {"t": "sc-if", "a": [["value", "{{showZone}}"], ["hint-placeholder-val", "{{ true }}"]], "c": ["\n", {"t": "div", "a": [["style", "{{zoneS}}"]], "c": ["\n", {"t": "sc-if", "a": [["value", "{{pE}}"], ["hint-placeholder-val", "{{ true }}"]], "c": [{"t": "div", "a": [["style", "{{eyS}}"]], "c": ["{{t.eyebrow}}"]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pH}}"], ["hint-placeholder-val", "{{ true }}"]], "c": [{"t": "div", "a": [["style", "{{hdS}}"]], "c": ["{{t.head}}"]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pS}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "div", "a": [["style", "{{sbS}}"]], "c": ["{{t.sub}}"]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pI}}"], ["hint-placeholder-val", "{{ true }}"]], "c": [{"t": "div", "a": [["style", "display: flex; flex-direction: column; gap: 1px"]], "c": [{"t": "sc-for", "a": [["list", "{{info}}"], ["as", "it"], ["hint-placeholder-count", "1"]], "c": [{"t": "div", "a": [["style", "{{inS}}"]], "c": ["{{it}}"]}]}]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pN}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "div", "a": [["style", "display: flex; flex-direction: column; gap: 2px"]], "c": [{"t": "div", "a": [["style", "{{nmS}}"]], "c": ["홍길동"]}, {"t": "div", "a": [["style", "{{rlS}}"]], "c": ["소속 · 직함"]}]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pC}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "div", "a": [["style", "{{cdS}}"]], "c": [{"t": "div", "a": [["style", "{{cdBrand}}"]], "c": ["{{t.brand}}"]}, {"t": "div", "a": [["style", "{{cdLine}}"]], "c": ["이름 · 직함", {"t": "br", "a": [], "c": []}, "010-0000-0000"]}]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pB}}"], ["hint-placeholder-val", "{{ true }}"]], "c": [{"t": "div", "a": [["style", "{{brS}}"]], "c": [{"t": "span", "a": [["style", "{{mkS}}"]], "c": []}, {"t": "span", "a": [], "c": ["{{t.brand}}"]}]}]}, "\n"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{pBars}}"], ["hint-placeholder-val", "{{ false }}"]], "c": ["\n", {"t": "div", "a": [["style", "{{zoneS}}"]], "c": ["\n", {"t": "div", "a": [["style", "{{bA}}"]], "c": []}, "\n", {"t": "div", "a": [["style", "{{bB}}"]], "c": []}, "\n", {"t": "div", "a": [["style", "{{bC}}"]], "c": []}, "\n", {"t": "div", "a": [["style", "{{bD}}"]], "c": []}, "\n", {"t": "div", "a": [["style", "{{bE}}"]], "c": []}, "\n"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{pLeaf}}"], ["hint-placeholder-val", "{{ false }}"]], "c": ["\n", {"t": "div", "a": [["style", "position: absolute; inset: 0; display: flex"]], "c": ["\n", {"t": "div", "a": [["style", "{{lfIn}}"]], "c": [{"t": "div", "a": [["style", "{{lfH}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfImg}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL2}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL}}"]], "c": []}]}, "\n", {"t": "div", "a": [["style", "{{lfIn}}"]], "c": [{"t": "div", "a": [["style", "{{lfH}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL2}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfImg}}"]], "c": []}]}, "\n", {"t": "div", "a": [["style", "{{lfCover}}"]], "c": [{"t": "div", "a": [["style", "{{eyS}}"]], "c": ["{{t.eyebrow}}"]}, {"t": "div", "a": [["style", "{{lfT}}"]], "c": ["{{t.head}}"]}, {"t": "div", "a": [["style", "{{lfB}}"]], "c": ["{{t.brand}}"]}]}, "\n"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{pSc}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "div", "a": [["style", "{{scS}}"]], "c": ["{{t.brand}}"]}]}, "\n"]}, "\n"],cls:(function(){
+class Component extends DCLogic {
+  defT() {
+    return { name: '브랜드 신뢰형', font: "'IBM Plex Sans KR', sans-serif", hw: 700, ls: '-0.02em', bg: '#0E2A55', ink: '#FFFFFF', accent: '#5EA2FF', sub: '#B8C9E6', s1: '#173D78', s2: '#5EA2FF', mark: '#0E2A55', motif: 'orb', brand: '한빛 파트너스', eyebrow: '2027 파트너스 데이', head: '함께 쌓아온 신뢰, 다음 10년으로', sub: '고객과 파트너가 함께하는 연례 행사', info: ['2027.03.18 · 코엑스 그랜드볼룸'] };
+  }
+  geo(t, W, H, pad) {
+    const wide = W > H;
+    const C = (l, tp, w, h, o) => Object.assign({ l: l, t: tp, w: w, h: h }, o || {});
+    let a, b, z;
+    if (t.motif === 'orb') {
+      if (wide) {
+        const d = H * 1.25, e = d * 0.5;
+        a = C(W - d * 0.62, -H * 0.12, d, d, { r: '50%', bg: t.s1 });
+        b = C(W - d * 0.62 - e * 0.35, H - e * 0.8, e, e, { r: '50%', bd: t.s2, bw: Math.max(2, e * 0.04) });
+        z = { w: W * 0.62 - pad, h: H - 2 * pad };
+      } else {
+        const d = W * 1.3, top = Math.max(H - d * 0.62, H * 0.6), e = d * 0.45;
+        a = C(W * 0.1, top, d, d, { r: '50%', bg: t.s1 });
+        b = C(W - e * 0.6, top - e * 0.25, e, e, { r: '50%', bd: t.s2, bw: Math.max(2, e * 0.04) });
+        z = { w: W - 2 * pad, h: H * 0.6 - pad };
+      }
+    } else if (t.motif === 'bar') {
+      if (wide) {
+        const bw = Math.max(4, W * 0.018), x = W * 0.74;
+        a = C(x, 0, bw, H, { bg: t.s1 });
+        b = C(x + bw, 0, W - x - bw, H, { bg: t.s2 });
+        z = { w: x - 2 * pad, h: H - 2 * pad };
+      } else {
+        const bh = Math.max(4, H * 0.012), y = H * 0.62;
+        a = C(0, y, W, bh, { bg: t.s1 });
+        b = C(0, y + bh, W, H - y - bh, { bg: t.s2 });
+        z = { w: W - 2 * pad, h: y - 2 * pad };
+      }
+    } else if (t.motif === 'grid') {
+      const g = Math.max(12, Math.min(W, H) / 7);
+      a = C(0, 0, W, H, { grid: t.s1, g: g });
+      if (wide) { const x = W * 0.72; b = C(x, 0, W - x, H, { bg: t.s2 }); z = { w: x - 2 * pad, h: H - 2 * pad }; }
+      else { const y = H * 0.74; b = C(0, y, W, H - y, { bg: t.s2 }); z = { w: W - 2 * pad, h: y - 2 * pad }; }
+    } else if (t.motif === 'bottle') {
+      let bh, bw, l, tp;
+      if (wide) { bh = H * 0.66; bw = bh / 1.9; l = W * 0.8 - bw / 2; tp = H - bh - H * 0.1; z = { w: W * 0.66 - 2 * pad, h: H - 2 * pad }; }
+      else { bh = H * 0.34; bw = bh / 1.9; l = W - bw - pad; tp = H - bh - pad; z = { w: W - 2 * pad, h: H - bh - 2 * pad - bh * 0.15 - 6 }; }
+      a = C(l, tp, bw, bh, { r: (bw * 0.3) + 'px', bg: t.s1, bd: 'rgba(0,0,0,0.08)', bw: 1 });
+      const ch = bh * 0.15, cw = bw * 0.5;
+      b = C(l + (bw - cw) / 2, tp - ch + 1, cw, ch, { r: '3px', bg: t.s2 });
+    } else if (t.motif === 'band') {
+      if (wide) {
+        const y = H * 0.84, d = H * 0.4;
+        a = C(0, y, W, H - y, { bg: t.s1 });
+        b = C(W * 0.82 - d / 2, H * 0.1, d, d, { r: '50%', bg: t.s2 });
+        z = { w: W * 0.82 - d / 2 - pad - 10, h: y - 2 * pad };
+      } else {
+        const y = H * 0.86, d = W * 0.5;
+        a = C(0, y, W, H - y, { bg: t.s1 });
+        b = C(W - d * 0.85, y - d * 0.6, d, d, { r: '50%', bg: t.s2 });
+        z = { w: W - 2 * pad, h: y - d * 0.6 - 2 * pad };
+      }
+    } else {
+      if (wide) {
+        const d = H * 1.1, e = H * 0.6;
+        a = C(W * 0.7, -H * 0.35, d, d, { r: '50%', bg: t.s1 });
+        b = C(W * 0.6, H * 0.62, e, e, { r: '50%', bg: t.s2 });
+        z = { w: W * 0.6 - pad, h: H - 2 * pad };
+      } else {
+        const d = W * 1.2, e = W * 0.75;
+        a = C(W * 0.25, H - d * 0.75, d, d, { r: '50%', bg: t.s1 });
+        b = C(-W * 0.2, H - e * 0.7, e, e, { r: '50%', bg: t.s2 });
+        z = { w: W - 2 * pad, h: H * 0.6 - pad };
+      }
+    }
+    return { a: a, b: b, z: z };
+  }
+  shp(o, hide) {
+    let s = 'position:absolute;left:' + o.l + 'px;top:' + o.t + 'px;width:' + o.w + 'px;height:' + o.h + 'px;border-radius:' + (o.r || '0px') + ';box-sizing:border-box;background-color:' + (o.bg || 'transparent') + ';';
+    s += o.bd ? 'border:' + o.bw + 'px solid ' + o.bd + ';' : 'border:0px solid transparent;';
+    s += o.grid ? 'background-image:linear-gradient(' + o.grid + ' 1px, transparent 1px),linear-gradient(90deg, ' + o.grid + ' 1px, transparent 1px);background-size:' + o.g + 'px ' + o.g + 'px;' : 'background-image:none;';
+    s += 'opacity:' + (hide ? 0 : 1) + ';transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;';
+    return s;
+  }
+  renderVals() {
+    const t = this.props.t ?? this.defT();
+    const m = this.props.m ?? { w: 352, h: 198, hs: 22, es: 12, ss: 12, pad: 20, parts: 'tall' };
+    const fade = !!this.props.fade;
+    const W = m.w, H = m.h, pad = m.pad ?? 12, hs = m.hs ?? 18, es = m.es ?? 11, ss = m.ss ?? es, P = m.parts;
+    const g = this.geo(t, W, H, pad);
+    const special = P === 'leaflet' || P === 'scashi';
+    const noShape = special || P === 'counter';
+    const op = 'opacity:' + (fade ? 0 : 1) + ';transition:opacity .28s ease;';
+    const ct = 'transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);';
+    const code = { full: 'EHSIB', tall: 'EHIB', mid: 'EHB', head: 'H', brand: 'B', counter: 'EB', card: 'C', nametag: 'EN', plate: 'N' }[P] || '';
+    const has = (k) => code.indexOf(k) >= 0;
+    const gap = Math.max(4, Math.round(hs * 0.18));
+    const bs = (P === 'brand' || P === 'counter') ? hs : Math.max(11, Math.round(es * 1.05));
+    let zoneS;
+    if (P === 'counter') zoneS = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:' + pad + 'px;box-sizing:border-box;' + op;
+    else if (P === 'brand') zoneS = 'position:absolute;left:' + pad + 'px;bottom:' + pad + 'px;width:' + (W - 2 * pad) + 'px;' + op;
+    else zoneS = 'position:absolute;left:' + pad + 'px;top:' + pad + 'px;width:' + g.z.w + 'px;height:' + g.z.h + 'px;display:flex;flex-direction:column;gap:' + gap + 'px;' + op;
+    const bar = (h, w, c, extra) => 'height:' + h + 'px;width:' + w + ';background-color:' + c + ';flex:none;' + ct + (extra || '');
+    return {
+      t: t,
+      info: t.info || [],
+      boxS: 'position:relative;overflow:hidden;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;background-color:' + (P === 'scashi' ? '#ECEAE6' : P === 'leaflet' ? '#FFFFFF' : t.bg) + ';color:' + t.ink + ";font-family:'Noto Sans KR',sans-serif;" + ct,
+      s1S: this.shp(g.a, noShape),
+      s2S: this.shp(g.b, noShape),
+      showZone: !special && P !== 'bars',
+      zoneS: zoneS,
+      pE: has('E'), pH: has('H'), pS: has('S') && !!t.sub, pI: has('I'), pC: has('C'), pB: has('B'), pN: has('N'),
+      nmS: 'font-family:' + t.font + ';font-size:' + hs + 'px;line-height:1.15;font-weight:' + t.hw + ';color:' + t.ink + ';' + ct,
+      rlS: 'font-size:11px;line-height:1.3;color:' + t.sub + ';' + ct,
+      pBars: P === 'bars', pLeaf: P === 'leaflet', pSc: P === 'scashi',
+      eyS: 'font-size:' + es + 'px;line-height:1.3;font-weight:700;color:' + t.accent + ';word-break:keep-all;' + ct,
+      hdS: 'margin:0;font-family:' + t.font + ';font-size:' + hs + 'px;line-height:1.15;font-weight:' + t.hw + ';letter-spacing:' + (t.ls || '-0.02em') + ';color:' + t.ink + ';word-break:keep-all;' + ct,
+      sbS: 'font-size:' + ss + 'px;line-height:1.4;color:' + t.sub + ';word-break:keep-all;' + ct,
+      inS: 'font-size:' + ss + 'px;line-height:1.3;font-weight:500;color:' + t.ink + ';word-break:keep-all;' + ct,
+      brS: 'display:flex;align-items:center;gap:' + Math.round(bs * 0.35) + 'px;font-family:' + t.font + ';font-weight:' + (t.hw >= 700 ? 700 : t.hw) + ';font-size:' + bs + 'px;line-height:1.2;color:' + t.ink + ';word-break:keep-all;' + (P === 'counter' ? '' : 'margin-top:auto;') + ct,
+      mkS: 'flex:none;width:' + Math.round(bs * 0.55) + 'px;height:' + Math.round(bs * 0.55) + 'px;border-radius:2px;background-color:' + t.accent + ';' + ct,
+      cdS: 'display:flex;flex-direction:column;justify-content:space-between;height:100%;',
+      cdBrand: 'font-family:' + t.font + ';font-size:' + hs + 'px;line-height:1.15;font-weight:' + t.hw + ';color:' + t.ink + ';word-break:keep-all;' + ct,
+      cdLine: 'font-size:11px;line-height:1.4;color:' + t.sub + ';' + ct,
+      bA: bar(3, '55%', t.accent),
+      bB: bar(7, '92%', t.ink),
+      bC: bar(7, '70%', t.ink),
+      bD: bar(3, '80%', t.sub),
+      bE: bar(5, '45%', t.ink, 'margin-top:auto;'),
+      lfIn: 'width:33.333%;height:100%;box-sizing:border-box;padding:' + pad + 'px;display:flex;flex-direction:column;gap:5px;border-right:1px dashed rgba(0,0,0,0.18);',
+      lfH: bar(6, '60%', t.accent),
+      lfL: bar(3, '100%', 'rgba(0,0,0,0.14)'),
+      lfL2: bar(3, '82%', 'rgba(0,0,0,0.14)'),
+      lfImg: bar(36, '100%', t.s1, 'border-radius:2px;'),
+      lfCover: 'width:33.334%;height:100%;box-sizing:border-box;padding:' + pad + 'px;background-color:' + t.bg + ';color:' + t.ink + ';display:flex;flex-direction:column;gap:5px;' + ct,
+      lfT: 'font-family:' + t.font + ';font-size:' + hs + 'px;line-height:1.18;font-weight:' + t.hw + ';color:' + t.ink + ';word-break:keep-all;' + op + ct,
+      lfB: 'margin-top:auto;font-size:11px;font-weight:700;color:' + t.ink + ';' + op + ct,
+      scS: 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;font-family:' + t.font + ';font-weight:' + (t.hw >= 700 ? 800 : t.hw) + ';font-size:' + hs + 'px;line-height:1.1;color:' + t.mark + ';text-shadow:2px 3px 0 rgba(0,0,0,0.2);word-break:keep-all;transition:color .8s cubic-bezier(.65,0,.35,1),opacity .28s ease;opacity:' + (fade ? 0 : 1) + ';'
+    };
+  }
+}
+
+return Component;})()}};DCLite.mount(document.getElementById('dc'),PAGE,TREE,COMPS);</script>
 </body>
 </html>

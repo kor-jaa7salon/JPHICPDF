@@ -1,105 +1,663 @@
-<!-- 2026-12-06: Agency 서비스 페이지 — 아틀리에 기준(벽은 웜 화이트, 작품은 배너). 문제 → 해결(입체 레이어 무대) → 작업 사례. 이전 디자인은 /universe/agency. 작업 사례 사진: agency/works/01.jpg… (4:5) -->
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>제이픽 JPHIC AGENCY — 필요할 때 쓰는 전담 디자인 파트너</title>
-<meta name="description" content="디자이너 채용 대신 필요할 때 맡기는 제이픽 에이전시. 포스터 하나를 모든 플랫폼 크기로 리사이징하고, 시즌 프로모션과 브랜드 가이드까지 전담합니다.">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#F5F4F0">
+<title>제이픽 JPHIC AGENCY — 고민은 덜고, 브랜드는 쌓고</title>
+<meta name="description" content="관리비는 가볍게, 브랜드 히스토리는 기억해 두고, 문구와 디자인 결정은 제이픽이 함께해요. 플랫폼 리사이징 · 시즌 프로모션 · 브랜드 가이드 전담 디자인.">
+<meta name="theme-color" content="#0E0E0E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="제이픽 JPHIC AGENCY — 필요할 때 쓰는 전담 디자인 파트너">
-<meta property="og:description" content="디자이너 채용 대신 필요할 때 맡기는 제이픽 에이전시. 포스터 하나를 모든 플랫폼 크기로 리사이징하고, 시즌 프로모션과 브랜드 가이드까지 전담합니다.">
-<meta property="og:image" content="https://www.jphic.co.kr/atelier/assets/og.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F5F4F0'/%3E%3Cpath d='M12 12h10M12 12v10M52 12H42M52 12v10M12 52h10M12 52V42M52 52H42M52 52V42' stroke='%23E4007F' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&display=swap">
-<link rel="stylesheet" href="/atelier/atelier.css">
-<link rel="stylesheet" href="/atelier/service.css">
-<link rel="stylesheet" href="/atelier/stage.css">
-<link rel="stylesheet" href="/atelier/site.css">
+<meta property="og:title" content="제이픽 JPHIC AGENCY — 고민은 덜고, 브랜드는 쌓고">
+<meta property="og:description" content="관리비는 가볍게, 브랜드 히스토리는 기억해 두고, 문구와 디자인 결정은 제이픽이 함께해요. 플랫폼 리사이징 · 시즌 프로모션 · 브랜드 가이드 전담 디자인.">
+<meta property="og:image" content="https://www.jphic.co.kr/expo/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230E0E0E'/%3E%3Cpath d='M12 12h10M12 12v10M52 12H42M52 12v10M12 52h10M12 52V42M52 52H42M52 52V42' stroke='%231F3FE0' stroke-width='4'/%3E%3C/svg%3E">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-06LPWZ6RLL"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-06LPWZ6RLL');</script>
+<!-- 이 파일은 tools/expo/build.py가 만든다. 직접 고치지 말고 tools/expo/src의 원본을 고친 뒤 다시 만든다. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Nanum+Myeongjo:wght@400;800&family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFFFFF}
+a{color:#111111}a:hover{color:#3D5BFF}
+.in{max-width:1240px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+.sol{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center}
+.pill{min-height:44px;padding:0 18px;border:0;border-radius:999px;background-color:#2B3358;color:#FFFFFF;font:inherit;font-size:15px;cursor:pointer;transition:background-color .3s ease}
+.pill:hover{background-color:#1F3FE0}
+.nx{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#FFFFFF;text-decoration:none}
+.nx:hover{color:#FFFFFF}
+.nx .wp{position:absolute;inset:0;background-color:#1F3FE0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.nx:hover .wp,.nx:focus-visible .wp{transform:scaleY(1)}
+.nx .rr{display:block;line-height:1.08em;text-shadow:0 1.08em 0 currentColor;transition:transform .75s cubic-bezier(.76,0,.24,1)}
+.nx:hover .rr,.nx:focus-visible .rr{transform:translateY(-1.08em)}
+.nx .arw{display:block;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.nx:hover .arw,.nx:focus-visible .arw{transform:translateX(24px) rotate(45deg)}
+.nx .lb2{transition:color .5s ease}
+.nx:hover .lb2{color:#FFFFFF}
+.gl{background-color:rgba(14,14,14,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background-color .4s ease}
+.gl:hover{background-color:rgba(14,14,14,.82)}
+.mi{display:block;border-bottom:1px solid rgba(17,17,17,.35);color:#0E0E0E;text-decoration:none;font-size:clamp(52px,8.2vw,124px);font-weight:900;letter-spacing:-.05em;line-height:1.02;transition:color .4s ease}
+.mi:hover{color:#FFFFFF;animation:reg .8s cubic-bezier(.76,0,.24,1)}
+.big .ar{display:inline-block;transition:transform .7s cubic-bezier(.76,0,.24,1)}
+.big:hover{color:inherit}.big:hover .ar{transform:translateX(20px)}
+.big:hover .bt{animation:reg .8s cubic-bezier(.76,0,.24,1)}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block;animation:rise 1.1s cubic-bezier(.65,0,.35,1) both}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.stk{--sp:40px}
+#top:hover .stk{--sp:74px}
+.stk .ly{transform-style:preserve-3d;transform:translateZ(calc(var(--i) * var(--sp) + var(--i) * var(--tx, 0) * 10px));transition:transform .7s cubic-bezier(.22,1,.36,1)}
+@keyframes lyf{0%,100%{transform:translateZ(0)}50%{transform:translateZ(10px)}}
+.bgi{background-color:#111111;background-position:center;background-size:cover;background-repeat:no-repeat}
+.b04{background-image:url(/expo/img/p04.jpg)}
+.b09{background-image:url(/expo/img/p09.jpg)}
+.b01{background-image:url(/expo/img/p01.jpg)}
+.b03{background-image:url(/expo/img/p03.jpg)}
+.b08{background-image:url(/expo/img/p08.jpg)}
+.b10{background-image:url(/expo/img/p10.jpg)}
+@keyframes flo{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:0 0}45%{transform:scaleY(1);transform-origin:0 0}55%{transform:scaleY(1);transform-origin:0 100%}100%{transform:scaleY(0);transform-origin:0 100%}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.vu .g,.vd .g{display:inline-block}
+.vu:hover .g,.vu:focus-visible .g{animation:nu .9s ease-in-out infinite}
+.vd:hover .g,.vd:focus-visible .g{animation:nd .9s ease-in-out infinite}
+@keyframes nu{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes nd{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.nx{cursor:pointer}
+[data-tx]{transition:opacity .8s ease var(--d,0s),transform 1s cubic-bezier(.22,1,.36,1) var(--d,0s),clip-path 1.1s cubic-bezier(.76,0,.24,1) var(--d,0s)}
+[data-tx="fly"]:not([data-on]){opacity:0;transform:translateY(90px)}
+[data-tx="float"]:not([data-on]){opacity:0;transform:translateY(26px)}
+[data-tx="zoom"]:not([data-on]){opacity:0;transform:scale(.7)}
+[data-tx="zoom"]{transform-origin:0 100%}
+[data-tx="wipe"]{clip-path:inset(-30% -5% -30% 0)}
+[data-tx="wipe"]:not([data-on]){clip-path:inset(-30% 100% -30% 0)}
+.hd{flex-wrap:nowrap}.hd .lg{white-space:nowrap}.oui{white-space:nowrap}
+@media (max-width:640px){.hd{gap:6px!important;padding-left:16px!important;padding-right:16px!important}.hd .lg{gap:6px!important}.hd .lg span:first-child{font-size:12px!important;letter-spacing:.08em!important}.hd .lg span:last-child{font-size:11px!important}.hd .hq{display:none!important}.oui{padding:0 4px!important;font-size:12px!important}.hd button{padding:0 8px!important;letter-spacing:.04em!important}}
+@keyframes reg{0%{text-shadow:-3px 0 0 #FFE600,3px 2px 0 #E4007F}100%{text-shadow:0 0 0 rgba(255,230,0,0),0 0 0 rgba(228,0,127,0)}}
+@media (min-width:860px){.in{padding:0 48px}.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}.sol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px}}
+@media (hover:none){#acur{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-tx]{opacity:1!important;transform:none!important;clip-path:none!important}}
+</style>
+<style>#dc{overflow-x:clip}</style>
 <!-- SEO:BEGIN (tools/seo_apply.py가 관리 — 직접 고치지 말고 seo/pages.json 수정) -->
 <link rel="canonical" href="https://www.jphic.co.kr/agency">
 <meta property="og:url" content="https://www.jphic.co.kr/agency">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.jphic.co.kr/agency#page", "url": "https://www.jphic.co.kr/agency", "name": "제이픽 JPHIC AGENCY — 필요할 때 쓰는 전담 디자인 파트너", "description": "디자이너 채용 대신 필요할 때 맡기는 제이픽 에이전시. 포스터 하나를 모든 플랫폼 크기로 리사이징하고, 시즌 프로모션과 브랜드 가이드까지 전담합니다.", "inLanguage": "ko", "isPartOf": {"@id": "https://www.jphic.co.kr/#website"}, "publisher": {"@id": "https://www.jphic.co.kr/#org"}}, {"@type": "Service", "@id": "https://www.jphic.co.kr/agency#service", "name": "전담 디자인 에이전시 (리사이징·브랜드 자산 관리)", "url": "https://www.jphic.co.kr/agency", "description": "디자이너 채용 대신 필요할 때 맡기는 제이픽 에이전시. 포스터 하나를 모든 플랫폼 크기로 리사이징하고, 시즌 프로모션과 브랜드 가이드까지 전담합니다.", "provider": {"@id": "https://www.jphic.co.kr/#org"}, "areaServed": "KR"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://www.jphic.co.kr/agency#page", "url": "https://www.jphic.co.kr/agency", "name": "제이픽 JPHIC AGENCY — 고민은 덜고, 브랜드는 쌓고", "description": "관리비는 가볍게, 브랜드 히스토리는 기억해 두고, 문구와 디자인 결정은 제이픽이 함께해요. 플랫폼 리사이징 · 시즌 프로모션 · 브랜드 가이드 전담 디자인.", "inLanguage": "ko", "isPartOf": {"@id": "https://www.jphic.co.kr/#website"}, "publisher": {"@id": "https://www.jphic.co.kr/#org"}}, {"@type": "Service", "@id": "https://www.jphic.co.kr/agency#service", "name": "전담 디자인 (플랫폼 리사이징·시즌 프로모션·브랜드 가이드)", "url": "https://www.jphic.co.kr/agency", "description": "관리비는 가볍게, 브랜드 히스토리는 기억해 두고, 문구와 디자인 결정은 제이픽이 함께해요. 플랫폼 리사이징 · 시즌 프로모션 · 브랜드 가이드 전담 디자인.", "provider": {"@id": "https://www.jphic.co.kr/#org"}, "areaServed": "KR"}]}</script>
 <!-- SEO:END -->
 </head>
 <body>
-<header class="top">
-  <a href="/" class="mark">JPHIC</a>
-  <span class="tag">Agency</span>
+<div id="dc">
+<div id="agTop" style="font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; color: #111111; background-color: #FFFFFF; word-break: keep-all">
+<div id="acur" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 36px; height: 36px; border: 1px solid #FFFFFF; border-radius: 50%; mix-blend-mode: difference; pointer-events: none; z-index: 95; transform: translate(-100px, -100px); transition: transform .14s ease-out"></div>
+
+<header class="gl" style="position: fixed; top: 0; left: 0; right: 0; z-index: 70; color: #FFFFFF">
+<div class="in hd" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
+<a class="lg" href="/" style="display: flex; align-items: baseline; gap: 10px; color: #FFFFFF; text-decoration: none"><span style="font-size: 15px; font-weight: 700; letter-spacing: 0.2em">JPHIC UNIVERSE</span><span style="font-size: 13px; color: #BDBDBD">| 제이픽유니버스</span></a>
+<div style="display: flex; align-items: center; gap: 10px">
+<a class="oui" href="/atelier/agency" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px">다른 UI로 보기</a>
+<a class="hq" href="#talk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background-color: #FFFFFF; color: #18224F; font-size: 14px; font-weight: 700; text-decoration: none">전담 상담</a>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.6); background-color: transparent; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .08em; cursor: pointer">MENU</button>
+</div>
+</div>
 </header>
 
-<main>
-  <section class="intro">
-    <p class="eyebrow">JPHIC AGENCY</p>
-    <h1>디자이너 채용 대신,<br>필요할 때 제이픽.</h1>
-    <p class="lead">포스터 하나를 모든 플랫폼 크기로,<br>시즌 프로모션과 <b class="hl">브랜드 가이드</b>까지 전담해요.</p>
-  </section>
-  <figure class="art-frame reveal"><div class="pic"><img src="/atelier/assets/box_donut.webp" alt="" decoding="async"><i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i></div></figure>
 
-  <section class="sec" aria-labelledby="pTitle">
-    <p class="room-no"><b>01</b> Problem <span>이런 고민이 있으셨죠</span></p>
-    <h2 id="pTitle">만들어 둔 디자인,<br><span class="hl">계속 쓰기가</span> 어려워요.</h2>
-    <div class="solve">
-      <div class="stage" data-first="0">
-        <div class="prism">
-          <div class="face"><span class="word" style="font-size:clamp(18px,5vw,24px);line-height:1.6;text-align:center">디자이너 채용<br><span style="color:#E4007F">+ 고정비</span></span><span class="x">✕</span><span class="chip" style="left:8px;bottom:8px">인건비</span></div>
-          <div class="face"><span class="tags" style="inset:16% 12%"><span>“우리 톤은요…”</span><span>“우리 톤은요…”</span><span>“우리 톤은요…”</span></span><span class="x">✕</span><span class="chip" style="left:8px;bottom:8px">매번 설명</span></div>
-          <div class="face"><span style="position:absolute;left:12%;top:10%;width:30%;height:54%;border:1px solid #1B1B1B"></span><span style="position:absolute;left:30%;top:24%;width:56%;height:32%;border:1px solid #1B1B1B"></span><span style="position:absolute;left:20%;top:44%;width:40%;height:40%;border:1px solid #1B1B1B"></span><span class="x">✕</span><span class="chip" style="left:8px;bottom:8px">사이즈 지옥</span></div>
-        </div>
-        <p class="stage-cap" data-idle="스크롤하면 하나씩 돌아가요">스크롤하면 하나씩 돌아가요</p>
-      </div>
-      <ol class="steps-s">
-        <li class="st" data-step="1"><span class="n">1-1</span><q class="t">디자이너를 뽑기엔 부담돼요.</q><p>매일 일이 있는 것도 아닌데 인건비와 고정비가 너무 커요.</p></li>
-        <li class="st" data-step="2"><span class="n">1-2</span><q class="t">외주 줄 때마다 처음부터 설명해요.</q><p>우리 브랜드 색·글꼴·톤을 매번 다시 알려주는 게 일이에요.</p></li>
-        <li class="st" data-step="3"><span class="n">1-3</span><q class="t">사이즈 맞추다 하루가 가요.</q><p>인스타 정방형, 스토리, 블로그 썸네일… 플랫폼마다 크기가 달라요.</p></li>
-      </ol>
-    </div>
-  </section>
 
-  <section class="sec" aria-labelledby="sTitle">
-    <p class="room-no"><b>02</b> Solution <span>제이픽은 이렇게 해결해요</span></p>
-    <h2 id="sTitle">한 번 만든 자산을<br><span class="hl">계속 쓰도록</span>.</h2>
-    <div class="solve">
-      <div class="stage " data-gap="0.3" style="--ar:1">
-        <div class="stack">
-          <div class="L ground" data-l="0"><img src="/atelier/assets/box_donut.webp" alt="" style="padding:16%"></div>
-          <div class="L sheet" data-l="1"><span style="position:absolute;left:8%;top:8%;width:34%;height:60%;border:1px solid #E4007F"></span><span class="chip" style="left:8%;top:70%">9:16</span><span style="position:absolute;right:6%;top:12%;width:46%;height:26%;border:1px solid #E4007F"></span><span class="chip" style="right:6%;top:40%">16:9</span><span style="position:absolute;right:10%;bottom:10%;width:30%;height:30%;border:1px solid #E4007F"></span><span class="chip" style="right:42%;bottom:10%">1:1</span></div>
-          <div class="L sheet" data-l="2"><span class="tags" style="inset:22% 18%"><span>SUMMER <b>SALE</b></span><span>WINTER <b>EVENT</b></span><span>NEW <b>OPEN</b></span></span></div>
-          <div class="L sheet" data-l="3" style="background:rgba(255,255,255,.9)"><span class="guide-aa">Aa<small>BRAND FONT · COLOR</small></span><span class="swatch"><i style="background:#F2C14E"></i><i style="background:#E4007F"></i><i style="background:#1B1B1B"></i><i style="background:#F5F4F0"></i></span></div>
-        </div>
-        <p class="stage-cap" data-idle="스크롤하면 한 겹씩 보여드려요">스크롤하면 한 겹씩 보여드려요</p>
-      </div>
-      <ol class="steps-s">
-        <li class="st" data-step="1"><span class="n">2-1</span><h3><span class="t">플랫폼 리사이징</span><em>Resize</em></h3><p>키비주얼 하나를 인스타·블로그·카카오·상세페이지 규격에 맞춰 깨짐 없이 다시 배치해요.</p></li>
-        <li class="st" data-step="2"><span class="n">2-2</span><h3><span class="t">프로모션 운영</span><em>Season</em></h3><p>시즌 이벤트 배너·상세페이지·SNS 이미지를 브랜드 톤에 맞춰 빠르게 만들어요.</p></li>
-        <li class="st" data-step="3"><span class="n">2-3</span><h3><span class="t">브랜드 가이드 정립</span><em>Guide</em></h3><p>로고 사용 규정·지정 글꼴·색상값을 정리해 어디에 써도 흔들리지 않게 해요.</p></li>
-      </ol>
-    </div>
-  </section>
+<section id="top" style="position:relative;height:860px;overflow:hidden;background-color:#0E0E0E;color:#FFFFFF;display:flex;align-items:flex-end;">
+<div class="stk" aria-hidden="true" style="position: absolute; right: calc(max(0px, (100% - 1240px) / 2) + 110px); top: 56%; width: 280px; height: 280px; margin-top: -100px; perspective: 1400px">
+<div style="position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(56deg + var(--ty, 0) * -22deg)) rotateZ(calc(-40deg + var(--tx, 0) * 34deg)); transition: transform .35s cubic-bezier(.22,.61,.36,1)">
+<div class="ly" style="--i: 0; position: absolute; left: 0; top: 0; width: 280px; height: 280px; border: 1px solid rgba(255,255,255,.18); background-color: #18224F; background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 30px 30px;box-sizing: border-box"><div style="position: absolute; inset: 0; animation: lyf 5s ease-in-out 0s infinite"></div><span style="position: absolute; right: -2px; bottom: -22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #8A8FA3">GRID</span></div>
+<div class="ly" style="--i: 1; position: absolute; left: 0; top: 0; width: 280px; height: 280px; border: 1px solid #1F3FE0; background-color: #1F3FE0; box-sizing: border-box"><div style="position: absolute; inset: 0; animation: lyf 5s ease-in-out -1s infinite"><span style="position: absolute; right: 26px; top: 26px; width: 110px; height: 110px; border-radius: 50%; background-color: #5C7BFF"></span></div><span style="position: absolute; right: -2px; bottom: -22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #8A8FA3">COLOR</span></div>
+<div class="ly" style="--i: 2; position: absolute; left: 0; top: 0; width: 280px; height: 280px; border: 1px solid rgba(255,255,255,.7); background-color: rgba(255,255,255,.04); box-sizing: border-box"><div style="position: absolute; inset: 0; animation: lyf 5s ease-in-out -2s infinite"><span style="position: absolute; left: 26px; bottom: 18px; font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: #FFFFFF">Aa</span></div><span style="position: absolute; right: -2px; bottom: -22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #8A8FA3">TYPE</span></div>
+<div class="ly" style="--i: 3; position: absolute; left: 0; top: 0; width: 280px; height: 280px; border: 1px solid #FFFFFF; background-color: rgba(255,255,255,.92); box-sizing: border-box"><div style="position: absolute; inset: 0; animation: lyf 5s ease-in-out -3s infinite"><span style="position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background-color: #18224F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 800">J</span></div><span style="position: absolute; right: -2px; bottom: -22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #8A8FA3">LOGO</span></div>
+<div class="ly" style="--i: 4; position: absolute; left: 0; top: 0; width: 280px; height: 280px; border: 1px solid #5C7BFF; background-color: transparent; box-sizing: border-box"><div style="position: absolute; inset: 0; animation: lyf 5s ease-in-out -4s infinite"><span style="position: absolute; left: 40px; top: 18px; width: 90px; height: 160px; border: 1px dashed #5C7BFF"></span><span style="position: absolute; left: 20px; bottom: 40px; width: 200px; height: 112px; border: 1px dashed #FFFFFF"></span></div><span style="position: absolute; right: -2px; bottom: -22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #8A8FA3">SIZE</span></div>
+</div>
+</div>
+<div class="in" style="position: relative; width: 100%; padding-top: 140px; padding-bottom: 120px">
+<p style="margin: 0; display: inline-block; padding: 4px 12px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em">JPHIC AGENCY</p>
+<h1 style="margin: 28px 0 0; font-size: clamp(52px, 9.4vw, 144px); line-height: 1.02; font-weight: 900; letter-spacing: -0.055em"><span class="ln"><span>고민은 덜고,</span></span><span class="ln"><span style="animation-delay: .12s">브랜드는 <span style="color: #5C7BFF">쌓고.</span></span></span></h1>
+<p style="margin: 32px 0 0; font-size: 17px; line-height: 1.75; font-weight: 400; color: #C9CCD6">관리비는 가볍게, 브랜드 히스토리는 기억해 두고,<br>문구와 디자인 결정은 제이픽이 함께해요.</p>
+</div>
+<div aria-hidden="true" style="position: absolute; right: 48px; bottom: 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; color: #8A8FA3">
+<span style="writing-mode: vertical-rl">SCROLL</span>
+<span style="display: block; width: 1px; height: 64px; background-color: rgba(255,255,255,.15); overflow: hidden"><span style="display: block; width: 1px; height: 100%; background-color: #FFFFFF; animation: drop 2.4s cubic-bezier(.65,0,.35,1) infinite"></span></span>
+</div>
+</section>
 
-  <section class="sec reveal" aria-labelledby="wTitle">
-    <p class="room-no" id="wTitle"><b>03</b> Works <span>작업 사례</span></p>
-    <div class="works" data-dir="/agency/works" data-count="6" data-ratio="4:5"></div>
-  </section>
+<section style="background-color: #15161B; color: #FFFFFF">
+<div class="in" style="padding-top: 112px; padding-bottom: 112px">
+<p data-tx="float" style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #5C7BFF">01 · PROBLEM</p>
+<h2 data-tx="fly" style="--d: 0.1s; margin: 12px 0 0; font-size: clamp(44px, 6.4vw, 96px); line-height: 1.06; font-weight: 800; letter-spacing: -0.05em">만들어 둔 디자인,<br>계속 쓰기가 어려워요.</h2>
+<div style="margin-top: 48px; border-top: 1px solid rgba(255,255,255,.18)">
+<div class="two" data-rv="p1" style="padding:32px 0;border-bottom:1px solid rgba(255,255,255,.18);opacity:0;transform:translateY(70px);transition:opacity .8s ease 0s,transform 1s cubic-bezier(.22,1,.36,1) 0s;">
+<div>
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #5C7BFF">1-1</p>
+<p style="margin: 8px 0 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3">디자이너를 뽑기엔 부담돼요.</p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; font-weight: 400; color: #9DA1B2">매일 일이 있는 것도 아닌데 인건비와 고정비가 너무 커요.</p>
+</div>
+<p style="margin: 0"><span style="position:relative;display:inline-block;font-size:clamp(40px,6vw,88px);font-weight:800;letter-spacing:-0.05em;line-height:1.05;color:#3D5BFF;transition:color .6s ease 0s;">고정비 · 인건비<span style="position:absolute;left:-4px;right:-4px;top:54%;height:5px;background-color:#3D5BFF;transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.76,0,.24,1) 0s;"></span></span></p>
+</div>
+<div class="two" data-rv="p2" style="padding:32px 0;border-bottom:1px solid rgba(255,255,255,.18);opacity:0;transform:translateY(70px);transition:opacity .8s ease 0s,transform 1s cubic-bezier(.22,1,.36,1) 0s;">
+<div>
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #5C7BFF">1-2</p>
+<p style="margin: 8px 0 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3">외주 줄 때마다 처음부터 설명해요.</p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; font-weight: 400; color: #9DA1B2">우리 브랜드 색 · 글꼴 · 톤을 매번 다시 알려주는 게 일이에요.</p>
+</div>
+<p style="margin: 0"><span style="position:relative;display:inline-block;font-size:clamp(40px,6vw,88px);font-weight:800;letter-spacing:-0.05em;line-height:1.05;color:#3D5BFF;transition:color .6s ease 0s;">“우리 톤은요…”<span style="position:absolute;left:-4px;right:-4px;top:54%;height:5px;background-color:#3D5BFF;transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.76,0,.24,1) 0s;"></span></span></p>
+</div>
+<div class="two" data-rv="p3" style="padding:32px 0;border-bottom:1px solid rgba(255,255,255,.18);opacity:0;transform:translateY(70px);transition:opacity .8s ease 0s,transform 1s cubic-bezier(.22,1,.36,1) 0s;">
+<div>
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #5C7BFF">1-3</p>
+<p style="margin: 8px 0 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3">사이즈 맞추다 하루가 가요.</p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.7; font-weight: 400; color: #9DA1B2">인스타 정방형, 스토리, 블로그 썸네일… 플랫폼마다 크기가 달라요.</p>
+</div>
+<p style="margin: 0"><span style="position:relative;display:inline-block;font-size:clamp(40px,6vw,88px);font-weight:800;letter-spacing:-0.05em;line-height:1.05;color:#3D5BFF;transition:color .6s ease 0s;">사이즈 지옥<span style="position:absolute;left:-4px;right:-4px;top:54%;height:5px;background-color:#3D5BFF;transform-origin:0 50%;transform:scaleX(0);transition:transform .9s cubic-bezier(.76,0,.24,1) 0s;"></span></span></p>
+</div>
+</div>
+</div>
+</section>
 
-  <section class="end reveal">
-    <p>만들고 싶은 걸<br>먼저 들려주세요.</p>
-    <div class="links"><a class="go" href="/#consult">제작상담 하기 →</a><a href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener">오픈채팅 상담 ↗</a></div>
-  </section>
-</main>
+<section style="background-color: #F3F5FB; color: #18224F">
+<div class="in" style="padding-top: 112px; padding-bottom: 112px">
+<p data-tx="float" style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #1F3FE0">02 · SOLUTION</p>
+<h2 data-tx="fly" style="--d: 0.1s; margin: 12px 0 0; font-size: clamp(44px, 6.4vw, 96px); line-height: 1.06; font-weight: 800; letter-spacing: -0.05em">한 번 만든 자산을<br>계속 쓰도록.</h2>
 
-<footer class="foot"><a href="/">JPHIC UNIVERSE</a> · jphic.co.kr</footer>
+<div class="sol" data-rv="r" style="margin-top:72px;">
+<div>
+<p data-tx="float" style="margin: 0; font-size: 15px; font-weight: 600; color: #1F3FE0">2-1 · 플랫폼 리사이징</p>
+<p data-tx="wipe" style="--d: 0.1s; margin: 8px 0 0; font-size: clamp(56px, 7.6vw, 116px); font-weight: 800; letter-spacing: -0.055em; line-height: 0.98">Resize</p>
+<p data-tx="float" style="--d: 0.35s; margin: 16px 0 0; max-width: 420px; font-size: 16px; line-height: 1.75; font-weight: 400; color: #5A6280">키비주얼 하나를 인스타 · 블로그 · 카카오 · 상세페이지 규격에 맞춰 깨짐 없이 다시 배치해요.</p>
+</div>
+<div style="height: 360px; background-color: #E3E8F7; perspective: 900px; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div style="position: relative; width: 420px; height: 240px; transform-style: preserve-3d; transform: scale(.86) rotateX(calc(20deg + var(--ty, 0) * -8deg)) rotateY(calc(-20deg + var(--tx, 0) * 12deg)); transition: transform .6s cubic-bezier(.22,.61,.36,1)">
+<div style="position:absolute;left:10px;top:30px;width:110px;height:196px;transform:translateZ(0px);opacity:0;transition:transform 1.2s cubic-bezier(.65,0,.35,1) 0.1s,opacity .6s ease 0.1s;"><div style="width: 100%; height: 100%; border: 1.5px solid #18224F; background-color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; animation: flo 5s ease-in-out infinite">9:16</div></div>
+<div style="position:absolute;left:100px;top:80px;width:260px;height:146px;transform:translateZ(0px);opacity:0;transition:transform 1.2s cubic-bezier(.65,0,.35,1) 0.25s,opacity .6s ease 0.25s;"><div style="width: 100%; height: 100%; border: 1.5px solid #1F3FE0; background-color: #1F3FE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; animation: flo 5s ease-in-out -1.6s infinite">16:9</div></div>
+<div style="position:absolute;left:290px;top:50px;width:120px;height:120px;transform:translateZ(0px);opacity:0;transition:transform 1.2s cubic-bezier(.65,0,.35,1) 0.4s,opacity .6s ease 0.4s;"><div style="width: 100%; height: 100%; border: 1.5px solid #18224F; background-color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; animation: flo 5s ease-in-out -3.2s infinite">1:1</div></div>
+</div>
+</div>
+</div>
 
-<div class="lightbox" id="lightbox" hidden><img alt=""><button type="button" aria-label="닫기">×</button></div>
-<script src="/atelier/service.js"></script>
-<script src="/atelier/site.js"></script>
+<div class="sol" data-rv="s" style="margin-top:96px;">
+<div>
+<p data-tx="float" style="margin: 0; font-size: 15px; font-weight: 600; color: #1F3FE0">2-2 · 프로모션 운영</p>
+<p data-tx="wipe" style="--d: 0.1s; margin: 8px 0 0; font-size: clamp(56px, 7.6vw, 116px); font-weight: 800; letter-spacing: -0.055em; line-height: 0.98">Season</p>
+<p data-tx="float" style="--d: 0.35s; margin: 16px 0 0; max-width: 420px; font-size: 16px; line-height: 1.75; font-weight: 400; color: #5A6280">시즌 이벤트 배너 · 상세페이지 · SNS 이미지를 브랜드 톤에 맞춰 빠르게 만들어요.</p>
+</div>
+<div style="position: relative; height: 320px; background-color: #1F3FE0; perspective: 800px; overflow: hidden">
+<div style="position:absolute;inset:0;display:flex;align-items:center;padding:0 40px;backface-visibility:hidden;transform-origin:50% 50% -60px;transform:rotateX(0deg);opacity:1;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .6s ease;"><span style="font-size: clamp(34px, 4.2vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #FFFFFF">SUMMER SALE</span></div>
+<div style="position:absolute;inset:0;display:flex;align-items:center;padding:0 40px;backface-visibility:hidden;transform-origin:50% 50% -60px;transform:rotateX(-90deg);opacity:0;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .6s ease;"><span style="font-size: clamp(34px, 4.2vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #FFFFFF">WINTER EVENT</span></div>
+<div style="position:absolute;inset:0;display:flex;align-items:center;padding:0 40px;backface-visibility:hidden;transform-origin:50% 50% -60px;transform:rotateX(90deg);opacity:0;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .6s ease;"><span style="font-size: clamp(34px, 4.2vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #FFFFFF">NEW OPEN</span></div>
+<div style="position: absolute; left: 40px; bottom: 28px; display: flex; gap: 6px"><span style="display:block;width:24px;height:4px;background-color:#FFFFFF;transition:width .5s ease;"></span><span style="display:block;width:8px;height:4px;background-color:rgba(255,255,255,.35);transition:width .5s ease;"></span><span style="display:block;width:8px;height:4px;background-color:rgba(255,255,255,.35);transition:width .5s ease;"></span></div>
+</div>
+</div>
+
+<div class="sol" data-rv="g" style="margin-top:96px;">
+<div>
+<p data-tx="float" style="margin: 0; font-size: 15px; font-weight: 600; color: #1F3FE0">2-3 · 브랜드 가이드 정립</p>
+<p data-tx="wipe" style="--d: 0.1s; margin: 8px 0 0; font-size: clamp(56px, 7.6vw, 116px); font-weight: 800; letter-spacing: -0.055em; line-height: 0.98">Guide</p>
+<p data-tx="float" style="--d: 0.35s; margin: 16px 0 0; max-width: 420px; font-size: 16px; line-height: 1.75; font-weight: 400; color: #5A6280">로고 사용 규정 · 지정 글꼴 · 색상값을 정리해 어디에 써도 흔들리지 않게 해요.</p>
+</div>
+<div style="position: relative; height: 320px; background-color: #E3E8F7; perspective: 1000px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; box-sizing: border-box; overflow: hidden">
+<p style="margin: 0; font-size: clamp(88px, 10vw, 148px); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #18224F; transform: rotateY(calc(var(--tx, 0) * 10deg)); transition: transform .6s ease">Aa</p>
+<div style="position: relative; width: 220px; height: 200px; transform-style: preserve-3d; transform: rotateX(calc(var(--ty, 0) * -8deg)) rotateY(calc(-14deg + var(--tx, 0) * 10deg)); transition: transform .6s ease">
+<div style="position:absolute;left:0;top:0;width:170px;height:64px;display:flex;align-items:center;gap:12px;padding:0 14px;box-sizing:border-box;background-color:#FFFFFF;border:1px solid #D5DBEE;transform:translate3d(30px,56px,0px) rotateZ(0deg);transition:transform 1.1s cubic-bezier(.65,0,.35,1);"><span style="width:36px;height:36px;flex:none;background-color:#18224F;border:1px solid #D5DBEE;box-sizing:border-box;"></span><span style="font-size: 13px; font-weight: 500; color: #18224F">#18224F</span></div>
+<div style="position:absolute;left:0;top:0;width:170px;height:64px;display:flex;align-items:center;gap:12px;padding:0 14px;box-sizing:border-box;background-color:#FFFFFF;border:1px solid #D5DBEE;transform:translate3d(30px,56px,0px) rotateZ(0deg);transition:transform 1.1s cubic-bezier(.65,0,.35,1);"><span style="width:36px;height:36px;flex:none;background-color:#1F3FE0;border:1px solid #D5DBEE;box-sizing:border-box;"></span><span style="font-size: 13px; font-weight: 500; color: #18224F">#1F3FE0</span></div>
+<div style="position:absolute;left:0;top:0;width:170px;height:64px;display:flex;align-items:center;gap:12px;padding:0 14px;box-sizing:border-box;background-color:#FFFFFF;border:1px solid #D5DBEE;transform:translate3d(30px,56px,0px) rotateZ(0deg);transition:transform 1.1s cubic-bezier(.65,0,.35,1);"><span style="width:36px;height:36px;flex:none;background-color:#FFFFFF;border:1px solid #D5DBEE;box-sizing:border-box;"></span><span style="font-size: 13px; font-weight: 500; color: #18224F">#FFFFFF</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="works" style="position: relative; height: 760px; overflow: hidden; background-color: #0E0E0E; color: #FFFFFF">
+
+<div style="position:absolute;inset:0;overflow:hidden;z-index:2;clip-path:inset(0% 0% 0% 0%);transition:clip-path 1.4s cubic-bezier(.76,0,.24,1);"><div class="bgi b04" style="position:absolute;inset:0;transform:scale(1.08);transition:transform 7s linear;"></div><div style="position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,.65) 100%)"></div></div>
+
+<div style="position:absolute;inset:0;overflow:hidden;z-index:0;clip-path:inset(0% 0% 0% 100%);transition:none;"><div class="bgi b09" style="position:absolute;inset:0;transform:scale(1);transition:none;"></div><div style="position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,.65) 100%)"></div></div>
+
+<div style="position:absolute;inset:0;overflow:hidden;z-index:0;clip-path:inset(0% 0% 0% 100%);transition:none;"><div class="bgi b01" style="position:absolute;inset:0;transform:scale(1);transition:none;"></div><div style="position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,.65) 100%)"></div></div>
+
+<div style="position:absolute;inset:0;overflow:hidden;z-index:0;clip-path:inset(0% 0% 0% 100%);transition:none;"><div class="bgi b03" style="position:absolute;inset:0;transform:scale(1);transition:none;"></div><div style="position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,.65) 100%)"></div></div>
+
+<div style="position:absolute;inset:0;overflow:hidden;z-index:0;clip-path:inset(0% 0% 0% 100%);transition:none;"><div class="bgi b08" style="position:absolute;inset:0;transform:scale(1);transition:none;"></div><div style="position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,.65) 100%)"></div></div>
+
+<div style="position:absolute;inset:0;overflow:hidden;z-index:1;clip-path:inset(0% 0% 0% 0%);transition:none;"><div class="bgi b10" style="position:absolute;inset:0;transform:scale(1.08);transition:none;"></div><div style="position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,.65) 100%)"></div></div>
+
+<div class="in" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding-bottom: 48px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<div>
+<p data-tx="float" style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #5C7BFF">03 · WORKS</p>
+<p data-tx="wipe" style="--d: 0.1s; margin: 8px 0 0; font-size: clamp(64px, 10vw, 156px); font-weight: 800; letter-spacing: -0.06em; line-height: 0.95">작업 사례</p>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<span style="display: block; width: 36px; height: 2px; background-color: rgba(255,255,255,.25); overflow: hidden"><span style="display:block;width:100%;height:100%;background-color:#FFFFFF;transform-origin:0 50%;animation:bar 4.5s linear forwards;"></span></span><span style="display: block; width: 36px; height: 2px; background-color: rgba(255,255,255,.25); overflow: hidden"><span style="display:block;width:100%;height:100%;background-color:#FFFFFF;transform-origin:0 50%;transform:scaleX(0);"></span></span><span style="display: block; width: 36px; height: 2px; background-color: rgba(255,255,255,.25); overflow: hidden"><span style="display:block;width:100%;height:100%;background-color:#FFFFFF;transform-origin:0 50%;transform:scaleX(0);"></span></span><span style="display: block; width: 36px; height: 2px; background-color: rgba(255,255,255,.25); overflow: hidden"><span style="display:block;width:100%;height:100%;background-color:#FFFFFF;transform-origin:0 50%;transform:scaleX(0);"></span></span><span style="display: block; width: 36px; height: 2px; background-color: rgba(255,255,255,.25); overflow: hidden"><span style="display:block;width:100%;height:100%;background-color:#FFFFFF;transform-origin:0 50%;transform:scaleX(0);"></span></span><span style="display: block; width: 36px; height: 2px; background-color: rgba(255,255,255,.25); overflow: hidden"><span style="display:block;width:100%;height:100%;background-color:#FFFFFF;transform-origin:0 50%;transform:scaleX(0);"></span></span>
+<span style="margin-left: 8px; font-size: 13px; font-weight: 600">01 / 06</span>
+</div>
+</div>
+</section>
+
+<section id="talk" style="background-color: #EEF1FA; color: #18224F">
+<div class="in" style="padding-top: 120px; padding-bottom: 120px">
+<p data-tx="float" style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #1F3FE0">04 · TALK</p>
+<h2 data-tx="fly" style="--d: 0.1s; margin: 10px 0 0; font-size: clamp(56px, 9.4vw, 144px); line-height: 1; font-weight: 800; letter-spacing: -0.055em">만들고 싶은 걸<br>먼저 들려주세요.</h2>
+<div class="two" style="margin-top: 64px; align-items: start">
+<div>
+<p data-tx="float" style="--d: 0.3s; margin: 0; max-width: 420px; font-size: 17px; line-height: 1.75; font-weight: 400; color: #5A6280">로그인 없이 바로 의뢰할 수 있어요. 창이 닫혀도 연락드릴 수 있게 이름과 연락처만 먼저 알려주세요.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px">
+<a href="https://open.kakao.com/o/sLyIquni" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background-color: #18224F; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">오픈채팅으로 상담하기 ↗</a>
+<a href="#form" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 24px; border: 1px solid #18224F; color: #18224F; font-size: 16px; font-weight: 500; text-decoration: none">의뢰서 작성하기 ↓</a>
+</div>
+</div>
+<div id="form" style="background-color: #FFFFFF; border: 1px solid #D5DBEE; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-height: 520px; box-sizing: border-box; scroll-margin-top: 96px">
+<div style="align-self:flex-start;max-width:85%;padding:12px 16px;background-color:#EEF1FA;color:#18224F;font-size:15px;line-height:1.6;border-radius:4px 16px 16px 16px;">어떤 디자인을 맡기고 싶으세요? 로그인 없이 바로 의뢰할 수 있어요.</div><div style="align-self:flex-start;max-width:85%;padding:12px 16px;background-color:#EEF1FA;color:#18224F;font-size:15px;line-height:1.6;border-radius:4px 16px 16px 16px;">창이 닫혀도 연락드릴 수 있게, 이름(닉네임)과 연락처만 먼저 알려주세요.</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">이름 또는 닉네임<input id="an" type="text" placeholder="홍길동" style="height: 44px; padding: 0 12px; border: 1px solid #C3C9DC; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">연락처<input id="ac" type="text" placeholder="휴대폰 번호 또는 이메일" style="height: 44px; padding: 0 12px; border: 1px solid #C3C9DC; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">회사 · 브랜드명 (선택)<input id="ao" type="text" placeholder="회사 · 브랜드명" style="height: 44px; padding: 0 12px; border: 1px solid #C3C9DC; font: inherit; font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px; min-height: 44px"><input id="ag" type="checkbox" style="width: 18px; height: 18px">개인정보 수집 · 이용에 동의해요 (필수)</label>
+
+<div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap">
+<button type="button" class="pill" style="background-color: #1F3FE0">상담 시작할게요</button>
+<button type="button" style="min-height: 44px; padding: 0; border: 0; background-color: transparent; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; color: #5A6280; cursor: pointer">연락처 없이 둘러보기</button>
+</div>
+</div>
+
+
+
+
+
+</div>
+</div>
+</div>
+</section>
+
+<div class="nx" role="link" tabindex="0" data-rv="n" aria-label="다음 페이지: 행사 키비주얼 제작 상담" style="min-height:780px;padding:56px 0 64px;background-color:#0E0E0E;box-sizing:border-box;">
+<span class="wp" aria-hidden="true"></span>
+<span class="in" style="position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em">
+<span>NEXT</span><span class="lb2" style="color: #8A8FA3; letter-spacing: 0.08em">행사 키비주얼 · 원 키비 확장</span>
+</span>
+<span class="in" style="position: relative; z-index: 1; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px">
+<span style="display: flex; flex-direction: column; font-size: clamp(64px, 11.4vw, 184px); font-weight: 800; letter-spacing: -0.055em; line-height: 1.08">
+<span style="display: flex; gap: 0.26em; white-space: nowrap"><span style="display: block; overflow: hidden; height: 1.08em"><span style="display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.65,0,.35,1) 0s;"><span class="rr" style="transition-delay: 0.00s">행사</span></span></span><span style="display: block; overflow: hidden; height: 1.08em"><span style="display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.65,0,.35,1) 0s;"><span class="rr" style="transition-delay: 0.07s">키비주얼</span></span></span></span>
+<span style="display: flex; gap: 0.26em; white-space: nowrap"><span style="display: block; overflow: hidden; height: 1.08em"><span style="display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.65,0,.35,1) 0s;"><span class="rr" style="transition-delay: 0.14s">제작</span></span></span><span style="display: block; overflow: hidden; height: 1.08em"><span style="display:block;transform:translateY(110%);transition:transform 1s cubic-bezier(.65,0,.35,1) 0s;"><span class="rr" style="transition-delay: 0.21s">상담</span></span></span></span>
+</span>
+<span aria-hidden="true" style="flex: none; width: clamp(96px, 15vw, 232px); height: clamp(96px, 15vw, 232px); margin-bottom: 0.14em"><svg class="arw" viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="#FFFFFF" stroke-width="3"><path d="M14 86 L86 14"></path><path d="M34 14 H86 V66"></path></svg></span>
+</span>
+</div>
+<a id="goNext" href="/" tabindex="-1" aria-hidden="true" style="display: none">행사 키비주얼 제작 상담</a>
+<div aria-hidden="true" style="position:fixed;inset:0;z-index:200;background-color:#1F3FE0;pointer-events:none;transform:translateY(100%);transition:none;"><div class="in" style="height: 100%; display: flex; align-items: flex-end; padding-bottom: 56px"><span style="font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: #FFFFFF">JPHIC UNIVERSE</span></div></div>
+</div>
+</div>
+<script src="/expo/dclite.js"></script>
+<script>var TREE=["\n", {"t": "div", "a": [["id", "agTop"], ["style", "font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; color: #111111; background-color: #FFFFFF; word-break: keep-all"]], "c": ["\n", {"t": "div", "a": [["id", "acur"], ["aria-hidden", "true"], ["style", "position: fixed; left: 0; top: 0; width: 36px; height: 36px; border: 1px solid #FFFFFF; border-radius: 50%; mix-blend-mode: difference; pointer-events: none; z-index: 95; transform: translate(-100px, -100px); transition: transform .14s ease-out"]], "c": []}, "\n\n", {"t": "header", "a": [["class", "gl"], ["style", "position: fixed; top: 0; left: 0; right: 0; z-index: 70; color: #FFFFFF"]], "c": ["\n", {"t": "div", "a": [["class", "in hd"], ["style", "display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px"]], "c": ["\n", {"t": "a", "a": [["class", "lg"], ["href", "/"], ["style", "display: flex; align-items: baseline; gap: 10px; color: #FFFFFF; text-decoration: none"]], "c": [{"t": "span", "a": [["style", "font-size: 15px; font-weight: 700; letter-spacing: 0.2em"]], "c": ["JPHIC UNIVERSE"]}, {"t": "span", "a": [["style", "font-size: 13px; color: #BDBDBD"]], "c": ["| 제이픽유니버스"]}]}, "\n", {"t": "div", "a": [["style", "display: flex; align-items: center; gap: 10px"]], "c": ["\n", {"t": "a", "a": [["class", "oui"], ["href", "/atelier/agency"], ["style", "display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px"]], "c": ["다른 UI로 보기"]}, "\n", {"t": "a", "a": [["class", "hq"], ["href", "#talk"], ["style", "display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background-color: #FFFFFF; color: #18224F; font-size: 14px; font-weight: 700; text-decoration: none"]], "c": ["전담 상담"]}, "\n", {"t": "button", "a": [["type", "button"], ["onclick", "{{openMenu}}"], ["style", "min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.6); background-color: transparent; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .08em; cursor: pointer"]], "c": ["MENU"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "sc-if", "a": [["value", "{{menu}}"], ["hint-placeholder-val", "{{ false }}"]], "c": ["\n", {"t": "div", "a": [["role", "dialog"], ["aria-label", "전체 메뉴"], ["style", "position: fixed; inset: 0; z-index: 90; background-color: #1F3FE0; overflow: auto"]], "c": ["\n", {"t": "div", "a": [["class", "in"], ["style", "display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px"]], "c": ["\n", {"t": "span", "a": [["style", "font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: #0E0E0E"]], "c": ["JPHIC UNIVERSE"]}, "\n", {"t": "span", "a": [["style", "padding: 4px 14px; border: 1px solid #0E0E0E; border-radius: 999px; font-size: 13px; font-weight: 700; color: #0E0E0E"]], "c": ["어디로 갈까요?"]}, "\n", {"t": "button", "a": [["type", "button"], ["onclick", "{{closeMenu}}"], ["style", "min-height: 44px; padding: 0; border: 0; background-color: transparent; color: #0E0E0E; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer"]], "c": ["✕ 닫기"]}, "\n"]}, "\n", {"t": "nav", "a": [["class", "in"], ["aria-label", "전체 메뉴 목록"], ["style", "padding-bottom: 40px"]], "c": ["\n", {"t": "a", "a": [["class", "mi"], ["href", "/"]], "c": ["행사 키비주얼"]}, "\n", {"t": "a", "a": [["class", "mi"], ["href", "#top"], ["onclick", "{{closeMenu}}"]], "c": ["디자인 전담"]}, "\n", {"t": "a", "a": [["class", "mi"], ["href", "#works"], ["onclick", "{{closeMenu}}"]], "c": ["작업 사례"]}, "\n", {"t": "a", "a": [["class", "mi"], ["href", "#talk"], ["onclick", "{{closeMenu}}"]], "c": ["상담"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["id", "top"], ["style", "{{heroS}}"]], "c": ["\n", {"t": "div", "a": [["class", "stk"], ["aria-hidden", "true"], ["style", "position: absolute; right: calc(max(0px, (100% - 1240px) / 2) + 110px); top: 56%; width: 280px; height: 280px; margin-top: -100px; perspective: 1400px"]], "c": ["\n", {"t": "div", "a": [["style", "position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(calc(56deg + var(--ty, 0) * -22deg)) rotateZ(calc(-40deg + var(--tx, 0) * 34deg)); transition: transform .35s cubic-bezier(.22,.61,.36,1)"]], "c": ["\n", {"t": "div", "a": [["class", "ly"], ["style", "--i: 0; position: absolute; left: 0; top: 0; width: 280px; height: 280px; border: 1px solid rgba(255,255,255,.18); background-color: #18224F; background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 30px 30px;box-sizing: border-box"]], "c": [{"t": "div", "a": [["style", "position: absolute; inset: 0; animation: lyf 5s ease-in-out 0s infinite"]], "c": []}, {"t": "span", "a": [["style", "position: absolute; right: -2px; bottom: -22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #8A8FA3"]], "c": ["GRID"]}]}, "\n", {"t": "div", "a": [["class", "ly"], ["style", "--i: 1; position: absolute; left: 0; top: 0; width: 280px; height: 280px; border: 1px solid #1F3FE0; background-color: #1F3FE0; box-sizing: border-box"]], "c": [{"t": "div", "a": [["style", "position: absolute; inset: 0; animation: lyf 5s ease-in-out -1s infinite"]], "c": [{"t": "span", "a": [["style", "position: absolute; right: 26px; top: 26px; width: 110px; height: 110px; border-radius: 50%; background-color: #5C7BFF"]], "c": []}]}, {"t": "span", "a": [["style", "position: absolute; right: -2px; bottom: -22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #8A8FA3"]], "c": ["COLOR"]}]}, "\n", {"t": "div", "a": [["class", "ly"], ["style", "--i: 2; position: absolute; left: 0; top: 0; width: 280px; height: 280px; border: 1px solid rgba(255,255,255,.7); background-color: rgba(255,255,255,.04); box-sizing: border-box"]], "c": [{"t": "div", "a": [["style", "position: absolute; inset: 0; animation: lyf 5s ease-in-out -2s infinite"]], "c": [{"t": "span", "a": [["style", "position: absolute; left: 26px; bottom: 18px; font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: #FFFFFF"]], "c": ["Aa"]}]}, {"t": "span", "a": [["style", "position: absolute; right: -2px; bottom: -22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #8A8FA3"]], "c": ["TYPE"]}]}, "\n", {"t": "div", "a": [["class", "ly"], ["style", "--i: 3; position: absolute; left: 0; top: 0; width: 280px; height: 280px; border: 1px solid #FFFFFF; background-color: rgba(255,255,255,.92); box-sizing: border-box"]], "c": [{"t": "div", "a": [["style", "position: absolute; inset: 0; animation: lyf 5s ease-in-out -3s infinite"]], "c": [{"t": "span", "a": [["style", "position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background-color: #18224F; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 800"]], "c": ["J"]}]}, {"t": "span", "a": [["style", "position: absolute; right: -2px; bottom: -22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #8A8FA3"]], "c": ["LOGO"]}]}, "\n", {"t": "div", "a": [["class", "ly"], ["style", "--i: 4; position: absolute; left: 0; top: 0; width: 280px; height: 280px; border: 1px solid #5C7BFF; background-color: transparent; box-sizing: border-box"]], "c": [{"t": "div", "a": [["style", "position: absolute; inset: 0; animation: lyf 5s ease-in-out -4s infinite"]], "c": [{"t": "span", "a": [["style", "position: absolute; left: 40px; top: 18px; width: 90px; height: 160px; border: 1px dashed #5C7BFF"]], "c": []}, {"t": "span", "a": [["style", "position: absolute; left: 20px; bottom: 40px; width: 200px; height: 112px; border: 1px dashed #FFFFFF"]], "c": []}]}, {"t": "span", "a": [["style", "position: absolute; right: -2px; bottom: -22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #8A8FA3"]], "c": ["SIZE"]}]}, "\n"]}, "\n"]}, "\n", {"t": "div", "a": [["class", "in"], ["style", "position: relative; width: 100%; padding-top: 140px; padding-bottom: 120px"]], "c": ["\n", {"t": "p", "a": [["style", "margin: 0; display: inline-block; padding: 4px 12px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em"]], "c": ["JPHIC AGENCY"]}, "\n", {"t": "h1", "a": [["style", "margin: 28px 0 0; font-size: clamp(52px, 9.4vw, 144px); line-height: 1.02; font-weight: 900; letter-spacing: -0.055em"]], "c": [{"t": "span", "a": [["class", "ln"]], "c": [{"t": "span", "a": [], "c": ["고민은 덜고,"]}]}, {"t": "span", "a": [["class", "ln"]], "c": [{"t": "span", "a": [["style", "animation-delay: .12s"]], "c": ["브랜드는 ", {"t": "span", "a": [["style", "color: #5C7BFF"]], "c": ["쌓고."]}]}]}]}, "\n", {"t": "p", "a": [["style", "margin: 32px 0 0; font-size: 17px; line-height: 1.75; font-weight: 400; color: #C9CCD6"]], "c": ["관리비는 가볍게, 브랜드 히스토리는 기억해 두고,", {"t": "br", "a": [], "c": []}, "문구와 디자인 결정은 제이픽이 함께해요."]}, "\n"]}, "\n", {"t": "div", "a": [["aria-hidden", "true"], ["style", "position: absolute; right: 48px; bottom: 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; color: #8A8FA3"]], "c": ["\n", {"t": "span", "a": [["style", "writing-mode: vertical-rl"]], "c": ["SCROLL"]}, "\n", {"t": "span", "a": [["style", "display: block; width: 1px; height: 64px; background-color: rgba(255,255,255,.15); overflow: hidden"]], "c": [{"t": "span", "a": [["style", "display: block; width: 1px; height: 100%; background-color: #FFFFFF; animation: drop 2.4s cubic-bezier(.65,0,.35,1) infinite"]], "c": []}]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["style", "background-color: #15161B; color: #FFFFFF"]], "c": ["\n", {"t": "div", "a": [["class", "in"], ["style", "padding-top: 112px; padding-bottom: 112px"]], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #5C7BFF"]], "c": ["01 · PROBLEM"]}, "\n", {"t": "h2", "a": [["data-tx", "fly"], ["style", "--d: 0.1s; margin: 12px 0 0; font-size: clamp(44px, 6.4vw, 96px); line-height: 1.06; font-weight: 800; letter-spacing: -0.05em"]], "c": ["만들어 둔 디자인,", {"t": "br", "a": [], "c": []}, "계속 쓰기가 어려워요."]}, "\n", {"t": "div", "a": [["style", "margin-top: 48px; border-top: 1px solid rgba(255,255,255,.18)"]], "c": ["\n", {"t": "div", "a": [["class", "two"], ["data-rv", "p1"], ["style", "{{p1.rowS}}"]], "c": ["\n", {"t": "div", "a": [], "c": ["\n", {"t": "p", "a": [["style", "margin: 0; font-size: 14px; font-weight: 600; color: #5C7BFF"]], "c": ["1-1"]}, "\n", {"t": "p", "a": [["style", "margin: 8px 0 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3"]], "c": ["디자이너를 뽑기엔 부담돼요."]}, "\n", {"t": "p", "a": [["style", "margin: 10px 0 0; font-size: 16px; line-height: 1.7; font-weight: 400; color: #9DA1B2"]], "c": ["매일 일이 있는 것도 아닌데 인건비와 고정비가 너무 커요."]}, "\n"]}, "\n", {"t": "p", "a": [["style", "margin: 0"]], "c": [{"t": "span", "a": [["style", "{{p1.markS}}"]], "c": ["고정비 · 인건비", {"t": "span", "a": [["style", "{{p1.line}}"]], "c": []}]}]}, "\n"]}, "\n", {"t": "div", "a": [["class", "two"], ["data-rv", "p2"], ["style", "{{p2.rowS}}"]], "c": ["\n", {"t": "div", "a": [], "c": ["\n", {"t": "p", "a": [["style", "margin: 0; font-size: 14px; font-weight: 600; color: #5C7BFF"]], "c": ["1-2"]}, "\n", {"t": "p", "a": [["style", "margin: 8px 0 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3"]], "c": ["외주 줄 때마다 처음부터 설명해요."]}, "\n", {"t": "p", "a": [["style", "margin: 10px 0 0; font-size: 16px; line-height: 1.7; font-weight: 400; color: #9DA1B2"]], "c": ["우리 브랜드 색 · 글꼴 · 톤을 매번 다시 알려주는 게 일이에요."]}, "\n"]}, "\n", {"t": "p", "a": [["style", "margin: 0"]], "c": [{"t": "span", "a": [["style", "{{p2.markS}}"]], "c": ["“우리 톤은요…”", {"t": "span", "a": [["style", "{{p2.line}}"]], "c": []}]}]}, "\n"]}, "\n", {"t": "div", "a": [["class", "two"], ["data-rv", "p3"], ["style", "{{p3.rowS}}"]], "c": ["\n", {"t": "div", "a": [], "c": ["\n", {"t": "p", "a": [["style", "margin: 0; font-size: 14px; font-weight: 600; color: #5C7BFF"]], "c": ["1-3"]}, "\n", {"t": "p", "a": [["style", "margin: 8px 0 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3"]], "c": ["사이즈 맞추다 하루가 가요."]}, "\n", {"t": "p", "a": [["style", "margin: 10px 0 0; font-size: 16px; line-height: 1.7; font-weight: 400; color: #9DA1B2"]], "c": ["인스타 정방형, 스토리, 블로그 썸네일… 플랫폼마다 크기가 달라요."]}, "\n"]}, "\n", {"t": "p", "a": [["style", "margin: 0"]], "c": [{"t": "span", "a": [["style", "{{p3.markS}}"]], "c": ["사이즈 지옥", {"t": "span", "a": [["style", "{{p3.line}}"]], "c": []}]}]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["style", "background-color: #F3F5FB; color: #18224F"]], "c": ["\n", {"t": "div", "a": [["class", "in"], ["style", "padding-top: 112px; padding-bottom: 112px"]], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #1F3FE0"]], "c": ["02 · SOLUTION"]}, "\n", {"t": "h2", "a": [["data-tx", "fly"], ["style", "--d: 0.1s; margin: 12px 0 0; font-size: clamp(44px, 6.4vw, 96px); line-height: 1.06; font-weight: 800; letter-spacing: -0.05em"]], "c": ["한 번 만든 자산을", {"t": "br", "a": [], "c": []}, "계속 쓰도록."]}, "\n\n", {"t": "div", "a": [["class", "sol"], ["data-rv", "r"], ["style", "{{rS}}"]], "c": ["\n", {"t": "div", "a": [], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 15px; font-weight: 600; color: #1F3FE0"]], "c": ["2-1 · 플랫폼 리사이징"]}, "\n", {"t": "p", "a": [["data-tx", "wipe"], ["style", "--d: 0.1s; margin: 8px 0 0; font-size: clamp(56px, 7.6vw, 116px); font-weight: 800; letter-spacing: -0.055em; line-height: 0.98"]], "c": ["Resize"]}, "\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.35s; margin: 16px 0 0; max-width: 420px; font-size: 16px; line-height: 1.75; font-weight: 400; color: #5A6280"]], "c": ["키비주얼 하나를 인스타 · 블로그 · 카카오 · 상세페이지 규격에 맞춰 깨짐 없이 다시 배치해요."]}, "\n"]}, "\n", {"t": "div", "a": [["style", "height: 360px; background-color: #E3E8F7; perspective: 900px; display: flex; align-items: center; justify-content: center; overflow: hidden"]], "c": ["\n", {"t": "div", "a": [["style", "position: relative; width: 420px; height: 240px; transform-style: preserve-3d; transform: scale(.86) rotateX(calc(20deg + var(--ty, 0) * -8deg)) rotateY(calc(-20deg + var(--tx, 0) * 12deg)); transition: transform .6s cubic-bezier(.22,.61,.36,1)"]], "c": ["\n", {"t": "div", "a": [["style", "{{rz1}}"]], "c": [{"t": "div", "a": [["style", "width: 100%; height: 100%; border: 1.5px solid #18224F; background-color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; animation: flo 5s ease-in-out infinite"]], "c": ["9:16"]}]}, "\n", {"t": "div", "a": [["style", "{{rz2}}"]], "c": [{"t": "div", "a": [["style", "width: 100%; height: 100%; border: 1.5px solid #1F3FE0; background-color: #1F3FE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; animation: flo 5s ease-in-out -1.6s infinite"]], "c": ["16:9"]}]}, "\n", {"t": "div", "a": [["style", "{{rz3}}"]], "c": [{"t": "div", "a": [["style", "width: 100%; height: 100%; border: 1.5px solid #18224F; background-color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; animation: flo 5s ease-in-out -3.2s infinite"]], "c": ["1:1"]}]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "div", "a": [["class", "sol"], ["data-rv", "s"], ["style", "{{sS}}"]], "c": ["\n", {"t": "div", "a": [], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 15px; font-weight: 600; color: #1F3FE0"]], "c": ["2-2 · 프로모션 운영"]}, "\n", {"t": "p", "a": [["data-tx", "wipe"], ["style", "--d: 0.1s; margin: 8px 0 0; font-size: clamp(56px, 7.6vw, 116px); font-weight: 800; letter-spacing: -0.055em; line-height: 0.98"]], "c": ["Season"]}, "\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.35s; margin: 16px 0 0; max-width: 420px; font-size: 16px; line-height: 1.75; font-weight: 400; color: #5A6280"]], "c": ["시즌 이벤트 배너 · 상세페이지 · SNS 이미지를 브랜드 톤에 맞춰 빠르게 만들어요."]}, "\n"]}, "\n", {"t": "div", "a": [["style", "position: relative; height: 320px; background-color: #1F3FE0; perspective: 800px; overflow: hidden"]], "c": ["\n", {"t": "div", "a": [["style", "{{se0}}"]], "c": [{"t": "span", "a": [["style", "font-size: clamp(34px, 4.2vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #FFFFFF"]], "c": ["SUMMER SALE"]}]}, "\n", {"t": "div", "a": [["style", "{{se1}}"]], "c": [{"t": "span", "a": [["style", "font-size: clamp(34px, 4.2vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #FFFFFF"]], "c": ["WINTER EVENT"]}]}, "\n", {"t": "div", "a": [["style", "{{se2}}"]], "c": [{"t": "span", "a": [["style", "font-size: clamp(34px, 4.2vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #FFFFFF"]], "c": ["NEW OPEN"]}]}, "\n", {"t": "div", "a": [["style", "position: absolute; left: 40px; bottom: 28px; display: flex; gap: 6px"]], "c": [{"t": "sc-for", "a": [["list", "{{season}}"], ["as", "w"], ["hint-placeholder-count", "3"]], "c": [{"t": "span", "a": [["style", "{{w.dot}}"]], "c": []}]}]}, "\n"]}, "\n"]}, "\n\n", {"t": "div", "a": [["class", "sol"], ["data-rv", "g"], ["style", "{{gS}}"]], "c": ["\n", {"t": "div", "a": [], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 15px; font-weight: 600; color: #1F3FE0"]], "c": ["2-3 · 브랜드 가이드 정립"]}, "\n", {"t": "p", "a": [["data-tx", "wipe"], ["style", "--d: 0.1s; margin: 8px 0 0; font-size: clamp(56px, 7.6vw, 116px); font-weight: 800; letter-spacing: -0.055em; line-height: 0.98"]], "c": ["Guide"]}, "\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.35s; margin: 16px 0 0; max-width: 420px; font-size: 16px; line-height: 1.75; font-weight: 400; color: #5A6280"]], "c": ["로고 사용 규정 · 지정 글꼴 · 색상값을 정리해 어디에 써도 흔들리지 않게 해요."]}, "\n"]}, "\n", {"t": "div", "a": [["style", "position: relative; height: 320px; background-color: #E3E8F7; perspective: 1000px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; box-sizing: border-box; overflow: hidden"]], "c": ["\n", {"t": "p", "a": [["style", "margin: 0; font-size: clamp(88px, 10vw, 148px); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: #18224F; transform: rotateY(calc(var(--tx, 0) * 10deg)); transition: transform .6s ease"]], "c": ["Aa"]}, "\n", {"t": "div", "a": [["style", "position: relative; width: 220px; height: 200px; transform-style: preserve-3d; transform: rotateX(calc(var(--ty, 0) * -8deg)) rotateY(calc(-14deg + var(--tx, 0) * 10deg)); transition: transform .6s ease"]], "c": ["\n", {"t": "div", "a": [["style", "{{ch0.s}}"]], "c": [{"t": "span", "a": [["style", "{{ch0.sw}}"]], "c": []}, {"t": "span", "a": [["style", "font-size: 13px; font-weight: 500; color: #18224F"]], "c": ["#18224F"]}]}, "\n", {"t": "div", "a": [["style", "{{ch1.s}}"]], "c": [{"t": "span", "a": [["style", "{{ch1.sw}}"]], "c": []}, {"t": "span", "a": [["style", "font-size: 13px; font-weight: 500; color: #18224F"]], "c": ["#1F3FE0"]}]}, "\n", {"t": "div", "a": [["style", "{{ch2.s}}"]], "c": [{"t": "span", "a": [["style", "{{ch2.sw}}"]], "c": []}, {"t": "span", "a": [["style", "font-size: 13px; font-weight: 500; color: #18224F"]], "c": ["#FFFFFF"]}]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["id", "works"], ["style", "position: relative; height: 760px; overflow: hidden; background-color: #0E0E0E; color: #FFFFFF"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{works}}"], ["as", "w"], ["hint-placeholder-count", "6"]], "c": ["\n", {"t": "div", "a": [["style", "{{w.clip}}"]], "c": [{"t": "div", "a": [["class", "{{w.cls}}"], ["style", "{{w.kb}}"]], "c": []}, {"t": "div", "a": [["style", "position: absolute; inset: 0; background-image: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,.65) 100%)"]], "c": []}]}, "\n"]}, "\n", {"t": "div", "a": [["class", "in"], ["style", "position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; padding-bottom: 48px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap"]], "c": ["\n", {"t": "div", "a": [], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #5C7BFF"]], "c": ["03 · WORKS"]}, "\n", {"t": "p", "a": [["data-tx", "wipe"], ["style", "--d: 0.1s; margin: 8px 0 0; font-size: clamp(64px, 10vw, 156px); font-weight: 800; letter-spacing: -0.06em; line-height: 0.95"]], "c": ["작업 사례"]}, "\n"]}, "\n", {"t": "div", "a": [["style", "display: flex; gap: 8px; align-items: center"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{works}}"], ["as", "w"], ["hint-placeholder-count", "6"]], "c": [{"t": "span", "a": [["style", "display: block; width: 36px; height: 2px; background-color: rgba(255,255,255,.25); overflow: hidden"]], "c": [{"t": "span", "a": [["style", "{{w.bar}}"]], "c": []}]}]}, "\n", {"t": "span", "a": [["style", "margin-left: 8px; font-size: 13px; font-weight: 600"]], "c": ["{{wNum}} / 06"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "section", "a": [["id", "talk"], ["style", "background-color: #EEF1FA; color: #18224F"]], "c": ["\n", {"t": "div", "a": [["class", "in"], ["style", "padding-top: 120px; padding-bottom: 120px"]], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; color: #1F3FE0"]], "c": ["04 · TALK"]}, "\n", {"t": "h2", "a": [["data-tx", "fly"], ["style", "--d: 0.1s; margin: 10px 0 0; font-size: clamp(56px, 9.4vw, 144px); line-height: 1; font-weight: 800; letter-spacing: -0.055em"]], "c": ["만들고 싶은 걸", {"t": "br", "a": [], "c": []}, "먼저 들려주세요."]}, "\n", {"t": "div", "a": [["class", "two"], ["style", "margin-top: 64px; align-items: start"]], "c": ["\n", {"t": "div", "a": [], "c": ["\n", {"t": "p", "a": [["data-tx", "float"], ["style", "--d: 0.3s; margin: 0; max-width: 420px; font-size: 17px; line-height: 1.75; font-weight: 400; color: #5A6280"]], "c": ["로그인 없이 바로 의뢰할 수 있어요. 창이 닫혀도 연락드릴 수 있게 이름과 연락처만 먼저 알려주세요."]}, "\n", {"t": "div", "a": [["style", "display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px"]], "c": ["\n", {"t": "a", "a": [["href", "https://open.kakao.com/o/sLyIquni"], ["style", "display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background-color: #18224F; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none"]], "c": ["오픈채팅으로 상담하기 ↗"]}, "\n", {"t": "a", "a": [["href", "#form"], ["style", "display: inline-flex; align-items: center; min-height: 56px; padding: 0 24px; border: 1px solid #18224F; color: #18224F; font-size: 16px; font-weight: 500; text-decoration: none"]], "c": ["의뢰서 작성하기 ↓"]}, "\n"]}, "\n"]}, "\n", {"t": "div", "a": [["id", "form"], ["style", "background-color: #FFFFFF; border: 1px solid #D5DBEE; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-height: 520px; box-sizing: border-box; scroll-margin-top: 96px"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{chat}}"], ["as", "c"], ["hint-placeholder-count", "3"]], "c": [{"t": "div", "a": [["style", "{{c.s}}"]], "c": ["{{c.t}}"]}]}, "\n", {"t": "sc-if", "a": [["value", "{{showStart}}"], ["hint-placeholder-val", "{{ true }}"]], "c": ["\n", {"t": "div", "a": [["style", "display: flex; flex-direction: column; gap: 10px"]], "c": ["\n", {"t": "label", "a": [["style", "display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600"]], "c": ["이름 또는 닉네임", {"t": "input", "a": [["id", "an"], ["type", "text"], ["placeholder", "홍길동"], ["style", "height: 44px; padding: 0 12px; border: 1px solid #C3C9DC; font: inherit; font-size: 16px; font-weight: 400"]], "c": []}]}, "\n", {"t": "label", "a": [["style", "display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600"]], "c": ["연락처", {"t": "input", "a": [["id", "ac"], ["type", "text"], ["placeholder", "휴대폰 번호 또는 이메일"], ["style", "height: 44px; padding: 0 12px; border: 1px solid #C3C9DC; font: inherit; font-size: 16px; font-weight: 400"]], "c": []}]}, "\n", {"t": "label", "a": [["style", "display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600"]], "c": ["회사 · 브랜드명 (선택)", {"t": "input", "a": [["id", "ao"], ["type", "text"], ["placeholder", "회사 · 브랜드명"], ["style", "height: 44px; padding: 0 12px; border: 1px solid #C3C9DC; font: inherit; font-size: 16px; font-weight: 400"]], "c": []}]}, "\n", {"t": "label", "a": [["style", "display: flex; align-items: center; gap: 8px; font-size: 14px; min-height: 44px"]], "c": [{"t": "input", "a": [["id", "ag"], ["type", "checkbox"], ["style", "width: 18px; height: 18px"]], "c": []}, "개인정보 수집 · 이용에 동의해요 (필수)"]}, "\n", {"t": "sc-if", "a": [["value", "{{whoErr}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "p", "a": [["style", "margin: 0; font-size: 13px; color: #C62828"]], "c": ["이름 · 연락처를 적고 동의에 체크해 주세요."]}]}, "\n", {"t": "div", "a": [["style", "display: flex; gap: 14px; align-items: center; flex-wrap: wrap"]], "c": ["\n", {"t": "button", "a": [["type", "button"], ["class", "pill"], ["onclick", "{{startChat}}"], ["style", "background-color: #1F3FE0"]], "c": ["상담 시작할게요"]}, "\n", {"t": "button", "a": [["type", "button"], ["onclick", "{{browseChat}}"], ["style", "min-height: 44px; padding: 0; border: 0; background-color: transparent; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; color: #5A6280; cursor: pointer"]], "c": ["연락처 없이 둘러보기"]}, "\n"]}, "\n"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{showOpts}}"], ["hint-placeholder-val", "{{ true }}"]], "c": ["\n", {"t": "div", "a": [["style", "display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px"]], "c": ["\n", {"t": "sc-for", "a": [["list", "{{opts}}"], ["as", "o"], ["hint-placeholder-count", "4"]], "c": [{"t": "button", "a": [["type", "button"], ["class", "pill"], ["onclick", "{{o.pick}}"], ["style", "{{o.s}}"]], "c": ["{{o.t}}"]}]}, "\n"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{showNext}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "button", "a": [["type", "button"], ["class", "pill"], ["onclick", "{{nextStep}}"], ["style", "align-self: flex-start; background-color: #1F3FE0"]], "c": ["다음 →"]}]}, "\n", {"t": "sc-if", "a": [["value", "{{showWhen}}"], ["hint-placeholder-val", "{{ false }}"]], "c": ["\n", {"t": "div", "a": [["style", "display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"]], "c": ["\n", {"t": "label", "a": [["style", "display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600"]], "c": ["시작 희망 시기", {"t": "input", "a": [["id", "aw"], ["type", "text"], ["placeholder", "다음 달부터"], ["style", "height: 44px; padding: 0 12px; border: 1px solid #C3C9DC; font: inherit; font-size: 16px; font-weight: 400"]], "c": []}]}, "\n", {"t": "label", "a": [["style", "display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600"]], "c": ["참고 링크 (선택)", {"t": "input", "a": [["id", "ap"], ["type", "text"], ["placeholder", "SNS · 홈페이지 주소"], ["style", "height: 44px; padding: 0 12px; border: 1px solid #C3C9DC; font: inherit; font-size: 16px; font-weight: 400"]], "c": []}]}, "\n"]}, "\n", {"t": "button", "a": [["type", "button"], ["class", "pill"], ["onclick", "{{saveWhen}}"], ["style", "align-self: flex-start; background-color: #1F3FE0"]], "c": ["접수하기"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{showDone}}"], ["hint-placeholder-val", "{{ false }}"]], "c": ["\n", {"t": "div", "a": [["style", "display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px"]], "c": ["\n", {"t": "a", "a": [["href", "https://open.kakao.com/o/sLyIquni"], ["style", "font-size: 15px; font-weight: 600; color: #18224F; text-underline-offset: 6px"]], "c": ["오픈채팅으로 이어서 ↗"]}, "\n", {"t": "button", "a": [["type", "button"], ["onclick", "{{resetChat}}"], ["style", "min-height: 44px; padding: 0; border: 0; background-color: transparent; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; color: #5A6280; cursor: pointer"]], "c": ["처음부터 다시"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n"]}, "\n\n", {"t": "div", "a": [["class", "nx"], ["role", "link"], ["tabindex", "0"], ["onclick", "{{goNext}}"], ["onkeydown", "{{goKey}}"], ["data-rv", "n"], ["aria-label", "다음 페이지: 행사 키비주얼 제작 상담"], ["style", "{{nxS}}"]], "c": ["\n", {"t": "span", "a": [["class", "wp"], ["aria-hidden", "true"]], "c": []}, "\n", {"t": "span", "a": [["class", "in"], ["style", "position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em"]], "c": ["\n", {"t": "span", "a": [], "c": ["NEXT"]}, {"t": "span", "a": [["class", "lb2"], ["style", "color: #8A8FA3; letter-spacing: 0.08em"]], "c": ["행사 키비주얼 · 원 키비 확장"]}, "\n"]}, "\n", {"t": "span", "a": [["class", "in"], ["style", "position: relative; z-index: 1; width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px"]], "c": ["\n", {"t": "span", "a": [["style", "display: flex; flex-direction: column; font-size: clamp(64px, 11.4vw, 184px); font-weight: 800; letter-spacing: -0.055em; line-height: 1.08"]], "c": ["\n", {"t": "span", "a": [["style", "display: flex; gap: 0.26em; white-space: nowrap"]], "c": [{"t": "span", "a": [["style", "display: block; overflow: hidden; height: 1.08em"]], "c": [{"t": "span", "a": [["style", "{{nw0}}"]], "c": [{"t": "span", "a": [["class", "rr"], ["style", "transition-delay: 0.00s"]], "c": ["행사"]}]}]}, {"t": "span", "a": [["style", "display: block; overflow: hidden; height: 1.08em"]], "c": [{"t": "span", "a": [["style", "{{nw1}}"]], "c": [{"t": "span", "a": [["class", "rr"], ["style", "transition-delay: 0.07s"]], "c": ["키비주얼"]}]}]}]}, "\n", {"t": "span", "a": [["style", "display: flex; gap: 0.26em; white-space: nowrap"]], "c": [{"t": "span", "a": [["style", "display: block; overflow: hidden; height: 1.08em"]], "c": [{"t": "span", "a": [["style", "{{nw2}}"]], "c": [{"t": "span", "a": [["class", "rr"], ["style", "transition-delay: 0.14s"]], "c": ["제작"]}]}]}, {"t": "span", "a": [["style", "display: block; overflow: hidden; height: 1.08em"]], "c": [{"t": "span", "a": [["style", "{{nw3}}"]], "c": [{"t": "span", "a": [["class", "rr"], ["style", "transition-delay: 0.21s"]], "c": ["상담"]}]}]}]}, "\n"]}, "\n", {"t": "span", "a": [["aria-hidden", "true"], ["style", "flex: none; width: clamp(96px, 15vw, 232px); height: clamp(96px, 15vw, 232px); margin-bottom: 0.14em"]], "c": [{"t": "svg", "a": [["class", "arw"], ["viewBox", "0 0 100 100"], ["width", "100%"], ["height", "100%"], ["fill", "none"], ["stroke", "#FFFFFF"], ["stroke-width", "3"]], "c": [{"t": "path", "a": [["d", "M14 86 L86 14"]], "c": []}, {"t": "path", "a": [["d", "M34 14 H86 V66"]], "c": []}]}]}, "\n"]}, "\n"]}, "\n", {"t": "a", "a": [["id", "goNext"], ["href", "/"], ["tabindex", "-1"], ["aria-hidden", "true"], ["style", "display: none"]], "c": ["행사 키비주얼 제작 상담"]}, "\n", {"t": "div", "a": [["aria-hidden", "true"], ["style", "{{ovS}}"]], "c": [{"t": "div", "a": [["class", "in"], ["style", "height: 100%; display: flex; align-items: flex-end; padding-bottom: 56px"]], "c": [{"t": "span", "a": [["style", "font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: #FFFFFF"]], "c": ["JPHIC UNIVERSE"]}]}]}, "\n"]}, "\n"];var PAGE=(function(){
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ov: 'off', seen: {}, sIdx: 0, wIdx: 0, wPrev: 5, menu: false, vh: 860, q: 0, ans: {}, media: [], whoErr: false, browse: false };
+    try { if (sessionStorage.getItem('jpNav') === '1') { sessionStorage.removeItem('jpNav'); this.state.ov = 'cover'; } } catch (err) {}
+  }
+  componentDidMount() {
+    this.txWatch = () => {
+      const els = document.querySelectorAll('[data-tx]');
+      if (!('IntersectionObserver' in window)) { els.forEach((el) => el.setAttribute('data-on', '')); return; }
+      if (this.txio) this.txio.disconnect();
+      this.txio = new IntersectionObserver((list) => {
+        list.forEach((en) => { if (en.isIntersecting) en.target.setAttribute('data-on', ''); else en.target.removeAttribute('data-on'); });
+      }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+      els.forEach((el) => this.txio.observe(el));
+    };
+    this.txWatch();
+    this.txT = setTimeout(this.txWatch, 1300);
+    if (this.state.ov === 'cover') this.ovT = setTimeout(() => { this.setState({ ov: 'out' }); this.ovT2 = setTimeout(() => this.setState({ ov: 'off' }), 1200); }, 120);
+    this.onMove = (e) => {
+      const c = document.getElementById('acur');
+      if (c) c.style.transform = 'translate(' + (e.clientX - 18) + 'px,' + (e.clientY - 18) + 'px)';
+      const r = document.getElementById('agTop');
+      if (!r) return;
+      const w = window.innerWidth || 1, h = window.innerHeight || 1;
+      r.style.setProperty('--tx', (e.clientX / w * 2 - 1).toFixed(3));
+      r.style.setProperty('--ty', (Math.min(e.clientY, h) / h * 2 - 1).toFixed(3));
+    };
+    window.addEventListener('mousemove', this.onMove);
+    this.fit = () => {
+      const vh = Math.max(640, Math.min(window.innerHeight || 860, 920));
+      if (vh !== this.state.vh) this.setState({ vh: vh });
+    };
+    window.addEventListener('resize', this.fit);
+    this.fit();
+    this.st = setInterval(() => this.setState({ sIdx: (this.state.sIdx + 1) % 3 }), 2400);
+    this.wt = setInterval(() => this.setState({ wPrev: this.state.wIdx, wIdx: (this.state.wIdx + 1) % 6 }), 4500);
+    this.watch = () => {
+      if (!('IntersectionObserver' in window)) { this.setState({ seen: { ph: true, p1: true, p2: true, p3: true, sh: true, r: true, s: true, g: true, n: true } }); return; }
+      if (this.io) this.io.disconnect();
+      this.io = new IntersectionObserver((list) => {
+        let nx = null;
+        list.forEach((en) => {
+          const k = en.target.getAttribute('data-rv');
+          const on = en.isIntersecting;
+          if (!!this.state.seen[k] !== on) { nx = nx || Object.assign({}, this.state.seen); nx[k] = on; }
+        });
+        if (nx) this.setState({ seen: nx });
+      }, { threshold: 0.2 });
+      document.querySelectorAll('[data-rv]').forEach((el) => this.io.observe(el));
+    };
+    this.watch();
+    this.wd = setTimeout(this.watch, 1200);
+  }
+  componentWillUnmount() {
+    clearTimeout(this.txT);
+    if (this.txio) this.txio.disconnect();
+    clearTimeout(this.ovT); clearTimeout(this.ovT2); clearTimeout(this.goT); clearTimeout(this.goT2);
+    window.removeEventListener('mousemove', this.onMove);
+    window.removeEventListener('resize', this.fit);
+    clearInterval(this.st);
+    clearInterval(this.wt);
+    clearTimeout(this.wd);
+    if (this.io) this.io.disconnect();
+  }
+  questions() {
+    return [
+      null,
+      { k: 'need', t: '어떤 디자인이 필요하세요?', o: ['플랫폼 리사이징', '시즌 프로모션', '브랜드 가이드', '상세페이지 · SNS', '기타'] },
+      { k: 'media', t: '주로 쓰는 채널을 골라주세요. 여러 개 골라도 돼요.', multi: true, o: ['인스타그램', '블로그', '카카오', '스마트스토어 · 상세', '유튜브', '오프라인 인쇄'] },
+      { k: 'often', t: '얼마나 자주 필요하세요?', o: ['한 번만', '매달 정기로', '시즌마다'] },
+      { k: 'brand', t: '로고 · 글꼴 · 색 같은 브랜드 자료가 있으신가요?', o: ['있어요', '일부만 있어요', '없어요'] },
+      { k: 'when', t: '언제부터 시작하면 좋을까요? 참고할 링크가 있으면 같이 주세요.', input: 'when' }
+    ];
+  }
+  pickOpt(q, v) {
+    if (q.multi) {
+      const m = this.state.media.indexOf(v) >= 0 ? this.state.media.filter((x) => x !== v) : this.state.media.concat([v]);
+      this.setState({ media: m });
+      return;
+    }
+    this.setState({ ans: Object.assign({}, this.state.ans, { [q.k]: v }), q: this.state.q + 1 });
+  }
+  send(src, items, inquiries) {
+    if (this.state.browse) return;
+    const a = this.state.ans;
+    const body = JSON.stringify({ requestId: 'JPHIC-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), seq: 1, status: '접수완료', source: src, contact: { name: a.name || '', contact: a.contact || '', company: a.company || '' }, consent: true, website: '', items: items, inquiries: inquiries, missing: [] });
+    const live = typeof location !== 'undefined' && /(^|\.)jphic\.co\.kr$/.test(location.hostname);
+    if (!live) { this.setState({ sent: 'ok' }); return; }
+    this.setState({ sent: 'busy' });
+    const go = (left) => fetch('https://script.google.com/macros/s/AKfycbyhnxwYEDekHRTdjCdOkiMEs6ZxMwNG3JwVL6hXoLT9LSHL1YWmdL2-OlAYOkcdasXTEA/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+      .then((r) => r.json().catch(() => ({})).then((j) => { if (!(r.ok && j.ok === true)) throw new Error('fail'); this.setState({ sent: 'ok', no: j.no ? String(j.no) : '' }); }))
+      .catch(() => { if (left > 0) setTimeout(() => go(left - 1), 3000); else this.setState({ sent: 'fail' }); });
+    go(2);
+  }
+  val(id) {
+    const el = document.getElementById(id);
+    return el ? String(el.value || '').trim() : '';
+  }
+  go(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (this.state.ov === 'in') return;
+    this.setState({ ov: 'in' });
+    try { sessionStorage.setItem('jpNav', '1'); } catch (err) {}
+    this.goT = setTimeout(() => { const l = document.getElementById('goNext'); if (l) l.click(); this.goT2 = setTimeout(() => { try { sessionStorage.removeItem('jpNav'); } catch (err) {} this.setState({ ov: 'out' }); this.ovT2 = setTimeout(() => this.setState({ ov: 'off' }), 1200); }, 900); }, 1150);
+  }
+  renderVals() {
+    const st = this.state;
+    const calm = 'cubic-bezier(.65,0,.35,1)';
+    const ease = 'cubic-bezier(.76,0,.24,1)';
+    const up = (k, extra, delay) => 'opacity:' + (st.seen[k] ? 1 : 0) + ';transform:translateY(' + (st.seen[k] ? 0 : 48) + 'px);transition:opacity .8s ease ' + (delay || 0) + 's,transform 1s ' + calm + ' ' + (delay || 0) + 's;' + (extra || '');
+    const h2 = 'margin:12px 0 0;font-size:clamp(44px,6.4vw,96px);line-height:1.06;font-weight:800;letter-spacing:-0.05em;';
+    const problems = [
+      { k: 'p1', num: '1-1', title: '디자이너를 뽑기엔 부담돼요.', body: '매일 일이 있는 것도 아닌데 인건비와 고정비가 너무 커요.', mark: '고정비 · 인건비' },
+      { k: 'p2', num: '1-2', title: '외주 줄 때마다 처음부터 설명해요.', body: '우리 브랜드 색 · 글꼴 · 톤을 매번 다시 알려주는 게 일이에요.', mark: '“우리 톤은요…”' },
+      { k: 'p3', num: '1-3', title: '사이즈 맞추다 하루가 가요.', body: '인스타 정방형, 스토리, 블로그 썸네일… 플랫폼마다 크기가 달라요.', mark: '사이즈 지옥' }
+    ].map((p, i) => {
+      const on = st.seen[p.k];
+      const dl = i * 0.3;
+      return Object.assign({}, p, {
+        rowS: 'padding:32px 0;border-bottom:1px solid rgba(255,255,255,.18);opacity:' + (on ? 1 : 0) + ';transform:translateY(' + (on ? 0 : 70) + 'px);transition:opacity .8s ease ' + (on ? dl : 0) + 's,transform 1s cubic-bezier(.22,1,.36,1) ' + (on ? dl : 0) + 's;',
+        markS: 'position:relative;display:inline-block;font-size:clamp(40px,6vw,88px);font-weight:800;letter-spacing:-0.05em;line-height:1.05;color:' + (on ? '#3A3D4A' : '#3D5BFF') + ';transition:color .6s ease ' + (on ? dl + 1.2 : 0) + 's;',
+        line: 'position:absolute;left:-4px;right:-4px;top:54%;height:5px;background-color:#3D5BFF;transform-origin:0 50%;transform:scaleX(' + (on ? 1 : 0) + ');transition:transform .9s ' + ease + ' ' + (on ? dl + 0.55 : 0) + 's;'
+      });
+    });
+    const box = (l, t, w, h, z, d) => 'position:absolute;left:' + l + 'px;top:' + t + 'px;width:' + w + 'px;height:' + h + 'px;transform:translateZ(' + (st.seen.r ? z : 0) + 'px);opacity:' + (st.seen.r ? 1 : 0) + ';transition:transform 1.2s ' + calm + ' ' + d + 's,opacity .6s ease ' + d + 's;';
+    const words = ['SUMMER SALE', 'WINTER EVENT', 'NEW OPEN'];
+    const season = words.map((t, i) => {
+      const d = (i - st.sIdx + 3) % 3;
+      return {
+        t: t,
+        s: 'position:absolute;inset:0;display:flex;align-items:center;padding:0 40px;backface-visibility:hidden;transform-origin:50% 50% -60px;transform:rotateX(' + (d === 0 ? 0 : d === 1 ? -90 : 90) + 'deg);opacity:' + (d === 0 ? 1 : 0) + ';transition:transform .9s ' + calm + ',opacity .6s ease;',
+        dot: 'display:block;width:' + (d === 0 ? 24 : 8) + 'px;height:4px;background-color:' + (d === 0 ? '#FFFFFF' : 'rgba(255,255,255,.35)') + ';transition:width .5s ease;'
+      };
+    });
+    const g = st.seen.g;
+    const chips = [
+      { t: '#18224F', c: '#18224F', x: 0, y: 0, z: 0, r: -8 },
+      { t: '#1F3FE0', c: '#1F3FE0', x: 30, y: 56, z: 40, r: 0 },
+      { t: '#FFFFFF', c: '#FFFFFF', x: 60, y: 112, z: 80, r: 8 }
+    ].map((c) => ({
+      t: c.t,
+      s: 'position:absolute;left:0;top:0;width:170px;height:64px;display:flex;align-items:center;gap:12px;padding:0 14px;box-sizing:border-box;background-color:#FFFFFF;border:1px solid #D5DBEE;transform:translate3d(' + (g ? c.x : 30) + 'px,' + (g ? c.y : 56) + 'px,' + (g ? c.z : 0) + 'px) rotateZ(' + (g ? c.r : 0) + 'deg);transition:transform 1.1s ' + calm + ';',
+      sw: 'width:36px;height:36px;flex:none;background-color:' + c.c + ';border:1px solid #D5DBEE;box-sizing:border-box;'
+    }));
+    const tones = ['bgi b04', 'bgi b09', 'bgi b01', 'bgi b03', 'bgi b08', 'bgi b10'];
+    const works = tones.map((bg, i) => {
+      const on = i === st.wIdx, was = i === st.wPrev;
+      return {
+        t: '작업 사례 0' + (i + 1),
+        clip: 'position:absolute;inset:0;overflow:hidden;z-index:' + (on ? 2 : was ? 1 : 0) + ';clip-path:inset(' + (on || was ? '0% 0% 0% 0%' : '0% 0% 0% 100%') + ');transition:' + (on ? 'clip-path 1.4s ' + ease : 'none') + ';',
+        cls: bg,
+        kb: 'position:absolute;inset:0;transform:scale(' + (on || was ? 1.08 : 1) + ');transition:' + (on ? 'transform 7s linear' : 'none') + ';',
+        bar: 'display:block;width:100%;height:100%;background-color:#FFFFFF;transform-origin:0 50%;' + (on ? 'animation:bar 4.5s linear forwards;' : (i < st.wIdx ? 'transform:scaleX(1);' : 'transform:scaleX(0);'))
+      };
+    });
+    const nwS = (d) => 'display:block;transform:translateY(' + (st.seen.n ? 0 : 110) + '%);transition:transform 1s ' + calm + ' ' + (st.seen.n ? (d * 0.12).toFixed(2) : 0) + 's;';
+    const qs = this.questions();
+    const done = st.q >= qs.length;
+    const q = done ? null : qs[st.q];
+    const bot = (t) => ({ t: t, s: 'align-self:flex-start;max-width:85%;padding:12px 16px;background-color:#EEF1FA;color:#18224F;font-size:15px;line-height:1.6;border-radius:4px 16px 16px 16px;' });
+    const me = (t) => ({ t: t, s: 'align-self:flex-end;max-width:85%;padding:10px 16px;background-color:#1F3FE0;color:#FFFFFF;font-size:15px;line-height:1.5;border-radius:16px 4px 16px 16px;' });
+    const chat = [bot('어떤 디자인을 맡기고 싶으세요? 로그인 없이 바로 의뢰할 수 있어요.')];
+    if (st.q === 0) chat.push(bot('창이 닫혀도 연락드릴 수 있게, 이름(닉네임)과 연락처만 먼저 알려주세요.'));
+    if (st.q > 0) chat.push(me(st.browse ? '연락처 없이 둘러볼게요' : st.ans.who));
+    for (let i = 1; i < qs.length && i <= st.q; i++) {
+      chat.push(bot(qs[i].t));
+      const a = qs[i].k === 'media' ? (st.ans.media || []).join(', ') : st.ans[qs[i].k];
+      if (a && i < st.q) chat.push(me(a));
+    }
+    if (done) chat.push(bot(st.browse ? '둘러보기라 저장되지 않았어요. 의뢰하시려면 처음부터 연락처를 남겨주세요.' : st.sent === 'busy' ? '접수하는 중이에요…' : st.sent === 'fail' ? '연결이 잠깐 불안정해 접수가 안 됐어요. 아래 오픈채팅으로 알려주시면 바로 확인할게요.' : '접수됐어요. 내용 확인하고 남겨주신 연락처로 연락드릴게요.' + (st.no ? ' 의뢰번호는 ' + st.no + '예요.' : '')));
+    const opts = q && q.o ? q.o.map((v) => {
+      const on = q.multi && st.media.indexOf(v) >= 0;
+      return { t: v, pick: () => this.pickOpt(q, v), s: on ? 'background-color:#1F3FE0;' : '' };
+    }) : [];
+    return {
+      ovS: 'position:fixed;inset:0;z-index:200;background-color:#1F3FE0;pointer-events:' + (st.ov === 'in' || st.ov === 'cover' ? 'auto' : 'none') + ';transform:translateY(' + (st.ov === 'off' ? 100 : st.ov === 'out' ? -100 : 0) + '%);transition:' + (st.ov === 'in' || st.ov === 'out' ? 'transform 1.1s cubic-bezier(.76,0,.24,1)' : 'none') + ';',
+      goNext: (e) => this.go(e),
+      goKey: (e) => { if (e && (e.key === 'Enter' || e.key === ' ')) this.go(e); },
+      menu: st.menu,
+      openMenu: () => this.setState({ menu: true }),
+      closeMenu: () => this.setState({ menu: false }),
+      heroS: 'position:relative;height:' + st.vh + 'px;overflow:hidden;background-color:#0E0E0E;color:#FFFFFF;display:flex;align-items:flex-end;',
+      p1: problems[0], p2: problems[1], p3: problems[2],
+      rS: 'margin-top:72px;',
+      sS: 'margin-top:96px;',
+      gS: 'margin-top:96px;',
+      rz1: box(10, 30, 110, 196, 0, 0.1),
+      rz2: box(100, 80, 260, 146, 50, 0.25),
+      rz3: box(290, 50, 120, 120, 100, 0.4),
+      season: season,
+      se0: season[0].s, se1: season[1].s, se2: season[2].s,
+      ch0: chips[0], ch1: chips[1], ch2: chips[2],
+      works: works,
+      wNum: '0' + (st.wIdx + 1),
+      nxS: 'min-height:' + Math.max(560, st.vh - 80) + 'px;padding:56px 0 64px;background-color:#0E0E0E;box-sizing:border-box;',
+      nw0: nwS(0), nw1: nwS(1), nw2: nwS(2), nw3: nwS(3),
+      chat: chat,
+      opts: opts,
+      showStart: st.q === 0,
+      showOpts: !!(q && q.o),
+      showNext: !!(q && q.multi && st.media.length > 0),
+      showWhen: !!(q && q.input === 'when'),
+      showDone: done,
+      whoErr: st.whoErr,
+      startChat: () => {
+        const n = this.val('an'), c = this.val('ac'), o = this.val('ao');
+        const gg = document.getElementById('ag');
+        if (!n || !c || !(gg && gg.checked)) { this.setState({ whoErr: true }); return; }
+        this.setState({ whoErr: false, browse: false, ans: { who: [n, c, o].filter(Boolean).join(' · '), name: n, contact: c, company: o }, q: 1, sent: '' });
+      },
+      browseChat: () => this.setState({ whoErr: false, browse: true, ans: {}, q: 1 }),
+      nextStep: () => this.setState({ ans: Object.assign({}, this.state.ans, { media: this.state.media }), q: this.state.q + 1 }),
+      saveWhen: () => {
+        const w = this.val('aw'), p = this.val('ap');
+        this.setState({ ans: Object.assign({}, this.state.ans, { when: [w, p].filter(Boolean).join(' · ') || '아직 미정', whenD: w, placeD: p }), q: this.state.q + 1 });
+        const a = this.state.ans;
+        this.send('/agency', [{ name: a.need || '전담 디자인', deadline: w || '미정', place: '', size: '', quantity: '', assets: a.brand || '', scope: a.often || '', changed: [] }], ['채널: ' + ((a.media || []).join(', ') || '-'), '참고 링크: ' + (p || '-')]);
+      },
+      resetChat: () => this.setState({ q: 0, ans: {}, media: [], whoErr: false, browse: false, sent: '', no: '' })
+    };
+  }
+}
+
+return Component;})();var COMPS={Kv:{tree:["\n", {"t": "div", "a": [["style", "{{boxS}}"]], "c": ["\n", {"t": "div", "a": [["style", "{{s1S}}"]], "c": []}, "\n", {"t": "div", "a": [["style", "{{s2S}}"]], "c": []}, "\n", {"t": "sc-if", "a": [["value", "{{showZone}}"], ["hint-placeholder-val", "{{ true }}"]], "c": ["\n", {"t": "div", "a": [["style", "{{zoneS}}"]], "c": ["\n", {"t": "sc-if", "a": [["value", "{{pE}}"], ["hint-placeholder-val", "{{ true }}"]], "c": [{"t": "div", "a": [["style", "{{eyS}}"]], "c": ["{{t.eyebrow}}"]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pH}}"], ["hint-placeholder-val", "{{ true }}"]], "c": [{"t": "div", "a": [["style", "{{hdS}}"]], "c": ["{{t.head}}"]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pS}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "div", "a": [["style", "{{sbS}}"]], "c": ["{{t.sub}}"]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pI}}"], ["hint-placeholder-val", "{{ true }}"]], "c": [{"t": "div", "a": [["style", "display: flex; flex-direction: column; gap: 1px"]], "c": [{"t": "sc-for", "a": [["list", "{{info}}"], ["as", "it"], ["hint-placeholder-count", "1"]], "c": [{"t": "div", "a": [["style", "{{inS}}"]], "c": ["{{it}}"]}]}]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pN}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "div", "a": [["style", "display: flex; flex-direction: column; gap: 2px"]], "c": [{"t": "div", "a": [["style", "{{nmS}}"]], "c": ["홍길동"]}, {"t": "div", "a": [["style", "{{rlS}}"]], "c": ["소속 · 직함"]}]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pC}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "div", "a": [["style", "{{cdS}}"]], "c": [{"t": "div", "a": [["style", "{{cdBrand}}"]], "c": ["{{t.brand}}"]}, {"t": "div", "a": [["style", "{{cdLine}}"]], "c": ["이름 · 직함", {"t": "br", "a": [], "c": []}, "010-0000-0000"]}]}]}, "\n", {"t": "sc-if", "a": [["value", "{{pB}}"], ["hint-placeholder-val", "{{ true }}"]], "c": [{"t": "div", "a": [["style", "{{brS}}"]], "c": [{"t": "span", "a": [["style", "{{mkS}}"]], "c": []}, {"t": "span", "a": [], "c": ["{{t.brand}}"]}]}]}, "\n"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{pBars}}"], ["hint-placeholder-val", "{{ false }}"]], "c": ["\n", {"t": "div", "a": [["style", "{{zoneS}}"]], "c": ["\n", {"t": "div", "a": [["style", "{{bA}}"]], "c": []}, "\n", {"t": "div", "a": [["style", "{{bB}}"]], "c": []}, "\n", {"t": "div", "a": [["style", "{{bC}}"]], "c": []}, "\n", {"t": "div", "a": [["style", "{{bD}}"]], "c": []}, "\n", {"t": "div", "a": [["style", "{{bE}}"]], "c": []}, "\n"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{pLeaf}}"], ["hint-placeholder-val", "{{ false }}"]], "c": ["\n", {"t": "div", "a": [["style", "position: absolute; inset: 0; display: flex"]], "c": ["\n", {"t": "div", "a": [["style", "{{lfIn}}"]], "c": [{"t": "div", "a": [["style", "{{lfH}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfImg}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL2}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL}}"]], "c": []}]}, "\n", {"t": "div", "a": [["style", "{{lfIn}}"]], "c": [{"t": "div", "a": [["style", "{{lfH}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL2}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfL}}"]], "c": []}, {"t": "div", "a": [["style", "{{lfImg}}"]], "c": []}]}, "\n", {"t": "div", "a": [["style", "{{lfCover}}"]], "c": [{"t": "div", "a": [["style", "{{eyS}}"]], "c": ["{{t.eyebrow}}"]}, {"t": "div", "a": [["style", "{{lfT}}"]], "c": ["{{t.head}}"]}, {"t": "div", "a": [["style", "{{lfB}}"]], "c": ["{{t.brand}}"]}]}, "\n"]}, "\n"]}, "\n", {"t": "sc-if", "a": [["value", "{{pSc}}"], ["hint-placeholder-val", "{{ false }}"]], "c": [{"t": "div", "a": [["style", "{{scS}}"]], "c": ["{{t.brand}}"]}]}, "\n"]}, "\n"],cls:(function(){
+class Component extends DCLogic {
+  defT() {
+    return { name: '브랜드 신뢰형', font: "'IBM Plex Sans KR', sans-serif", hw: 700, ls: '-0.02em', bg: '#0E2A55', ink: '#FFFFFF', accent: '#5EA2FF', sub: '#B8C9E6', s1: '#173D78', s2: '#5EA2FF', mark: '#0E2A55', motif: 'orb', brand: '한빛 파트너스', eyebrow: '2027 파트너스 데이', head: '함께 쌓아온 신뢰, 다음 10년으로', sub: '고객과 파트너가 함께하는 연례 행사', info: ['2027.03.18 · 코엑스 그랜드볼룸'] };
+  }
+  geo(t, W, H, pad) {
+    const wide = W > H;
+    const C = (l, tp, w, h, o) => Object.assign({ l: l, t: tp, w: w, h: h }, o || {});
+    let a, b, z;
+    if (t.motif === 'orb') {
+      if (wide) {
+        const d = H * 1.25, e = d * 0.5;
+        a = C(W - d * 0.62, -H * 0.12, d, d, { r: '50%', bg: t.s1 });
+        b = C(W - d * 0.62 - e * 0.35, H - e * 0.8, e, e, { r: '50%', bd: t.s2, bw: Math.max(2, e * 0.04) });
+        z = { w: W * 0.62 - pad, h: H - 2 * pad };
+      } else {
+        const d = W * 1.3, top = Math.max(H - d * 0.62, H * 0.6), e = d * 0.45;
+        a = C(W * 0.1, top, d, d, { r: '50%', bg: t.s1 });
+        b = C(W - e * 0.6, top - e * 0.25, e, e, { r: '50%', bd: t.s2, bw: Math.max(2, e * 0.04) });
+        z = { w: W - 2 * pad, h: H * 0.6 - pad };
+      }
+    } else if (t.motif === 'bar') {
+      if (wide) {
+        const bw = Math.max(4, W * 0.018), x = W * 0.74;
+        a = C(x, 0, bw, H, { bg: t.s1 });
+        b = C(x + bw, 0, W - x - bw, H, { bg: t.s2 });
+        z = { w: x - 2 * pad, h: H - 2 * pad };
+      } else {
+        const bh = Math.max(4, H * 0.012), y = H * 0.62;
+        a = C(0, y, W, bh, { bg: t.s1 });
+        b = C(0, y + bh, W, H - y - bh, { bg: t.s2 });
+        z = { w: W - 2 * pad, h: y - 2 * pad };
+      }
+    } else if (t.motif === 'grid') {
+      const g = Math.max(12, Math.min(W, H) / 7);
+      a = C(0, 0, W, H, { grid: t.s1, g: g });
+      if (wide) { const x = W * 0.72; b = C(x, 0, W - x, H, { bg: t.s2 }); z = { w: x - 2 * pad, h: H - 2 * pad }; }
+      else { const y = H * 0.74; b = C(0, y, W, H - y, { bg: t.s2 }); z = { w: W - 2 * pad, h: y - 2 * pad }; }
+    } else if (t.motif === 'bottle') {
+      let bh, bw, l, tp;
+      if (wide) { bh = H * 0.66; bw = bh / 1.9; l = W * 0.8 - bw / 2; tp = H - bh - H * 0.1; z = { w: W * 0.66 - 2 * pad, h: H - 2 * pad }; }
+      else { bh = H * 0.34; bw = bh / 1.9; l = W - bw - pad; tp = H - bh - pad; z = { w: W - 2 * pad, h: H - bh - 2 * pad - bh * 0.15 - 6 }; }
+      a = C(l, tp, bw, bh, { r: (bw * 0.3) + 'px', bg: t.s1, bd: 'rgba(0,0,0,0.08)', bw: 1 });
+      const ch = bh * 0.15, cw = bw * 0.5;
+      b = C(l + (bw - cw) / 2, tp - ch + 1, cw, ch, { r: '3px', bg: t.s2 });
+    } else if (t.motif === 'band') {
+      if (wide) {
+        const y = H * 0.84, d = H * 0.4;
+        a = C(0, y, W, H - y, { bg: t.s1 });
+        b = C(W * 0.82 - d / 2, H * 0.1, d, d, { r: '50%', bg: t.s2 });
+        z = { w: W * 0.82 - d / 2 - pad - 10, h: y - 2 * pad };
+      } else {
+        const y = H * 0.86, d = W * 0.5;
+        a = C(0, y, W, H - y, { bg: t.s1 });
+        b = C(W - d * 0.85, y - d * 0.6, d, d, { r: '50%', bg: t.s2 });
+        z = { w: W - 2 * pad, h: y - d * 0.6 - 2 * pad };
+      }
+    } else {
+      if (wide) {
+        const d = H * 1.1, e = H * 0.6;
+        a = C(W * 0.7, -H * 0.35, d, d, { r: '50%', bg: t.s1 });
+        b = C(W * 0.6, H * 0.62, e, e, { r: '50%', bg: t.s2 });
+        z = { w: W * 0.6 - pad, h: H - 2 * pad };
+      } else {
+        const d = W * 1.2, e = W * 0.75;
+        a = C(W * 0.25, H - d * 0.75, d, d, { r: '50%', bg: t.s1 });
+        b = C(-W * 0.2, H - e * 0.7, e, e, { r: '50%', bg: t.s2 });
+        z = { w: W - 2 * pad, h: H * 0.6 - pad };
+      }
+    }
+    return { a: a, b: b, z: z };
+  }
+  shp(o, hide) {
+    let s = 'position:absolute;left:' + o.l + 'px;top:' + o.t + 'px;width:' + o.w + 'px;height:' + o.h + 'px;border-radius:' + (o.r || '0px') + ';box-sizing:border-box;background-color:' + (o.bg || 'transparent') + ';';
+    s += o.bd ? 'border:' + o.bw + 'px solid ' + o.bd + ';' : 'border:0px solid transparent;';
+    s += o.grid ? 'background-image:linear-gradient(' + o.grid + ' 1px, transparent 1px),linear-gradient(90deg, ' + o.grid + ' 1px, transparent 1px);background-size:' + o.g + 'px ' + o.g + 'px;' : 'background-image:none;';
+    s += 'opacity:' + (hide ? 0 : 1) + ';transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1),border-radius .8s cubic-bezier(.65,0,.35,1),background-color .8s cubic-bezier(.65,0,.35,1),border-color .8s cubic-bezier(.65,0,.35,1),opacity .5s ease;';
+    return s;
+  }
+  renderVals() {
+    const t = this.props.t ?? this.defT();
+    const m = this.props.m ?? { w: 352, h: 198, hs: 22, es: 12, ss: 12, pad: 20, parts: 'tall' };
+    const fade = !!this.props.fade;
+    const W = m.w, H = m.h, pad = m.pad ?? 12, hs = m.hs ?? 18, es = m.es ?? 11, ss = m.ss ?? es, P = m.parts;
+    const g = this.geo(t, W, H, pad);
+    const special = P === 'leaflet' || P === 'scashi';
+    const noShape = special || P === 'counter';
+    const op = 'opacity:' + (fade ? 0 : 1) + ';transition:opacity .28s ease;';
+    const ct = 'transition:background-color .8s cubic-bezier(.65,0,.35,1),color .8s cubic-bezier(.65,0,.35,1);';
+    const code = { full: 'EHSIB', tall: 'EHIB', mid: 'EHB', head: 'H', brand: 'B', counter: 'EB', card: 'C', nametag: 'EN', plate: 'N' }[P] || '';
+    const has = (k) => code.indexOf(k) >= 0;
+    const gap = Math.max(4, Math.round(hs * 0.18));
+    const bs = (P === 'brand' || P === 'counter') ? hs : Math.max(11, Math.round(es * 1.05));
+    let zoneS;
+    if (P === 'counter') zoneS = 'position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:' + pad + 'px;box-sizing:border-box;' + op;
+    else if (P === 'brand') zoneS = 'position:absolute;left:' + pad + 'px;bottom:' + pad + 'px;width:' + (W - 2 * pad) + 'px;' + op;
+    else zoneS = 'position:absolute;left:' + pad + 'px;top:' + pad + 'px;width:' + g.z.w + 'px;height:' + g.z.h + 'px;display:flex;flex-direction:column;gap:' + gap + 'px;' + op;
+    const bar = (h, w, c, extra) => 'height:' + h + 'px;width:' + w + ';background-color:' + c + ';flex:none;' + ct + (extra || '');
+    return {
+      t: t,
+      info: t.info || [],
+      boxS: 'position:relative;overflow:hidden;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;background-color:' + (P === 'scashi' ? '#ECEAE6' : P === 'leaflet' ? '#FFFFFF' : t.bg) + ';color:' + t.ink + ";font-family:'Noto Sans KR',sans-serif;" + ct,
+      s1S: this.shp(g.a, noShape),
+      s2S: this.shp(g.b, noShape),
+      showZone: !special && P !== 'bars',
+      zoneS: zoneS,
+      pE: has('E'), pH: has('H'), pS: has('S') && !!t.sub, pI: has('I'), pC: has('C'), pB: has('B'), pN: has('N'),
+      nmS: 'font-family:' + t.font + ';font-size:' + hs + 'px;line-height:1.15;font-weight:' + t.hw + ';color:' + t.ink + ';' + ct,
+      rlS: 'font-size:11px;line-height:1.3;color:' + t.sub + ';' + ct,
+      pBars: P === 'bars', pLeaf: P === 'leaflet', pSc: P === 'scashi',
+      eyS: 'font-size:' + es + 'px;line-height:1.3;font-weight:700;color:' + t.accent + ';word-break:keep-all;' + ct,
+      hdS: 'margin:0;font-family:' + t.font + ';font-size:' + hs + 'px;line-height:1.15;font-weight:' + t.hw + ';letter-spacing:' + (t.ls || '-0.02em') + ';color:' + t.ink + ';word-break:keep-all;' + ct,
+      sbS: 'font-size:' + ss + 'px;line-height:1.4;color:' + t.sub + ';word-break:keep-all;' + ct,
+      inS: 'font-size:' + ss + 'px;line-height:1.3;font-weight:500;color:' + t.ink + ';word-break:keep-all;' + ct,
+      brS: 'display:flex;align-items:center;gap:' + Math.round(bs * 0.35) + 'px;font-family:' + t.font + ';font-weight:' + (t.hw >= 700 ? 700 : t.hw) + ';font-size:' + bs + 'px;line-height:1.2;color:' + t.ink + ';word-break:keep-all;' + (P === 'counter' ? '' : 'margin-top:auto;') + ct,
+      mkS: 'flex:none;width:' + Math.round(bs * 0.55) + 'px;height:' + Math.round(bs * 0.55) + 'px;border-radius:2px;background-color:' + t.accent + ';' + ct,
+      cdS: 'display:flex;flex-direction:column;justify-content:space-between;height:100%;',
+      cdBrand: 'font-family:' + t.font + ';font-size:' + hs + 'px;line-height:1.15;font-weight:' + t.hw + ';color:' + t.ink + ';word-break:keep-all;' + ct,
+      cdLine: 'font-size:11px;line-height:1.4;color:' + t.sub + ';' + ct,
+      bA: bar(3, '55%', t.accent),
+      bB: bar(7, '92%', t.ink),
+      bC: bar(7, '70%', t.ink),
+      bD: bar(3, '80%', t.sub),
+      bE: bar(5, '45%', t.ink, 'margin-top:auto;'),
+      lfIn: 'width:33.333%;height:100%;box-sizing:border-box;padding:' + pad + 'px;display:flex;flex-direction:column;gap:5px;border-right:1px dashed rgba(0,0,0,0.18);',
+      lfH: bar(6, '60%', t.accent),
+      lfL: bar(3, '100%', 'rgba(0,0,0,0.14)'),
+      lfL2: bar(3, '82%', 'rgba(0,0,0,0.14)'),
+      lfImg: bar(36, '100%', t.s1, 'border-radius:2px;'),
+      lfCover: 'width:33.334%;height:100%;box-sizing:border-box;padding:' + pad + 'px;background-color:' + t.bg + ';color:' + t.ink + ';display:flex;flex-direction:column;gap:5px;' + ct,
+      lfT: 'font-family:' + t.font + ';font-size:' + hs + 'px;line-height:1.18;font-weight:' + t.hw + ';color:' + t.ink + ';word-break:keep-all;' + op + ct,
+      lfB: 'margin-top:auto;font-size:11px;font-weight:700;color:' + t.ink + ';' + op + ct,
+      scS: 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;font-family:' + t.font + ';font-weight:' + (t.hw >= 700 ? 800 : t.hw) + ';font-size:' + hs + 'px;line-height:1.1;color:' + t.mark + ';text-shadow:2px 3px 0 rgba(0,0,0,0.2);word-break:keep-all;transition:color .8s cubic-bezier(.65,0,.35,1),opacity .28s ease;opacity:' + (fade ? 0 : 1) + ';'
+    };
+  }
+}
+
+return Component;})()}};DCLite.mount(document.getElementById('dc'),PAGE,TREE,COMPS);</script>
 </body>
 </html>

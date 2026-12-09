@@ -3,6 +3,10 @@ import html, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_services import PAGES, GA, NAV, ROOT
 
+# 2026-12-09: 다크 광고 페이지가 / 와 /agency 를 쓰고, 아틀리에(빵) 페이지는 /atelier 아래로 내려감
+BASE = {'agency': '/atelier/agency'}
+OUT = {'agency': 'atelier/agency'}
+
 E = html.escape
 CROP = '<i class="crop tl"></i><i class="crop tr"></i><i class="crop bl"></i><i class="crop br"></i>'
 CHECK = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 8h14M4 8v14M96 8H82M96 8v14M4 92h14M4 92V78M96 92H82M96 92V78" stroke="#E4007F" stroke-width=".8" fill="none"/></svg>'
@@ -120,11 +124,11 @@ def tail(slug):
     return f'''
   <section class="end reveal">
     <p>만들고 싶은 걸<br>먼저 들려주세요.</p>
-    <div class="links"><a class="go" href="/#consult">제작상담 하기 →</a><a href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener">오픈채팅 상담 ↗</a></div>
+    <div class="links"><a class="go" href="/atelier#consult">제작상담 하기 →</a><a href="https://open.kakao.com/o/sLyIquni" target="_blank" rel="noopener">오픈채팅 상담 ↗</a></div>
   </section>
 </main>
 
-<footer class="foot"><a href="/">JPHIC UNIVERSE</a> · jphic.co.kr</footer>
+<footer class="foot"><a href="/atelier">JPHIC UNIVERSE</a> · jphic.co.kr</footer>
 
 <div class="lightbox" id="lightbox" hidden><img alt=""><button type="button" aria-label="닫기">×</button></div>
 <script src="/atelier/service.js"></script>
@@ -162,7 +166,7 @@ def service(d):
             + head(d['title'], d['desc']) + f'''
 <body>
 <header class="top">
-  <a href="/" class="mark">JPHIC</a>
+  <a href="/atelier" class="mark">JPHIC</a>
   <span class="tag">{d["tag"]}</span>
 </header>
 
@@ -186,7 +190,7 @@ def service(d):
 {draft_chapter() if s == "logo" else ""}
   <section class="sec reveal" aria-labelledby="wTitle">
     <p class="room-no" id="wTitle"><b>{"04" if s == "logo" else "03"}</b> Works <span>작업 사례</span></p>
-    <div class="works{" tall" if d["tall"] else ""}" data-dir="/{s}/works" data-count="6" data-ratio="{d["ratio"]}"></div>
+    <div class="works{" tall" if d["tall"] else ""}" data-dir="{BASE.get(s, "/" + s)}/works" data-count="6" data-ratio="{d["ratio"]}"></div>
   </section>
 ''' + tail(s))
 
@@ -271,7 +275,7 @@ def weare():
                    '거친 스케치 한 장에서 대형 현장 설치까지, 제이픽의 6단계 공정: 요청·기초 준비·그래픽 자산화·리사이징·모션화·현장 설치.') + f'''
 <body>
 <header class="top">
-  <a href="/" class="mark">JPHIC</a>
+  <a href="/atelier" class="mark">JPHIC</a>
   <span class="tag">Process</span>
 </header>
 
@@ -309,9 +313,9 @@ if __name__ == '__main__':
     # /core·/pdf·/motion은 2026-12-06 각각 /logo·/atelier·/mov로 합침 (vercel.json 리다이렉트)
     for d in PAGES:
         if d['slug'] in ('logo', 'agency'):
-            open(os.path.join(ROOT, d['slug'], 'index.html'), 'w', encoding='utf-8').write(service(d))
+            open(os.path.join(ROOT, OUT.get(d['slug'], d['slug']), 'index.html'), 'w', encoding='utf-8').write(service(d))
             print('wrote', d['slug'])
-    inject('atelier/index.html', 'print', print_chapter())
+    inject('atelier/ai/index.html', 'print', print_chapter())
     inject('mov/index.html', 'plan', motion_chapter())
     print('injected atelier·mov chapters')
     open(os.path.join(ROOT, 'weare', 'index.html'), 'w', encoding='utf-8').write(weare())
