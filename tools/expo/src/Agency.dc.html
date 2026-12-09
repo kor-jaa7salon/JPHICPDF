@@ -68,20 +68,21 @@ a{color:#111111}a:hover{color:#3D5BFF}
 [data-tx="wipe"]:not([data-on]){clip-path:inset(-30% 100% -30% 0)}
 .hd{flex-wrap:nowrap}.hd .lg{white-space:nowrap}.oui{white-space:nowrap}
 @media (max-width:640px){.hd{gap:6px!important;padding-left:16px!important;padding-right:16px!important}.hd .lg{gap:6px!important}.hd .lg span:first-child{font-size:12px!important;letter-spacing:.08em!important}.hd .lg span:last-child{font-size:11px!important}.hd .hq{display:none!important}.oui{padding:0 4px!important;font-size:12px!important}.hd button{padding:0 8px!important;letter-spacing:.04em!important}}
+@media (max-width:1439px){#top{flex-direction:column;align-items:stretch!important;justify-content:flex-end}
+#top .stk{position:relative!important;right:auto!important;top:auto!important;margin:210px 14% 0 auto!important;flex:none}
+#top .hx{padding-top:40px!important}}
+@media (max-width:759px){.rzp>div{zoom:.74}#top .stk{margin:190px auto 0!important;transform:scale(.72)!important;transform-origin:50% 100%}#top .hx{padding-top:8px!important;padding-bottom:96px!important}}
 @keyframes reg{0%{text-shadow:-3px 0 0 #FFE600,3px 2px 0 #E4007F}100%{text-shadow:0 0 0 rgba(255,230,0,0),0 0 0 rgba(228,0,127,0)}}
 @media (min-width:860px){.in{padding:0 48px}.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}.sol{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px}}
-@media (hover:none){#acur{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-tx]{opacity:1!important;transform:none!important;clip-path:none!important}}
 </style>
 </helmet>
 <div id="agTop" style="font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', sans-serif; color: #111111; background-color: #FFFFFF; word-break: keep-all">
-<div id="acur" aria-hidden="true" style="position: fixed; left: 0; top: 0; width: 36px; height: 36px; border: 1px solid #FFFFFF; border-radius: 50%; mix-blend-mode: difference; pointer-events: none; z-index: 95; transform: translate(-100px, -100px); transition: transform .14s ease-out"></div>
 
 <header class="gl" style="position: fixed; top: 0; left: 0; right: 0; z-index: 70; color: #FFFFFF">
 <div class="in hd" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px">
 <a class="lg" href="Ad.dc.html" style="display: flex; align-items: baseline; gap: 10px; color: #FFFFFF; text-decoration: none"><span style="font-size: 15px; font-weight: 700; letter-spacing: 0.2em">JPHIC UNIVERSE</span><span style="font-size: 13px; color: #BDBDBD">| 제이픽유니버스</span></a>
 <div style="display: flex; align-items: center; gap: 10px">
-<a class="oui" href="/atelier/agency" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px">다른 UI로 보기</a>
 <a class="hq" href="#talk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background-color: #FFFFFF; color: #18224F; font-size: 14px; font-weight: 700; text-decoration: none">전담 상담</a>
 <button type="button" onClick="{{openMenu}}" style="min-height: 44px; padding: 0 16px; border: 1px solid rgba(255,255,255,.6); background-color: transparent; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .08em; cursor: pointer">MENU</button>
 </div>
@@ -100,6 +101,7 @@ a{color:#111111}a:hover{color:#3D5BFF}
 <a class="mi" href="#top" onClick="{{closeMenu}}">디자인 전담</a>
 <a class="mi" href="#works" onClick="{{closeMenu}}">작업 사례</a>
 <a class="mi" href="#talk" onClick="{{closeMenu}}">상담</a>
+<a href="/atelier/agency" style="display: inline-block; margin-top: 28px; font-size: 15px; font-weight: 400; color: #0E0E0E; text-decoration: underline; text-underline-offset: 5px">다른 UI로 보기 →</a>
 </nav>
 </div>
 </sc-if>
@@ -114,7 +116,7 @@ a{color:#111111}a:hover{color:#3D5BFF}
 <div class="ly" style="--i: 4; position: absolute; left: 0; top: 0; width: 280px; height: 280px; border: 1px solid #5C7BFF; background-color: transparent; box-sizing: border-box"><div style="position: absolute; inset: 0; animation: lyf 5s ease-in-out -4s infinite"><span style="position: absolute; left: 40px; top: 18px; width: 90px; height: 160px; border: 1px dashed #5C7BFF"></span><span style="position: absolute; left: 20px; bottom: 40px; width: 200px; height: 112px; border: 1px dashed #FFFFFF"></span></div><span style="position: absolute; right: -2px; bottom: -22px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: #8A8FA3">SIZE</span></div>
 </div>
 </div>
-<div class="in" style="position: relative; width: 100%; padding-top: 140px; padding-bottom: 120px">
+<div class="in hx" style="position: relative; width: 100%; padding-top: 140px; padding-bottom: 120px">
 <p style="margin: 0; display: inline-block; padding: 4px 12px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em">JPHIC AGENCY</p>
 <h1 style="margin: 28px 0 0; font-size: clamp(52px, 9.4vw, 144px); line-height: 1.02; font-weight: 900; letter-spacing: -0.055em"><span class="ln"><span>고민은 덜고,</span></span><span class="ln"><span style="animation-delay: .12s">브랜드는 <span style="color: #5C7BFF">쌓고.</span></span></span></h1>
 <p style="margin: 32px 0 0; font-size: 17px; line-height: 1.75; font-weight: 400; color: #C9CCD6">관리비는 가볍게, 브랜드 히스토리는 기억해 두고,<br>문구와 디자인 결정은 제이픽이 함께해요.</p>
@@ -169,7 +171,7 @@ a{color:#111111}a:hover{color:#3D5BFF}
 <p data-tx="wipe" style="--d: 0.1s; margin: 8px 0 0; font-size: clamp(56px, 7.6vw, 116px); font-weight: 800; letter-spacing: -0.055em; line-height: 0.98">Resize</p>
 <p data-tx="float" style="--d: 0.35s; margin: 16px 0 0; max-width: 420px; font-size: 16px; line-height: 1.75; font-weight: 400; color: #5A6280">키비주얼 하나를 인스타 · 블로그 · 카카오 · 상세페이지 규격에 맞춰 깨짐 없이 다시 배치해요.</p>
 </div>
-<div style="height: 360px; background-color: #E3E8F7; perspective: 900px; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div class="rzp" style="height: 360px; background-color: #E3E8F7; perspective: 900px; display: flex; align-items: center; justify-content: center; overflow: hidden">
 <div style="position: relative; width: 420px; height: 240px; transform-style: preserve-3d; transform: scale(.86) rotateX(calc(20deg + var(--ty, 0) * -8deg)) rotateY(calc(-20deg + var(--tx, 0) * 12deg)); transition: transform .6s cubic-bezier(.22,.61,.36,1)">
 <div style="{{rz1}}"><div style="width: 100%; height: 100%; border: 1.5px solid #18224F; background-color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; animation: flo 5s ease-in-out infinite">9:16</div></div>
 <div style="{{rz2}}"><div style="width: 100%; height: 100%; border: 1.5px solid #1F3FE0; background-color: #1F3FE0; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; animation: flo 5s ease-in-out -1.6s infinite">16:9</div></div>
@@ -306,10 +308,12 @@ class Component extends DCLogic {
       const els = document.querySelectorAll('[data-tx]');
       if (!('IntersectionObserver' in window)) { els.forEach((el) => el.setAttribute('data-on', '')); return; }
       if (this.txio) this.txio.disconnect();
+      const hosts = [];
+      els.forEach((el) => { const h = el.parentElement; if (h && hosts.indexOf(h) < 0) hosts.push(h); });
       this.txio = new IntersectionObserver((list) => {
-        list.forEach((en) => { if (en.isIntersecting) en.target.setAttribute('data-on', ''); else en.target.removeAttribute('data-on'); });
-      }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
-      els.forEach((el) => this.txio.observe(el));
+        list.forEach((en) => { Array.prototype.forEach.call(en.target.children, (k) => { if (!k.hasAttribute('data-tx')) return; if (en.isIntersecting) k.setAttribute('data-on', ''); else k.removeAttribute('data-on'); }); });
+      }, { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
+      hosts.forEach((h) => this.txio.observe(h));
     };
     this.txWatch();
     this.txT = setTimeout(this.txWatch, 1300);
@@ -447,7 +451,7 @@ class Component extends DCLogic {
         t: '작업 사례 0' + (i + 1),
         clip: 'position:absolute;inset:0;overflow:hidden;z-index:' + (on ? 2 : was ? 1 : 0) + ';clip-path:inset(' + (on || was ? '0% 0% 0% 0%' : '0% 0% 0% 100%') + ');transition:' + (on ? 'clip-path 1.4s ' + ease : 'none') + ';',
         cls: bg,
-        kb: 'position:absolute;inset:0;transform:scale(' + (on || was ? 1.08 : 1) + ');transition:' + (on ? 'transform 7s linear' : 'none') + ';',
+        kb: 'position:absolute;inset:0;transform:scale(' + (on || was ? 1.08 : 1) + ');transition:' + (on || was ? 'transform 7s linear' : 'none') + ';',
         bar: 'display:block;width:100%;height:100%;background-color:#FFFFFF;transform-origin:0 50%;' + (on ? 'animation:bar 4.5s linear forwards;' : (i < st.wIdx ? 'transform:scaleX(1);' : 'transform:scaleX(0);'))
       };
     });
@@ -477,7 +481,7 @@ class Component extends DCLogic {
       menu: st.menu,
       openMenu: () => this.setState({ menu: true }),
       closeMenu: () => this.setState({ menu: false }),
-      heroS: 'position:relative;height:' + st.vh + 'px;overflow:hidden;background-color:#0E0E0E;color:#FFFFFF;display:flex;align-items:flex-end;',
+      heroS: 'position:relative;min-height:' + st.vh + 'px;overflow:hidden;background-color:#0E0E0E;color:#FFFFFF;display:flex;align-items:flex-end;',
       p1: problems[0], p2: problems[1], p3: problems[2],
       rS: 'margin-top:72px;',
       sS: 'margin-top:96px;',
