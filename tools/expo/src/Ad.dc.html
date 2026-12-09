@@ -370,9 +370,9 @@ a{color:#111111}a:hover{color:#1F3FE0}
 <button type="button" class="pill" onClick="{{saveWhen}}" style="align-self: flex-start; background-color: #1F3FE0">접수하기</button>
 </sc-if>
 <sc-if value="{{showDone}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px">
+<div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 4px">
 <a href="https://open.kakao.com/o/sLyIquni" style="font-size: 15px; font-weight: 700; text-underline-offset: 6px">오픈채팅으로 이어서 ↗</a>
-<button type="button" onClick="{{resetChat}}" style="min-height: 44px; padding: 0; border: 0; background-color: transparent; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; color: #4A4A4A; cursor: pointer">처음부터 다시</button>
+<button type="button" onClick="{{resetChat}}" style="min-height: 36px; padding: 0; margin-left: auto; border: 0; background-color: transparent; font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 5px; color: #4A4A4A; cursor: pointer">처음부터 다시</button>
 </div>
 </sc-if>
 </div>
@@ -531,7 +531,7 @@ class Component extends DCLogic {
   send(src, items, inquiries) {
     if (this.state.browse) return;
     const a = this.state.ans;
-    const body = JSON.stringify({ requestId: 'JPHIC-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), seq: 1, status: '접수완료', source: src, contact: { name: a.name || '', contact: a.contact || '', company: a.company || '' }, consent: true, website: '', items: items, inquiries: inquiries, missing: [] });
+    const body = JSON.stringify({ requestId: 'JPHIC-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), seq: 1, status: '접수완료', source: '/atelier', contact: { name: a.name || '', contact: a.contact || '', company: a.company || '' }, consent: true, website: '', items: items, inquiries: ['접수 페이지: ' + (src === '/' ? '광고 홈 jphic.co.kr' : '광고 전담 jphic.co.kr' + src)].concat(inquiries), missing: [] });
     const live = typeof location !== 'undefined' && /(^|\.)jphic\.co\.kr$/.test(location.hostname);
     if (!live) { this.setState({ sent: 'ok' }); return; }
     this.setState({ sent: 'busy' });
