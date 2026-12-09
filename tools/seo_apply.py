@@ -107,7 +107,8 @@ def apply_page(p):
              f'<meta property="og:url" content="{url(p["path"])}">']
     if p.get("type") == "home":  # 서치콘솔·서치어드바이저 소유권 확인 태그 (홈에만)
         for k, v in CFG.get("verification", {}).items():
-            lines.append(f'<meta name="{k}" content="{v}">')
+            for vv in (v if isinstance(v, list) else [v]):  # 같은 검색엔진 코드가 여러 개일 수 있음 (www·www 없는 주소별)
+                lines.append(f'<meta name="{k}" content="{vv}">')
     if p.get("desc"):
         lines.append(f'<meta name="description" content="{html.escape(desc, quote=True)}">')
     own_ld = "application/ld+json" in head

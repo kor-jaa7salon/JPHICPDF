@@ -3,7 +3,10 @@
   "site": "https://www.jphic.co.kr",
   "verification": {
     "google-site-verification": "ddo8Fque4vq6DL-Rhu3YfXIvKP6OFc-1x-N3j0Vhtnw",
-    "naver-site-verification": "9faf8f6658c8472c954f1048a482aac3ffc4b88a"
+    "naver-site-verification": [
+      "9faf8f6658c8472c954f1048a482aac3ffc4b88a",
+      "6704f7f461a08653491a026ac1cfdc820067ca3e"
+    ]
   },
   "org": {
     "name": "제이픽 JPHIC UNIVERSE",
