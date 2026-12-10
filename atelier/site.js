@@ -5,7 +5,7 @@
 'use strict';
 var MENU=[['/atelier/ai','전시출력','전시월 · 포토존 · 대형 출력 · 칼선 굿즈 · 인쇄 파일'],['/mov','영상','브랜드 쇼츠 · 매장 영상 · 모션'],['/logo','로고','AI 이미지 · 로고를 쓸 수 있는 파일로'],['/atelier/agency','전담','리사이징 · 시즌 디자인 · 브랜드 가이드']];
 var MORE=[['case','Case Study','작업으로 보는 제이픽'],['process','Process','상담부터 출고까지'],['consult','상담챗','로그인 없이 2분'],['file','참고파일 공유','카카오톡 · 이메일 · 구글드라이브'],['faq','FAQ','자주 묻는 질문']];
-var ORDER=[['/atelier','홈','제이픽이 하는 일'],MENU[0],MENU[1],MENU[2],MENU[3],['/weare','회사 소개','스케치 한 장에서 현장까지 6단계']];
+var ORDER=[['/atelier','홈','제이픽이 하는 일'],MENU[0],MENU[1],MENU[2],MENU[3],['/weare','회사 소개','스케치 한 장에서 최종 파일까지 6단계']];
 var path=location.pathname.replace(/\/index\.html$/,'').replace(/\/$/,'')||'/';
 function cur(u){return u===path||(u!=='/'&&path.indexOf(u+'/')===0)}
 var hasConsult=!!document.getElementById('consult');

@@ -253,7 +253,7 @@ WEARE_STEPS = [
  ('그래픽 자산화', 'VECTORIZING', '비트맵 이미지를 벡터로 옮겨, 크게 출력해도 오차 없는 마스터 파일을 만들어요.', 'step03.jpg'),
  ('레이아웃 & 리사이징', 'RESIZING', '스티커 흰 테두리·칼선부터 대형 실사 스케일업까지, 용도별 규격의 최종 출력 파일로 정리해요.', 'step04.jpg'),
  ('2D 이미지의 모션화', 'MOTION', '완성된 이미지에 자연스러운 움직임을 더해 웹 첫 화면과 상세페이지, 매장 화면으로 넓혀요.', 'step05.mp4'),
- ('현장 설치', 'FINAL APPLICATION', '인쇄 전 최적화를 마친 파일이라, 큰 현장에서도 흐려짐 없이 정확한 크기로 구현돼요.', 'step06.jpg'),
+ ('현장 적용', 'FINAL APPLICATION', '인쇄 전 최적화를 마친 최종 파일까지 드려요. 설치는 현장 업체가 하고, 큰 현장에서도 흐려짐 없이 정확한 크기로 나와요.', 'step06.jpg'),
 ]
 WEARE_WORKS = [('web01.jpg', 'Web · 캐릭터 — 브랜드 캐릭터와 매체 확장'), ('web02.jpg', 'Web · 칼선 벡터화 — 비트맵을 벡터·칼선 데이터로'),
                ('web03.jpg', 'Web · SNS 피드 — 피드·스토리 규격'), ('off01.jpg', 'Print · 전시월 — 대형 그래픽월·사이니지'),
@@ -271,8 +271,8 @@ def weare():
     why = ['문제 해결이 빠른 소통', '완성도 높은 결과물', '유명 발주처 사양·스펙 보유', 'AI 생성 이미지를 진짜 쓸 수 있는 파일로']
     whys = '\n'.join(f'      <li><span class="n">2-{i}</span><b>{E(w)}</b></li>' for i, w in enumerate(why, 1))
     return ('<!-- 2026-12-06: Process 페이지 — 아틀리에 기준으로 리뉴얼(6단계를 입체 레이어로 쌓기). 이전 다크 디자인은 /universe/weare. -->\n'
-            + head('제이픽 JPHIC PROCESS — 스케치 한 장에서 현장 설치까지 6단계',
-                   '거친 스케치 한 장에서 대형 현장 설치까지, 제이픽의 6단계 공정: 요청·기초 준비·그래픽 자산화·리사이징·모션화·현장 설치.') + f'''
+            + head('제이픽 JPHIC PROCESS — 스케치 한 장에서 현장용 최종 파일까지 6단계',
+                   '거친 스케치 한 장에서 대형 현장용 최종 파일까지, 제이픽의 6단계 공정: 요청·기초 준비·그래픽 자산화·리사이징·모션화·현장 적용. 설치·시공은 하지 않고, 현장 업체가 바로 쓰는 파일을 만듭니다.') + f'''
 <body>
 <header class="top">
   <a href="/atelier" class="mark">JPHIC</a>
@@ -283,12 +283,12 @@ def weare():
   <section class="intro">
     <p class="eyebrow">JPHIC PROCESS</p>
     <h1>제이픽과 일하면<br>모든 게 편해집니다.</h1>
-    <p class="lead">거친 스케치 한 장에서 대형 현장 설치까지,<br><b class="hl">6단계 공정</b>이 알아서 움직여요.</p>
+    <p class="lead">거친 스케치 한 장에서 대형 현장용 최종 파일까지,<br><b class="hl">6단계 공정</b>이 알아서 움직여요.</p>
     <p class="meta">제이픽 · 한주영</p>
   </section>
 
   <section class="sec" aria-labelledby="sTitle">
-    <p class="room-no"><b>01</b> Process <span>요청부터 현장까지</span></p>
+    <p class="room-no"><b>01</b> Process <span>요청부터 최종 파일까지</span></p>
     <h2 id="sTitle">한 겹씩 쌓아<br><span class="hl">현장</span>까지.</h2>
 {stage_html("16/10", "wide", layers, "스크롤하면 한 단계씩 쌓여요", gap=.1)}{steps}  </section>
 
