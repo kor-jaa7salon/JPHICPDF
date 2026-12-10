@@ -23,7 +23,9 @@
 - **`/`(홈)과 `/agency`는 다크 광고 페이지**다. 네이버 광고 랜딩용. 상단 '다른 UI로 보기'는 빵 버전(`/atelier`, `/atelier/agency`)으로 간다.
 - 원본은 Claude 디자인 캔버스에서 만든 `tools/expo/src/*.dc.html`(Ad=홈, Agency=/agency, Kv=공용 키비주얼). `index.html`·`agency/index.html`은 `python3 tools/expo/build.py`가 만든다(직접 고치지 않는다). 그 뒤 `python3 tools/seo_apply.py`.
 - 화면 그리기는 `/expo/dclite.js`, 이미지는 `/expo/img/`. 이미지를 바꾸면 build.py의 `BLOBS`(캔버스 업로드 id → 파일)도 맞춘다.
-- 상담지 접수는 /atelier와 같은 견적 시트 웹앱으로 보낸다(source `/`, `/agency`). jphic.co.kr 주소에서만 실제로 보낸다.
+- 상담지 접수는 /atelier와 같은 견적 시트 웹앱(예상견적서 v2 Apps Script, 소유 Jaa Salon)으로 보낸다. jphic.co.kr 주소에서만 실제로 보낸다.
+  - source는 반드시 `/atelier`로 보낸다. 웹앱은 source가 /atelier·/jp·/new로 시작해야 상담지로 받고, 아니면 일반 견적으로 처리해 빈칸 메일이 간다. 어느 페이지인지는 inquiries 맨 앞 '접수 페이지: …'로 적는다.
+  - 알림: 접수완료 첫 1회에 메일(COMPANY_GMAIL) + 텔레그램(봇 JJ_order_bot / @JPHorderbot). 토큰·대화방은 스크립트 속성 TELEGRAM_TOKEN·TELEGRAM_CHAT_ID (2026-12-10 연결, 웹앱 버전 14). 웹앱 배포는 Jaa Salon 계정으로 해야 한다.
 
 ## 빵(아틀리에) 페이지 주소 (2026-12-09 이동)
 
