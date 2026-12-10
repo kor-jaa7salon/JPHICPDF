@@ -105,7 +105,7 @@ GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-06LPWZ6R
       "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-06LPWZ6RLL');</script>")
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' "
         "fill='%230E0E0E'/%3E%3Cpath d='M12 22V12H22M42 12H52V22M52 42V52H42M22 52H12V42' fill='none' "
-        "stroke='%233D5BFF' stroke-width='6' stroke-linecap='square'/%3E%3C/svg%3E")
+        "stroke='%238FA2FF' stroke-width='6' stroke-linecap='square'/%3E%3C/svg%3E")
 
 
 def build(p, kv):
