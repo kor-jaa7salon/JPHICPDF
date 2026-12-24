@@ -63,7 +63,8 @@ body.guiding #dot, body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2
 }
 
 .hook{text-align:center; font-size:12px; font-weight:400; color:var(--sub); line-height:1.5; margin-bottom:10px; max-width:300px;}
-.hintline{font-size:16px; color:var(--ink); font-weight:600; margin-bottom:18px; line-height:1.5; max-width:290px; text-align:center;}
+.hintline{font-size:16px; color:var(--ink); font-weight:600; margin-bottom:18px; line-height:1.5; max-width:290px; text-align:center; word-break:keep-all;}
+.hintline .num{white-space:nowrap;} /* ②와 바로 뒤 낱말이 떨어지지 않게 */
 
 .primaryTag{font-size:13px; color:var(--sub); margin-top:8px;}
 .morphbox{position:relative; height:190px; width:100%; display:flex; align-items:center; justify-content:center; margin:14px 0; opacity:1; transition:opacity .5s ease;}
@@ -336,10 +337,10 @@ function drawGuide(){ // 자리는 실제 단어 화면과 같다: 단어는 정
     + text(x,by-66,'고르면 다음 단어로') + dash(`M${x-34} ${by-56}L${x-50} ${by-28}`) + dash(`M${x+34} ${by-56}L${x+50} ${by-28}`)
     + box(x-106,by-17,98,34,17) + text(x-57,by+5,'몰라요',13,600) + box(x+8,by-17,98,34,17) + text(x+57,by+5,'알아요',13,600);
 }
-function openGuide(on){
+function openGuide(on){ // 물음표를 눌렀을 때만 나온다
   guide.classList.toggle('guide-hidden', !on);
   document.body.classList.toggle('guiding', on); // 점 캐릭터가 안내 위로 올라온다
-  if(on) drawGuide(); else localStorage.setItem('wordsec_guide','off'); // 저절로 나오는 건 처음 한 번만
+  if(on) drawGuide();
 }
 guide.onclick=e=>{ if(!e.target.closest('.guideDot')) openGuide(false); };
 addEventListener('resize', ()=>{ if(!guide.classList.contains('guide-hidden')) drawGuide(); });
@@ -459,8 +460,8 @@ function slideHTML(w, i){
   return `
   <div class="slide" data-i="${i}" data-en="${w.en}">
     <div class="half top">
-    <div class="hook accessory">${w.meaning1 ? `첫 뜻은 <b>(1) ${w.meaning1}</b>` : TAGLINES[i % TAGLINES.length]}</div>
-    <div class="hintline accessory">${w.context || ''}</div>
+    <div class="hook accessory">${w.meaning1 ? `첫 뜻은 <b>① ${w.meaning1}</b>` : TAGLINES[i % TAGLINES.length]}</div>
+    <div class="hintline accessory">${(w.context || '').replace(/[①-⑨]\S+/g, '<span class="num">$&</span>')}</div>
     </div>
     <div class="morphbox" id="box-${i}">
       <span class="mtext en" id="en-${i}" style="opacity:0; font-family:${font}; ${idiomStyle}"></span>
@@ -523,6 +524,7 @@ function pick(b){
   const i = +b.dataset.i;
   if(navigator.vibrate) navigator.vibrate(8);
   sessionVotes[deck[i].en] = b.dataset.v;
+  saveNow();
   showPick(i);
   window.Dot?.[b.dataset.v]();
   picking = true;
@@ -649,6 +651,20 @@ function nextExample(){
 }
 document.getElementById('exSwipeBtn').onclick = nextExample;
 
+/* ---------- 보던 자리 기억: 문의나 홈에 다녀와도 같은 단어, 같은 자리에서 잇는다 (창을 닫으면 지워진다) ---------- */
+const SS_NOW='wordsec_now';
+function saveNow(){
+  try{ sessionStorage.setItem(SS_NOW, JSON.stringify({code:window.__setCode, first:window.__setFirstWord, deck, at:curIdx, votes:sessionVotes, counted, added:[...addedNow]})); }catch(e){}
+}
+function clearNow(){ try{ sessionStorage.removeItem(SS_NOW); }catch(e){} }
+function restoreNow(){ // 이어 갈 자리. 없으면 0
+  let s=null; try{ s=JSON.parse(sessionStorage.getItem(SS_NOW)); }catch(e){}
+  if(!s || s.code!==window.__setCode || !s.deck?.length) return 0;
+  deck = s.deck; window.__setFirstWord = s.first; sessionVotes = s.votes;
+  Object.assign(counted, s.counted); s.added.forEach(en=>addedNow.add(en));
+  return Math.min(s.at, deck.length);
+}
+
 /* ---------- 활성 슬라이드 감지 ---------- */
 let io;
 /* ---------- 커스텀 스크롤 엔진 (ease-in-out) ---------- */
@@ -691,7 +707,7 @@ function scrollToIndex(target){
     const y = startY + (endY-startY)*easeInOut(p);
     track.style.transform = `translateY(${y}%)`;
     if(p<1){ requestAnimationFrame(frame); }
-    else { scrolling=false; curIdx=target; slideActivate(target); }
+    else { scrolling=false; curIdx=target; slideActivate(target); saveNow(); }
   }
   requestAnimationFrame(frame);
 }
@@ -699,19 +715,20 @@ function scrollToIndex(target){
 /* ---------- 부트 ---------- */
 async function boot(){
   deck = await buildDeck();
+  const at = restoreNow();
   motionCounter = 0;
   reels.innerHTML = `<div id="track">${deck.map((w,i)=>slideHTML(w,i)).join('')}${endSlideHTML()}</div>`;
   totalSlides = deck.length + 1;
-  curIdx = 0;
-  document.getElementById('track').style.transform = 'translateY(0)';
-  slideActivate(0);
+  curIdx = at;
+  document.getElementById('track').style.transform = `translateY(${-at*100}%)`;
+  slideActivate(at);
   document.getElementById('finishBtn').onclick = startSpellTest;
+  saveNow();
 
   // 시작 가이드
   const ds=document.getElementById('dotShow');
   ds.checked = !!window.Dot?.on;
   ds.onchange=()=> window.Dot?.show(ds.checked);
-  if(localStorage.getItem('wordsec_guide')!=='off') openGuide(true);
 
   // 휠/터치로 인덱스 이동
   let wheelLock=false;
@@ -738,6 +755,7 @@ async function boot(){
   });
 }
 function startSpellTest(){
+  clearNow();
   const queue = Object.keys(sessionVotes).filter(en=>sessionVotes[en]==='dont')
     .map(en=> deck.find(w=>w.en===en) || wrongPool.find(w=>w.en===en))
     .filter(w=>w && !w.isIdiom);
@@ -830,7 +848,6 @@ function renderEnd(){
         <div class="ko" id="wko-${k}"></div>
       </div>`).join('');
     layout();
-    attachBoardGesture();
     if(!demoDone) tapDemo();
   }
   function layout(){
@@ -884,6 +901,7 @@ function renderEnd(){
       if(!drag) return; drag=false;
       const dx=lx-sx, dy=ly-sy, dist=Math.hypot(dx,dy);
       if(dist<12){ if(startK>=0) openCard(startK); return; } // 이동 거의 없음 = 탭
+      if(!curList.length) return;
       if(openIdx>=0){ openIdx=-1; layout(); return; } // 열린 상태 스와이프 = 닫기
       if(Math.abs(dy)>36){ // 세로 스와이프 = 스크롤
         scrollOff = Math.min(Math.max(0, scrollOff + (dy<0?1:-1)), Math.max(0,curList.length-3));
@@ -906,6 +924,7 @@ function renderEnd(){
     document.getElementById('tabKnow').classList.toggle('on', !dark);
     drawList();
   }
+  attachBoardGesture(); // 한 번만. 탭을 바꿀 때마다 붙이면 한 번 눌러도 열렸다 바로 닫힌다
   setNav('review');
   document.getElementById('nav').insertAdjacentHTML('beforeend', `<div class="setInfo"><span>${setTitle}</span><span class="setdate">${dateStr}</span></div>`);
   showTab(filterDark);
