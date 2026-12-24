@@ -25,10 +25,14 @@ body.from-home #app{animation:slideInRight .45s cubic-bezier(.25,.8,.35,1) forwa
 #topRight button{width:34px; height:34px; border-radius:50%; background:var(--card); border:1px solid var(--track); color:var(--ink); display:flex; align-items:center; justify-content:center; transition:background .3s, border-color .3s, color .3s;}
 body.screen-dark #topRight button{background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.25); color:#fff;}
 
-#dots{position:fixed; right:8px; top:50%; transform:translateY(-50%); z-index:55; display:flex; flex-direction:column; gap:6px;}
-.dot{width:5px; height:5px; border-radius:50%; background:var(--track); transition:background .3s;}
-.dot.on{background:var(--accent); height:16px; border-radius:4px;}
-body.screen-dark .dot{background:rgba(255,255,255,.2);}
+/* 지금 어디인지: 단어 3/15 › 테스트 › 복습 */
+#nav{position:fixed; top:0; left:0; right:0; max-width:480px; margin:0 auto; z-index:56; height:62px; padding:14px 16px 0; font-size:13px; line-height:34px; color:var(--sub); pointer-events:none; white-space:nowrap;}
+#nav b{color:var(--ink); font-weight:800; font-variant-numeric:tabular-nums;}
+#nav i{font-style:normal; opacity:.5; margin:0 5px;}
+#nav .bar{position:absolute; top:0; left:0; right:0; height:4px; background:var(--track);}
+#nav .bar span{display:block; height:100%; background:var(--accent); transition:width .35s ease;}
+#nav.solid{background:var(--bg);}
+body.screen-dark #nav{--bg:#16193e; --ink:#fff; --sub:#A9A8BE; --track:#2c3160; --accent:#8ECBEE;}
 
 #reels{height:100%; overflow:hidden; position:relative;}
 #reels::-webkit-scrollbar{display:none;}
@@ -81,22 +85,13 @@ body.screen-dark .dot{background:rgba(255,255,255,.2);}
 @keyframes exL{to{opacity:0; transform:translateX(-14px);}}
 @keyframes exR{to{opacity:0; transform:translateX(14px);}}
 
-.darkToggle{position:relative; width:101px; height:45px; border-radius:999px; border:none;
-  background:#8ECBEE; margin-top:20px; padding:0; transition:background 1s;}
-.darkToggle.dark{background:#282f59;}
-.darkToggle .knob{position:absolute; top:4px; left:4px; width:37px; height:37px; border-radius:50%;
-  background:#FFD400; font-size:18px; display:flex; align-items:center; justify-content:center;
-  transition:left 1s cubic-bezier(.34,1.56,.64,1); box-shadow:0 2px 8px rgba(0,0,0,.2);}
-.darkToggle.dark .knob{left:60px;}
-@keyframes knobSpin{from{transform:rotate(0deg) scale(1);} to{transform:rotate(360deg) scale(1);}}
-@keyframes knobLand{0%{transform:scale(1);} 45%{transform:scale(1.18);} 100%{transform:scale(1);}}
-.darkToggle .knob.spinning{animation:knobSpin 1s linear;}
-.darkToggle .knob.land{animation:knobLand .3s ease-out;}
-.darkToggle .label{position:absolute; top:50%; transform:translateY(-50%); font-size:13px; color:#fff; text-align:center;
-  opacity:0; transition:opacity .35s ease; pointer-events:none;}
-.darkToggle .label.show{opacity:1;}
-.darkToggle .label.r{left:41px; width:52px; font-weight:800;}
-.darkToggle .label.l{left:4px; width:52px; font-weight:400;}
+/* 몰라요 / 알아요: 누르면 고르고 바로 다음 단어로 */
+.picks{display:flex; gap:10px; margin-top:20px;}
+.pick{width:132px; height:50px; border-radius:16px; border:2px solid transparent; font-family:inherit; font-size:16px; font-weight:800; color:#fff; transition:transform .15s, border-color .15s, opacity .2s;}
+.pick.dont{background:#282f59;} .pick.know{background:#8ECBEE; color:#10243a;}
+.pick:active{transform:scale(.95);}
+.pick.on{border-color:#FFD400;}
+.picks.chosen .pick:not(.on){opacity:.45;}
 
 #guide{position:fixed; inset:0; z-index:120; background:rgba(0,0,0,.15); display:flex; align-items:center; justify-content:center;}
 #guide.guide-hidden{display:none;}
@@ -108,7 +103,9 @@ body.screen-dark .dot{background:rgba(255,255,255,.2);}
 #exampleView{position:fixed; inset:0; z-index:65; background:#16193e; color:#fff; padding:26px; touch-action:none;
   transform:translateX(100%); transition:transform .42s cubic-bezier(.34,1.28,.5,1), background .3s; display:flex; flex-direction:column;}
 #exampleView.show{transform:translateX(0);}
-#exBack{align-self:flex-start; color:rgba(255,255,255,.7); font-size:30px; line-height:1; margin-bottom:30px; width:34px; height:34px; display:flex; align-items:center; justify-content:center; margin-left:-6px;}
+#exBack{align-self:flex-start; color:#fff; font-size:15px; margin:-5px 0 25px -6px; min-height:44px; display:flex; align-items:center; gap:8px; cursor:pointer;}
+#exBack b{font-size:30px; font-weight:400; line-height:1; margin-top:-4px;}
+#exampleView.single .exDots, #exampleView.single #exSwipeBtn{display:none;} /* 예문이 1개면 넘길 것이 없다 */
 .exDots{display:flex; gap:5px; align-self:center; margin-bottom:6px;}
 .exDots i{width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.25);}
 .exDots i.on{background:#fff;}
@@ -145,8 +142,8 @@ body.screen-dark .dot{background:rgba(255,255,255,.2);}
 .flash-pop{font-size:12px; color:var(--gold); margin-top:8px; font-weight:800; opacity:0;}
 .flash-pop.show{opacity:1;}
 
-#end{position:absolute; inset:0; overflow-y:auto; padding:24px 20px 40px; background:var(--bg); transition:background .3s;}
-.endHeader{display:flex; align-items:center; justify-content:space-between; margin-bottom:22px;}
+#end{position:absolute; inset:0; overflow-y:auto; padding:70px 20px 40px; background:var(--bg); transition:background .3s;}
+.endHeader{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
 .endHeadL{text-align:left;}
 #end h2{font-size:15px; font-weight:500; margin-bottom:4px; color:#161616; opacity:.85; text-align:left;}
 #end .setdate{font-size:11px; color:#161616; opacity:.45; text-align:left;}
@@ -160,14 +157,13 @@ body.screen-dark .dot{background:rgba(255,255,255,.2);}
 #end > *:nth-child(4){animation-delay:.29s;}
 #end > *:nth-child(n+5){animation-delay:.37s;}
 #end.dark{background:#16193e; color:#fff;}
-.endToggle{position:relative; width:101px; height:45px; border-radius:999px; border:none; background:#8ECBEE; transition:background 1s; flex:0 0 auto;}
-.endToggle.dark{background:#282f59;}
-.endToggle .knob{position:absolute; top:4px; left:4px; width:37px; height:37px; border-radius:50%; background:#FFD400; font-size:18px;
-  display:flex; align-items:center; justify-content:center; transition:left 1s cubic-bezier(.34,1.56,.64,1), background .5s; box-shadow:0 2px 8px rgba(0,0,0,.2);}
-.endToggle.dark .knob{left:60px; background:#D7E3FF;}
-.endToggle .elabel{position:absolute; top:50%; transform:translateY(-50%); font-size:13px; color:#fff; text-align:center;}
-.endToggle .elabel.r{left:41px; width:52px; font-weight:800;} .endToggle .elabel.l{left:4px; width:52px; font-weight:400; display:none;}
-.endToggle.dark .elabel.r{display:none;} .endToggle.dark .elabel.l{display:block;}
+/* 마지막 화면 탭 */
+.endTabs{display:flex; gap:6px; padding:5px; margin-bottom:24px; border-radius:16px; background:rgba(0,0,0,.07);}
+.endTabs button{flex:1; min-height:44px; border:none; border-radius:12px; background:transparent; font-family:inherit; font-size:14px; font-weight:700; color:var(--sub);}
+.endTabs button.on{background:var(--card); color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.12);}
+#end.dark .endTabs{background:rgba(255,255,255,.08);}
+#end.dark .endTabs button{color:#A9A8BE;}
+#end.dark .endTabs button.on{background:#3a4568; color:#fff;}
 
 /* 카드 스택: absolute + translateY (접힘 기본, 탭하면 펼침) */
 #stackList{position:relative; margin:10px auto 30px; width:210px;}
@@ -201,9 +197,9 @@ body.screen-dark .dot{background:rgba(255,255,255,.2);}
     <button id="guideBtn" aria-label="사용법"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/></svg></button>
     <button id="csBtn" aria-label="문의"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
   </div>
-  <div id="dots"></div>
   <div id="reels"></div>
 </div>
+<div id="nav"></div>
 <div id="guide" class="guide-hidden">
   <div class="guideCard">
     <img class="guideImg" src="https://img.jphic.co.kr/wordsec/img/user_guide.png?v=7" alt="사용법">
@@ -212,7 +208,7 @@ body.screen-dark .dot{background:rgba(255,255,255,.2);}
   </div>
 </div>
 <div id="exampleView">
-  <span id="exBack">‹</span>
+  <span id="exBack" role="button"><b>‹</b>단어로 돌아가기</span>
   <div class="exDots" id="exDots"></div>
   <div class="exBody">
     <div class="exEn" id="exEnText"></div>
@@ -297,7 +293,7 @@ function csvToWords(text){
     if(!lines[i].trim()) continue;
     const cols=parseCsvLine(lines[i]); const o={};
     head.forEach((h,k)=>o[h.trim()]=(cols[k]||'').trim());
-    rows.push({en:o.en, meaning1:o.meaning1, meaning:(o.meaning||'').replace(/([①-⑨]) /g,'$1\u00a0'), context:o.context,
+    rows.push({en:o.en, meaning1:o.meaning1, meaning:(o.meaning||'').replace(/([①-⑨]) /g,'$1\u00a0'), context:o.context, sense:+o.sense||0,
       example:[o.example1,o.example2,o.example3].filter(Boolean)});
   }
   return rows.filter(w=>w.en);
@@ -311,6 +307,7 @@ function parseCsvLine(line){
   out.push(cur); return out;
 }
 let deck=[];
+let poolWords = new Set();
 async function buildDeck(){
   const code = new URLSearchParams(location.search).get('set');
   window.__setCode = code || 'SET';
@@ -322,9 +319,17 @@ async function buildDeck(){
       if(r.ok){ const words = csvToWords(await r.text()); if(words.length) pool = words; }
     }catch(e){}
   }
-  const newWords = [...pool].sort(()=>Math.random()-0.5).slice(0,15);
+  poolWords = new Set(pool.map(w=>w.en));
+  // 처음 여는 세트면 예전 학습 기록에서 본 단어를 가져온다
+  const seenAll = lj('wordsec_seen', {});
+  if(code && !seenAll[code]){ seenAll[code] = pool.filter(w=>wordStats[w.en]).map(w=>w.en); sj('wordsec_seen', seenAll); }
+  const seen = new Set(seenAll[code] || []);
+  const mix = a=> [...a].sort(()=>Math.random()-0.5);
+  // 안 본 단어 먼저, 모자라면 본 단어로 채운다
+  const newWords = [...mix(pool.filter(w=>!seen.has(w.en))), ...mix(pool.filter(w=>seen.has(w.en)))].slice(0,15);
   window.__setFirstWord = newWords[0]?.en || '';
-  const reviewWords = wrongPool.sort(()=>Math.random()-0.5).slice(0,5);
+  const picked = new Set(newWords.map(w=>w.en));
+  const reviewWords = mix(wrongPool.filter(w=>!picked.has(w.en))).slice(0,5);
   return [...newWords, ...reviewWords].sort(()=>Math.random()-0.5);
 }
 
@@ -384,7 +389,7 @@ function playExit(el, cb){
 
 /* ---------- 렌더 ---------- */
 const reels = document.getElementById('reels');
-const dotsEl = document.getElementById('dots');
+
 
 const FONTS = ["'Poppins',sans-serif","'DM Serif Display',serif","'Bebas Neue',sans-serif","'Caveat',cursive","'Space Grotesk',sans-serif"];
 function slideHTML(w, i){
@@ -401,25 +406,27 @@ function slideHTML(w, i){
       <span class="mtext ko${(w.meaning||'').length>24 ? ' long' : ''}" id="ko-${i}" style="opacity:0; display:none"></span>
     </div>
     <div class="half">
-    <button class="darkToggle accessory" id="dt-${i}" data-i="${i}">
-      <span class="knob" id="dtknob-${i}">☀️</span>
-      <span class="label r show">got it</span>
-      <span class="label l">again</span>
-    </button>
+    <div class="picks accessory" id="pk-${i}">
+      <button class="pick dont" data-i="${i}" data-v="dont">🌙 몰라요</button>
+      <button class="pick know" data-i="${i}" data-v="know">☀️ 알아요</button>
+    </div>
     </div>
   </div>`;
 }
 function endSlideHTML(){
   return `<div class="slide" data-i="end">
     <div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;">
-      <div style="font-size:19px;font-weight:400;">오늘 준비된 단어 끝</div>
-      <button class="big-btn" id="finishBtn">학습 마무리</button>
+      <div style="font-size:19px;font-weight:700;" id="finishHead"></div>
+      <div style="font-size:14px;line-height:1.6;color:var(--sub);" id="finishSub"></div>
+      <button class="big-btn" id="finishBtn"></button>
     </div></div>`;
 }
-function renderDots(){
-  const n = deck.length+1;
-  const active = window.__activeIdx || 0;
-  dotsEl.innerHTML = Array.from({length:n}).map((_,i)=>`<div class="dot ${i===active?'on':''}"></div>`).join('');
+function setNav(stage, n, total){
+  const label = {word:'단어', test:'테스트', review:'복습'};
+  const nav = document.getElementById('nav');
+  nav.classList.toggle('solid', stage==='review');
+  nav.innerHTML = (total ? `<div class="bar"><span style="width:${n/total*100}%"></span></div>` : '')
+    + Object.keys(label).map(k=> k===stage ? `<b>${label[k]}${total?` ${n} / ${total}`:''}</b>` : label[k]).join('<i>›</i>');
 }
 
 /* ---------- 단어 탭 => 영/한 전환 ---------- */
@@ -441,40 +448,50 @@ function initWord(i){
   };
 }
 
-/* ---------- 밝기 토글 = 몰라요 표시, 다음 단어는 항상 브라이트 ---------- */
-reels.addEventListener('click', e=>{
-  const dt = e.target.closest('.darkToggle');
-  if(!dt) return;
-  e.stopPropagation();
+/* ---------- 몰라요 / 알아요 ---------- */
+let picking = false;
+function showPick(i){
+  const v = sessionVotes[deck[i].en], box = document.getElementById('pk-'+i);
+  box.classList.toggle('chosen', !!v);
+  box.querySelectorAll('.pick').forEach(b=> b.classList.toggle('on', b.dataset.v===v));
+  document.querySelector(`.slide[data-i="${i}"]`).classList.toggle('dark-local', v==='dont');
+  document.body.classList.toggle('screen-dark', v==='dont');
+}
+reels.addEventListener('click', e=> pick(e.target.closest('.pick')));
+function pick(b){
+  if(!b || picking || scrolling) return;
+  const i = +b.dataset.i;
   if(navigator.vibrate) navigator.vibrate(8);
-  const i = +dt.dataset.i;
-  const slideEl = document.querySelector(`.slide[data-i="${i}"]`);
-  const nowDark = slideEl.classList.toggle('dark-local');
-  document.body.classList.toggle('screen-dark', nowDark); // 전면 UI도 즉시 다크 동기화
-  dt.classList.toggle('dark', nowDark); // 위치 이동 즉시 시작(1s transition)
-  const kn = document.getElementById('dtknob-'+i);
-  kn.classList.remove('spinning'); void kn.offsetWidth; kn.classList.add('spinning');
-  const labelR = dt.querySelector('.label.r'), labelL = dt.querySelector('.label.l');
-  const hiding = nowDark ? labelR : labelL, showing = nowDark ? labelL : labelR;
-  hiding.classList.remove('show'); // 즉시 디졸브 아웃
-  setTimeout(()=>{ kn.textContent = nowDark ? '🌙' : '☀️'; kn.style.background = nowDark ? '#D7E3FF' : '#FFD400'; }, 500); // 50% 지점 아이콘/색 전환
-  setTimeout(()=>{
-    kn.classList.remove('spinning');
-    kn.classList.add('land'); setTimeout(()=>kn.classList.remove('land'), 300);
-    showing.classList.add('show'); // 도착 후 디졸브 인
-  }, 1000);
-});
+  sessionVotes[deck[i].en] = b.dataset.v;
+  showPick(i);
+  picking = true;
+  setTimeout(()=>{ picking = false; if(curIdx===i) scrollToIndex(i+1); }, 380); // 고른 것이 보인 뒤 넘어간다
+}
 
-function finalizeVote(i){
+/* 본 단어 기록: 세트 화면의 진행률과 '안 본 단어 먼저'에 쓴다 */
+const LS_SEEN='wordsec_seen';
+function markSeen(en){
+  const code = window.__setCode;
+  if(!poolWords.has(en)) return;
+  const seen = lj(LS_SEEN, {}), list = seen[code] || [];
+  if(!list.includes(en)){ list.push(en); seen[code]=list; sj(LS_SEEN, seen); }
+}
+const counted = {}; // 같은 단어를 오가도 한 번만 센다
+function finalizeVote(i, forward){
   const w = deck[i]; if(!w) return;
-  const slideEl = document.querySelector(`.slide[data-i="${i}"]`);
-  const isDark = slideEl && slideEl.classList.contains('dark-local');
-  const vote = isDark ? 'dont' : 'know';
-  sessionVotes[w.en]=vote;
+  if(!sessionVotes[w.en]){
+    if(!forward) return;
+    sessionVotes[w.en] = 'dont'; // 고르지 않고 넘기면 모르는 단어로 둔다
+  }
+  const vote = sessionVotes[w.en];
+  markSeen(w.en);
+  if(counted[w.en]===vote) return;
   const st = wordStats[w.en] || {know:0, dont:0};
-  if(vote==='know'){ st.know++; wrongPool = wrongPool.filter(p=>p.en!==w.en); }
+  if(counted[w.en]) st[counted[w.en]]--;
+  counted[w.en] = vote;
+  st[vote]++;
+  if(vote==='know') wrongPool = wrongPool.filter(p=>p.en!==w.en);
   else{
-    st.dont++;
     const existing = wrongPool.find(p=>p.en===w.en);
     if(existing) existing.misses=(existing.misses||1)+1;
     else wrongPool.push({en:w.en, meaning:w.meaning, example:w.example, subject:w.subject, misses:1});
@@ -485,20 +502,35 @@ function finalizeVote(i){
 /* ---------- 왼쪽 스와이프: 풀스크린 예문뷰(3개 순환) ---------- */
 let exI = 0, exWordI = null;
 const EX_BG = ['#16193e','#1e2140','#12233a']; // 예문 1·2·3 배경
+const IRREGULAR = {bear:'bore|borne', break:'broke|broken', bring:'brought', drive:'drove|driven', draw:'drew|drawn', grow:'grew|grown', hang:'hung', ring:'rang|rung', tear:'tore|torn'};
+function wordForms(en){ // 예문 속 활용형: applied, dropped, making, broke …
+  const f = [en+'(?:s|es|ed|d|ing|er|est)?', en+en.slice(-1)+'(?:ed|ing)'];
+  if(en.endsWith('y')) f.push(en.slice(0,-1)+'(?:ies|ied)');
+  if(en.endsWith('e')) f.push(en.slice(0,-1)+'ing');
+  if(IRREGULAR[en]) f.push(IRREGULAR[en]);
+  return new RegExp('\\b('+f.join('|')+')\\b', 'i');
+}
+function meaningHTML(w){ // 뜻이 여러 개면 이 예문에 쓰인 뜻(sense)에만 하이라이트
+  const parts = w.meaning.split(' / ');
+  if(parts.length<2) return `<span class="hl" id="hlKo">${w.meaning}</span>`;
+  const mark = w.sense ? '①②③④⑤'[w.sense-1] : '';
+  return parts.map(t=> `<div>${mark && t[0]===mark ? `<span class="hl" id="hlKo">${t}</span>` : t}</div>`).join('');
+}
 function renderExample(){
   const w = deck[exWordI]; if(!w) return;
   const sentence = w.example[exI];
   document.getElementById('exampleView').style.background /* per-ex bg */ = EX_BG[exI] || EX_BG[0];
-  const re = new RegExp('\\b('+w.en+'(?:s|es|ed|ing|d)?)\\b', 'i'); // 목표단어 어형변화까지만
+  const re = wordForms(w.en);
   const enHtml = sentence.replace(re, m=>`<span class="hl" id="hlEn">${m}</span>`);
   document.getElementById('exEnText').innerHTML = enHtml;
-  document.getElementById('exKoText').innerHTML = `<span class="hl" id="hlKo">${w.meaning}</span>`;
+  document.getElementById('exKoText').innerHTML = meaningHTML(w);
+  document.getElementById('exampleView').classList.toggle('single', w.example.length<2);
   document.getElementById('exDots').innerHTML = w.example.map((_,k)=>`<i class="${k===exI?'on':''}"></i>`).join('');
   const hlEn=document.getElementById('hlEn'), hlKo=document.getElementById('hlKo');
-  if(hlEn) hlEn.classList.remove('draw'); hlKo.classList.remove('draw');
+  if(hlEn) hlEn.classList.remove('draw'); if(hlKo) hlKo.classList.remove('draw');
   requestAnimationFrame(()=>{
     if(hlEn) hlEn.classList.add('draw');
-    setTimeout(()=> hlKo.classList.add('draw'), 300);
+    if(hlKo) setTimeout(()=> hlKo.classList.add('draw'), 300);
   });
 }
 function openExample(i){
@@ -539,8 +571,9 @@ exView.addEventListener('pointercancel', endExSwipe);
 exView.addEventListener('touchstart', e=>{ const t=e.touches[0]; exStart(t.clientX, t.clientY); }, {passive:true});
 exView.addEventListener('touchmove', e=>{ const t=e.touches[0]; exMove(t.clientX, t.clientY); }, {passive:true});
 exView.addEventListener('touchend', endExSwipe);
-document.getElementById('exBack').onclick = closeExample; // 스와이프 실패 대비 탭 폴백
+document.getElementById('exBack').onclick = ()=>closeExample(); // 스와이프 실패 대비 탭 폴백
 function nextExample(){
+  if(deck[exWordI].example.length<2) return;
   exI = (exI+1) % deck[exWordI].example.length;
   if(navigator.vibrate) navigator.vibrate(8);
   renderExample();
@@ -550,49 +583,41 @@ document.getElementById('exSwipeBtn').onclick = nextExample;
 
 /* ---------- 활성 슬라이드 감지 ---------- */
 let io;
-const activated = new Set();
 /* ---------- 커스텀 스크롤 엔진 (ease-in-out) ---------- */
 let curIdx = 0, totalSlides = 0, scrolling = false;
 function slideActivate(i){
-  window.__activeIdx = i;
-  renderDots();
   const slideEl = document.querySelector(`.slide[data-i="${i}"]`);
-  if(!slideEl || i>=deck.length) return; // end 슬라이드
-  const firstVisit = !activated.has(i);
-  if(firstVisit){
-    slideEl.classList.remove('dark-local');
+  if(i>=deck.length){ // 끝 화면
+    setNav('word', deck.length, deck.length);
     document.body.classList.remove('screen-dark');
-    const dt = document.getElementById('dt-'+i);
-    if(dt){
-      dt.classList.remove('dark');
-      const kn=document.getElementById('dtknob-'+i); if(kn){ kn.textContent='☀️'; kn.style.background='#FFD400'; kn.classList.remove('spinning','land'); }
-      const lr=dt.querySelector('.label.r'), ll=dt.querySelector('.label.l');
-      if(lr) lr.classList.add('show'); if(ll) ll.classList.remove('show');
-    }
-  } else {
-    document.body.classList.toggle('screen-dark', slideEl.classList.contains('dark-local'));
+    const n = deck.filter(w=>sessionVotes[w.en]==='dont' && !w.isIdiom).length;
+    document.getElementById('finishHead').textContent = '단어를 다 봤어!';
+    document.getElementById('finishSub').textContent = n ? `모르는 단어 ${n}개를 영어로 써 볼 차례야` : '전부 아는 단어야. 카드로 한 번 더 볼까?';
+    document.getElementById('finishBtn').textContent = n ? '테스트 시작' : '복습하기';
+    return;
   }
-  activated.add(i);
+  setNav('word', i+1, deck.length);
+  showPick(i);
   slideEl.classList.remove('fading','enter'); void slideEl.offsetWidth; slideEl.classList.add('enter');
   initWord(i);
 }
-function slideDeactivate(i){
+function slideDeactivate(i, forward){
   if(i>=deck.length) return;
-  finalizeVote(i);
+  finalizeVote(i, forward);
   const slideEl = document.querySelector(`.slide[data-i="${i}"]`);
   if(slideEl){ slideEl.classList.remove('enter'); slideEl.classList.add('fading'); }
 }
 function easeInOut(t){ return t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; } // cubic ease-in-out
 function scrollToIndex(target){
   target = Math.max(0, Math.min(totalSlides-1, target));
-  if(target===curIdx || scrolling) return;
+  if(target===curIdx || scrolling || picking) return;
   scrolling = true;
   const track = document.getElementById('track');
   // 픽셀이 아니라 화면 높이의 %로 옮긴다: 주소창이 접히거나 화면이 돌아가도 어긋나지 않는다
   const startY = -curIdx*100, endY = -target*100;
   const prev = curIdx;
   const dur = 620, t0 = performance.now();
-  slideDeactivate(prev); // 이동 시작과 함께 이전 페이드아웃
+  slideDeactivate(prev, target>prev); // 이동 시작과 함께 이전 페이드아웃
   function frame(now){
     const p = Math.min(1, (now-t0)/dur);
     const y = startY + (endY-startY)*easeInOut(p);
@@ -611,7 +636,6 @@ async function boot(){
   totalSlides = deck.length + 1;
   curIdx = 0;
   document.getElementById('track').style.transform = 'translateY(0)';
-  renderDots();
   slideActivate(0);
   document.getElementById('finishBtn').onclick = startSpellTest;
 
@@ -635,6 +659,8 @@ async function boot(){
   reels.addEventListener('touchstart', e=>{ tx0=e.touches[0].clientX; ty0=e.touches[0].clientY; tmoved=false; }, {passive:true});
   reels.addEventListener('touchmove', e=>{ if(Math.abs(e.touches[0].clientY-ty0)>10||Math.abs(e.touches[0].clientX-tx0)>10) tmoved=true; }, {passive:true});
   reels.addEventListener('touchend', e=>{
+    const b = e.target.closest('.pick');
+    if(!tmoved && b){ e.preventDefault(); pick(b); return; } // 넘긴 직후 click이 빠지는 일이 없게 손을 뗄 때 바로 처리
     if(!tmoved || scrolling) return;
     const dx = e.changedTouches[0].clientX - tx0;
     const dy = e.changedTouches[0].clientY - ty0;
@@ -654,9 +680,11 @@ function startSpellTest(){
   function draw(){
     if(qi>=queue.length) return renderEnd();
     const w = queue[qi];
+    document.body.classList.remove('screen-dark');
+    setNav('test', qi+1, queue.length);
     app.innerHTML = `
       <div class="spell-wrap">
-        <div class="spell-tag">메타인지 테스트 · ${qi+1}/${queue.length}</div>
+        <div class="spell-tag">모르는 단어를 영어로 써 봐</div>
         <div class="spell-card">
           <div class="ko">${w.meaning}</div>
           <input id="spellInput" placeholder="영어로 써보세요" autocomplete="off" autocapitalize="off">
@@ -693,6 +721,7 @@ function renderEnd(){
   const dontList = Object.keys(sessionVotes).filter(en=>sessionVotes[en]==='dont')
     .map(en=> deck.find(w=>w.en===en) || {en, meaning:''});
   const today = new Date();
+  const left = Math.max(0, poolWords.size - (lj(LS_SEEN,{})[window.__setCode]||[]).length);
   const dateStr = `${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}.${String(today.getDate()).padStart(2,'0')}`;
   const setTitle = `#${window.__setCode||''} ${window.__setFirstWord||''} 세트`;
 
@@ -704,19 +733,18 @@ function renderEnd(){
         <h2>${setTitle}</h2>
         <div class="setdate">${dateStr}</div>
       </div>
-      <button class="endToggle" id="endFilter">
-        <span class="knob" id="endKnob">🌙</span>
-        <span class="elabel r">Got it!</span>
-        <span class="elabel l">Again!</span>
-      </button>
+    </div>
+    <div class="endTabs">
+      <button id="tabDont">🌙 모르는 단어 ${dontList.length}</button>
+      <button id="tabKnow">☀️ 아는 단어 ${knowList.length}</button>
     </div>
     <div id="stackList"></div>
     <button class="kakao-btn" id="kakaoBtn">저장안하면 날라감. 카톡으로 복사해</button>
     <button class="share-btn" id="homeBtn2">홈으로</button>
-    <button class="share-btn" id="restartBtn">현재 세트 다시 시작</button>
+    <button class="share-btn" id="restartBtn">${left ? `안 본 단어 이어서 하기 (${left}개 남음)` : '현재 세트 다시 시작'}</button>
   `;
 
-  let filterDark = true; // 기본: Again(모르는거) 표시
+  let filterDark = dontList.length>0; // 모르는 단어 먼저, 없으면 아는 단어
   const CARD_H=125, PEEK=42; // 겹침 2/3, 하단 1/3(42px) 노출
   let openIdx = -1, scrollOff = 0; // scrollOff: 위로 축적된 스크롤(카드 수)
   let curList = [];
@@ -724,7 +752,7 @@ function renderEnd(){
     curList = filterDark ? dontList : knowList;
     const wrap = document.getElementById('stackList');
     openIdx = -1; scrollOff = 0;
-    if(!curList.length){ wrap.style.height='60px'; wrap.innerHTML = `<p style="text-align:center; opacity:.5; font-size:13px;">${filterDark?'몰라요 표시한 단어 없음':'알아요 표시한 단어 없음'}</p>`; return; }
+    if(!curList.length){ wrap.style.height='60px'; wrap.innerHTML = `<p style="text-align:center; opacity:.5; font-size:13px;">${filterDark?'모르는 단어가 없어':'아는 단어가 없어'}</p>`; return; }
     wrap.innerHTML = curList.map((w,k)=>`
       <div class="wcard" id="wc-${k}" data-k="${k}">
         <div class="en">${w.en}</div>
@@ -799,29 +827,28 @@ function renderEnd(){
     wrap.addEventListener('touchmove', e=>{ const t=e.touches[0]; move(t.clientX,t.clientY); }, {passive:true});
     wrap.addEventListener('touchend', end);
   }
-  drawList();
-
-  const endFilter = document.getElementById('endFilter');
-  const endKnob = document.getElementById('endKnob');
-  end.classList.add('dark'); // 기본 Again 상태
-  endFilter.classList.add('dark');
-  endFilter.onclick = ()=>{
-    filterDark = !filterDark;
-    end.classList.toggle('dark', filterDark);
-    endFilter.classList.toggle('dark', filterDark);
-    endKnob.textContent = filterDark ? '🌙' : '☀️';
-    if(navigator.vibrate) navigator.vibrate(8);
+  function showTab(dark){
+    filterDark = dark;
+    end.classList.toggle('dark', dark);
+    document.body.classList.toggle('screen-dark', dark);
+    document.getElementById('tabDont').classList.toggle('on', dark);
+    document.getElementById('tabKnow').classList.toggle('on', !dark);
     drawList();
-  };
+  }
+  setNav('review');
+  showTab(filterDark);
+  const pickTab = dark=>{ if(dark===filterDark) return; if(navigator.vibrate) navigator.vibrate(8); showTab(dark); };
+  document.getElementById('tabDont').onclick=()=>pickTab(true);
+  document.getElementById('tabKnow').onclick=()=>pickTab(false);
 
   document.getElementById('restartBtn').onclick=()=>location.reload();
   document.getElementById('homeBtn2').onclick=()=>{ location.href='./index.html'; };
   const kb = document.getElementById('kakaoBtn');
   if(kb) kb.onclick=()=>{
     const code = window.__setCode || ('A'+Date.now().toString().slice(-4));
-    // 모르는 단어와 아는 단어를 모두 담는다 (전부 Got it이어도 단어가 빠지지 않게)
+    // 모르는 단어와 아는 단어를 모두 담는다 (전부 아는 단어여도 단어가 빠지지 않게)
     const block = (head, list)=> list.length ? `\n\n${head} ${list.length}개\n` + list.map(w=>`${w.en} : ${w.meaning}`).join('\n') : '';
-    const txt = `${setTitle} · ${dateStr}\nSET:${code}${block('🌙 Again', dontList)}${block('☀️ Got it', knowList)}`.replace(/\u00a0/g,' ');
+    const txt = `${setTitle} · ${dateStr}\nSET:${code}${block('🌙 모르는 단어', dontList)}${block('☀️ 아는 단어', knowList)}`.replace(/\u00a0/g,' ');
     const done = ()=>{ kb.textContent='복사됨! 카톡에 붙여넣기 해'; };
     const fallback = ()=>{ // 인앱 브라우저가 클립보드를 막을 때
       const ta=document.createElement('textarea'); ta.value=txt; ta.style.cssText='position:fixed;top:0;opacity:0;';
