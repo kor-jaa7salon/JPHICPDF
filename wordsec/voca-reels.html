@@ -32,7 +32,10 @@ body.screen-dark #topRight button{background:rgba(255,255,255,.1); border-color:
 #nav i{font-style:normal; opacity:.5; margin:0 5px;}
 #nav .bar{position:absolute; top:0; left:0; right:0; height:4px; background:var(--track);}
 #nav .bar span{display:block; height:100%; background:var(--accent); transition:width .35s ease;}
-#nav.solid{background:var(--bg);}
+#nav.solid{background:var(--bg); display:flex; justify-content:space-between; gap:14px;}
+#nav .setInfo{min-width:0; padding-top:1px; text-align:right; font-size:13px; line-height:17px; color:var(--ink);}
+#nav .setInfo span{display:block; overflow:hidden; text-overflow:ellipsis;}
+#nav .setInfo .setdate{font-size:11px; color:var(--sub);}
 body.screen-dark #nav{--bg:#16193e; --ink:#fff; --sub:#A9A8BE; --track:#2c3160; --accent:#8ECBEE;}
 
 #reels{height:100%; overflow:hidden; position:relative;}
@@ -161,13 +164,9 @@ body.screen-dark #nav{--bg:#16193e; --ink:#fff; --sub:#A9A8BE; --track:#2c3160; 
   .spell-skip{margin-top:2px;}
 }
 
-#end{position:absolute; inset:0; overflow-y:auto; padding:70px 20px 40px; background:var(--bg); transition:background .3s;}
-.endHeader{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
-.endHeadL{text-align:left;}
-#end h2{font-size:15px; font-weight:500; margin-bottom:4px; color:#161616; opacity:.85; text-align:left;}
-#end .setdate{font-size:11px; color:#161616; opacity:.45; text-align:left;}
-#end.dark h2{color:#fff;}
-#end.dark .setdate{color:#fff;}
+#end{position:absolute; inset:0; overflow-y:auto; padding:70px 20px calc(env(safe-area-inset-bottom) + 100px); background:var(--bg); transition:background .3s;}
+.endTip{margin-bottom:10px; font-size:14px; line-height:1.5; text-align:center; color:var(--sub); word-break:keep-all;}
+#end.dark .endTip{color:#A9A8BE;}
 @keyframes dissolveUp{from{opacity:0; transform:translateY(10px); filter:blur(3px);} to{opacity:1; transform:translateY(0); filter:blur(0);}}
 #end > *{opacity:0; animation:dissolveUp .5s ease forwards;}
 #end > *:nth-child(1){animation-delay:.05s;}
@@ -204,9 +203,16 @@ body.screen-dark #nav{--bg:#16193e; --ink:#fff; --sub:#A9A8BE; --track:#2c3160; 
 .wcard.open{height:auto; min-height:125px; padding-bottom:14px;}
 .wcard.open .ko{width:100%; text-align:center; font-size:15px; line-height:1.35; word-break:keep-all;}
 .next-set{background:var(--card); border:1px dashed var(--track); border-radius:16px; padding:16px; margin-top:18px; text-align:center; font-size:13px; color:var(--sub);}
-.kakao-btn{margin:30px auto 0; display:block; width:260px; max-width:80%; background:#FEE500; color:#111; border:none; padding:13px; border-radius:14px; font-weight:500;}
+.kakaoBar{position:fixed; left:0; right:0; bottom:0; z-index:10; max-width:480px; margin:0 auto; padding:26px 20px calc(env(safe-area-inset-bottom) + 14px); background:linear-gradient(transparent, #F3F1ED 26px); pointer-events:none;}
+#end.dark .kakaoBar{background:linear-gradient(transparent, #16193e 26px);}
+.kakaoRow{display:flex; gap:8px; pointer-events:auto;}
+.kakaoRow .share-btn{flex:none; width:88px; margin:0; font-size:14px;}
+.kakao-btn{flex:1; min-height:50px; background:#FEE500; color:#111; border:none; border-radius:14px; font-size:15px; font-weight:700;}
+.kakaoToast{width:max-content; max-width:100%; margin:0 auto 10px; padding:11px 18px; border-radius:999px; background:#161616; color:#fff; font-size:14px; font-weight:600; word-break:keep-all; box-shadow:0 6px 18px rgba(0,0,0,.25);}
+#end.dark .kakaoToast{background:#fff; color:#161616;}
+.kakaoToast:empty{display:none;}
 .share-btn{margin:10px auto 0; display:block; width:260px; max-width:80%; background:var(--card); border:1px solid var(--track); color:var(--ink); padding:13px; border-radius:14px; font-weight:500;}
-#end.dark .share-btn{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.2); color:#fff;}
+#end.dark .share-btn{background:#2a315a; border-color:rgba(255,255,255,.2); color:#fff;}
 </style>
 </head>
 <body>
@@ -451,7 +457,7 @@ function setNav(stage, n, total){
   const nav = document.getElementById('nav');
   nav.classList.toggle('solid', stage==='review');
   nav.innerHTML = (total ? `<div class="bar"><span style="width:${n/total*100}%"></span></div>` : '')
-    + Object.keys(label).map(k=> k===stage ? `<b>${label[k]}${total?` ${n} / ${total}`:''}</b>` : label[k]).join('<i>›</i>');
+    + '<div>' + Object.keys(label).map(k=> k===stage ? `<b>${label[k]}${total?` ${n} / ${total}`:''}</b>` : label[k]).join('<i>›</i>') + '</div>';
 }
 
 /* ---------- 단어 탭 => 영/한 전환 ---------- */
@@ -764,20 +770,20 @@ function renderEnd(){
   document.getElementById('app').innerHTML = `<div id="end"></div>`;
   const end=document.getElementById('end');
   end.innerHTML = `
-    <div class="endHeader">
-      <div class="endHeadL">
-        <h2>${setTitle}</h2>
-        <div class="setdate">${dateStr}</div>
-      </div>
-    </div>
+    <p class="endTip">눌러서 골라 보고, 카톡으로 보내요</p>
     <div class="endTabs">
       <button id="tabDont">🌙 모르는 단어 ${dontList.length}</button>
       <button id="tabKnow">☀️ 아는 단어 ${knowList.length}</button>
     </div>
     <div id="stackList"></div>
-    <button class="kakao-btn" id="kakaoBtn">저장안하면 날라감. 카톡으로 복사해</button>
-    <button class="share-btn" id="homeBtn2">홈으로</button>
     <button class="share-btn" id="restartBtn">${left ? `남은 단어 ${left}개 이어서 하기` : '현재 세트 다시 시작'}</button>
+    <div class="kakaoBar">
+      <div class="kakaoToast" id="kakaoToast" role="status"></div>
+      <div class="kakaoRow">
+        <button class="kakao-btn" id="kakaoBtn">카톡으로 보내기</button>
+        <button class="share-btn" id="homeBtn2">홈으로</button>
+      </div>
+    </div>
   `;
 
   let filterDark = dontList.length>0; // 모르는 단어 먼저, 없으면 아는 단어
@@ -872,6 +878,7 @@ function renderEnd(){
     drawList();
   }
   setNav('review');
+  document.getElementById('nav').insertAdjacentHTML('beforeend', `<div class="setInfo"><span>${setTitle}</span><span class="setdate">${dateStr}</span></div>`);
   showTab(filterDark);
   const pickTab = dark=>{ if(dark===filterDark) return; if(navigator.vibrate) navigator.vibrate(8); showTab(dark); };
   document.getElementById('tabDont').onclick=()=>pickTab(true);
@@ -883,14 +890,18 @@ function renderEnd(){
   if(kb) kb.onclick=()=>{
     const code = window.__setCode || ('A'+Date.now().toString().slice(-4));
     // 모르는 단어와 아는 단어를 모두 담는다 (전부 아는 단어여도 단어가 빠지지 않게)
-    const block = (head, list)=> list.length ? `\n\n${head} ${list.length}개\n` + list.map(w=>`${w.en} : ${w.meaning}`).join('\n') : '';
+    const block = (head, list)=> list.length ? `\n\n${head} ${list.length}개\n\n` + list.map(w=>`· ${w.en} : ${w.meaning}`).join('\n\n') : '';
     const txt = `${setTitle} · ${dateStr}\nSET:${code}${block('🌙 모르는 단어', dontList)}${block('☀️ 아는 단어', knowList)}`.replace(/\u00a0/g,' ');
-    const done = ()=>{ kb.textContent='복사됨! 카톡에 붙여넣기 해'; };
+    const toast = msg=>{ // 버튼 바로 위에 잠깐 알려 준다
+      const t=document.getElementById('kakaoToast'); t.textContent=msg;
+      clearTimeout(kb._t); kb._t=setTimeout(()=>{ t.textContent=''; }, 4000);
+    };
+    const done = ()=> toast('복사됐어요. 카톡에 붙여 넣으세요');
     const fallback = ()=>{ // 인앱 브라우저가 클립보드를 막을 때
       const ta=document.createElement('textarea'); ta.value=txt; ta.style.cssText='position:fixed;top:0;opacity:0;';
       document.body.appendChild(ta); ta.select();
       const ok=document.execCommand('copy'); ta.remove();
-      if(ok) done(); else kb.textContent='복사가 안 됐어. 다시 눌러줘';
+      if(ok) done(); else toast('복사가 안 됐어요. 다시 눌러 주세요');
     };
     if(navigator.clipboard) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
   };

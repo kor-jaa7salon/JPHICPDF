@@ -12,8 +12,9 @@
 *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
 button,input,textarea{font-family:inherit;}
 html,body{height:100dvh; background:var(--bg); font-family:'Pretendard',sans-serif; color:var(--ink); overflow:hidden; overscroll-behavior:none;}
-#app{position:fixed; inset:0; max-width:480px; margin:0 auto; display:flex; flex-direction:column; justify-content:center; padding:26px;}
+#app{position:fixed; inset:0; max-width:480px; margin:0 auto; display:flex; flex-direction:column; padding:26px;}
 
+.topline,.selRow{position:relative; z-index:55;}
 .topline{text-align:center; font-size:13px; color:var(--sub); margin-bottom:20px;}
 #topRight{position:fixed; top:16px; right:16px; z-index:60; display:flex; gap:8px;}
 #topRight button{width:34px; height:34px; border-radius:50%; background:var(--card); border:1px solid var(--track); color:var(--sub); display:flex; align-items:center; justify-content:center;}
@@ -28,12 +29,13 @@ html,body{height:100dvh; background:var(--bg); font-family:'Pretendard',sans-ser
 .picker div{padding:14px; text-align:center; font-size:20px; font-weight:700; border-radius:12px; cursor:pointer;}
 .picker div.on{background:var(--ink); color:#fff;}
 
-#stackWrap{position:relative; flex:1 1 auto; min-height:320px;}
-.arrow{position:absolute; top:50%; transform:translateY(-50%); width:34px; height:34px; border-radius:50%;
+/* 카드가 화면 세로 정중앙에 온다. 아주 낮은 화면에서는 위쪽 글자와 겹치지 않게 내린다 */
+#stackWrap{--mid:max(50%, 245px); position:absolute; top:0; bottom:0; left:26px; right:26px;}
+.arrow{position:absolute; top:var(--mid); transform:translateY(-50%); width:34px; height:34px; border-radius:50%;
   background:var(--card); border:1px solid var(--track); color:var(--sub); font-size:16px; z-index:50;}
 .arrow.left{left:-6px;} .arrow.right{right:-6px;}
 
-.card{position:absolute; top:50%; left:50%; width:220px; height:280px; margin:-140px 0 0 -110px;
+.card{position:absolute; top:var(--mid); left:50%; width:220px; height:280px; margin:-140px 0 0 -110px;
   background:var(--card); border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,.12);
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   transition:transform .42s cubic-bezier(.32,.9,.35,1), opacity .42s cubic-bezier(.32,.9,.35,1);
