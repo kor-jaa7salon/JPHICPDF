@@ -179,6 +179,10 @@ body.screen-dark .dot{background:rgba(255,255,255,.2);}
 .wcard.open{box-shadow:0 30px 54px -8px rgba(0,0,0,.5); z-index:999 !important; justify-content:center;}
 .wcard.open .en{display:none;}
 .wcard.open .ko{opacity:1; height:auto;}
+/* 뜻이 여러 개라 긴 단어가 넘치지 않도록 */
+.morphbox{height:auto; min-height:190px;}
+.wcard.open{height:auto; min-height:125px; padding-bottom:14px;}
+.wcard.open .ko{font-size:15px; line-height:1.35; word-break:keep-all;}
 .next-set{background:var(--card); border:1px dashed var(--track); border-radius:16px; padding:16px; margin-top:18px; text-align:center; font-size:13px; color:var(--sub);}
 .kakao-btn{margin:30px auto 0; display:block; width:260px; max-width:80%; background:#FEE500; color:#111; border:none; padding:13px; border-radius:14px; font-weight:500;}
 .share-btn{margin:10px auto 0; display:block; width:260px; max-width:80%; background:var(--card); border:1px solid var(--track); color:var(--ink); padding:13px; border-radius:14px; font-weight:500;}
