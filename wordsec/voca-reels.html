@@ -6,8 +6,9 @@
 <base href="/wordsec/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>단어장</title>
+<link rel="preload" href="/wordsec/font/core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/wordsec/font/pretendard.css">
 <style>
-@import url('/wordsec/font/pretendard.css');
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=DM+Serif+Display&family=Bebas+Neue&family=Caveat:wght@700&family=Space+Grotesk:wght@700&family=Nanum+Myeongjo:wght@700&display=swap');
 
 :root{
@@ -44,7 +45,8 @@ body.screen-dark #nav{--bg:#16193e; --ink:#fff; --sub:#A9A8BE; --track:#2c3160; 
 #dot[hidden]{display:none;}
 #dot svg{display:block;}
 #dot.review{bottom:calc(env(safe-area-inset-bottom) + 46px);} /* 아래 고정 버튼 바로 위 */
-body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --eye:#16193e;}
+body.guiding #dot{z-index:121;}
+body.guiding #dot, body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --eye:#16193e;}
 @media (max-height:480px){ #dot{display:none;} } /* 키보드가 올라오면 비켜 준다 */
 
 #reels{height:100%; overflow:hidden; position:relative;}
@@ -109,18 +111,16 @@ body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --e
 .pick.dont:active span, .pick.dont.on span{background:#3a4583; border-color:#3a4583; color:#fff;}
 .pick.know:active span, .pick.know.on span{background:#8ECBEE; border-color:#8ECBEE; color:#10243a;}
 
-#guide{position:fixed; inset:0; z-index:120; background:rgba(10,12,35,.6); display:flex; align-items:center; justify-content:center; padding:20px;}
+/* 사용법: 검은 화면에 화살표와 점선으로 짚어 주는 한 장. 그림은 drawGuide()가 화면 크기에 맞춰 그린다 */
+#guide{position:fixed; inset:0; z-index:120; background:#0d0d0d; padding-bottom:env(safe-area-inset-bottom);}
 #guide.guide-hidden{display:none;}
-.guideCard{background:#fff; color:#161616; width:100%; max-width:360px; max-height:100%; overflow-y:auto; border-radius:22px; padding:24px 22px 20px;}
-.guideCard h2{font-size:19px; font-weight:800; margin-bottom:16px;}
-.guideCard ol{list-style:none; display:grid; gap:14px; margin-bottom:18px;}
-.guideCard li{display:grid; grid-template-columns:26px 1fr; gap:10px; font-size:14px; line-height:1.5; color:#5d5952; word-break:keep-all;}
-.guideCard li > i{width:26px; height:26px; border-radius:50%; background:#16193e; color:#fff; font-style:normal; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center;}
-.guideCard li b{display:block; font-size:15px; font-weight:800; color:#161616; line-height:26px;}
-.guideChks{display:flex; flex-wrap:wrap; justify-content:space-between; column-gap:10px;}
-.guideChk{display:flex; align-items:center; gap:8px; min-height:44px; font-size:13px; color:#5d5952;}
-.guideChk input{width:18px; height:18px;}
-.guideBtn{width:100%; background:#161616; color:#fff; border:none; padding:14px; border-radius:14px; font-weight:800; font-size:15px;}
+.guideSheet{position:relative; width:100%; height:100%; max-width:480px; margin:0 auto; color:#fff;}
+.guideSheet svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible;}
+.guideSheet text{font-family:'Pretendard',sans-serif; fill:#fff;}
+#guideClose{position:absolute; top:9px; right:8px; height:44px; padding:0 6px; border:none; background:none;}
+#guideClose span{display:block; padding:0 16px; border-radius:999px; background:#fff; color:#0d0d0d; font-size:14px; font-weight:700; line-height:34px;}
+.guideDot{position:absolute; left:44px; bottom:0; display:flex; align-items:center; gap:8px; height:40px; padding-right:12px; font-size:13px; font-weight:500; color:#cfcfcf;}
+.guideDot input{width:18px; height:18px; accent-color:#8ECBEE;}
 #exampleView{position:fixed; inset:0; z-index:65; background:#16193e; color:#fff; padding:26px; touch-action:none;
   transform:translateX(100%); transition:transform .42s cubic-bezier(.34,1.28,.5,1), background .3s; display:flex; flex-direction:column;}
 #exampleView.show{transform:translateX(0);}
@@ -236,19 +236,10 @@ body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --e
 </div>
 <div id="nav"></div>
 <div id="guide" class="guide-hidden">
-  <div class="guideCard">
-    <h2>이렇게 하면 돼</h2>
-    <ol>
-      <li><i>1</i><span><b>단어를 넘겨 봐</b>단어를 탭하면 뜻, 왼쪽으로 밀면 예문이 나와.</span></li>
-      <li><i>2</i><span><b>몰라요 / 알아요를 골라</b>고르면 다음 단어로 넘어가. 안 고르고 위로 밀면 모르는 단어가 돼.</span></li>
-      <li><i>3</i><span><b>모르는 단어만 테스트</b>뜻을 보고 영어로 써 봐. 건너뛴 단어는 진행률에 안 들어가고 다음에 다시 나와.</span></li>
-      <li><i>4</i><span><b>카드로 복습</b>카드를 탭하면 뜻이 보여. 카톡으로 복사해서 저장해 둬.</span></li>
-    </ol>
-    <div class="guideChks">
-      <label class="guideChk"><input type="checkbox" id="guideNoShow"> 다음부터 열지 않기</label>
-      <label class="guideChk"><input type="checkbox" id="dotShow" checked> 점 친구 보기</label>
-    </div>
-    <button class="guideBtn" id="guideClose">시작하기</button>
+  <div class="guideSheet">
+    <svg id="guideArt" role="img" aria-label="단어를 탭하면 뜻, 왼쪽으로 밀면 예문, 위로 밀면 다음 단어. 몰라요나 알아요를 고르면 다음으로 넘어가고, 모르는 단어는 테스트한 뒤 카드로 복습해."></svg>
+    <button id="guideClose"><span>시작하기</span></button>
+    <label class="guideDot"><input type="checkbox" id="dotShow" checked> 점 친구 보기</label>
   </div>
 </div>
 <div id="exampleView">
@@ -327,7 +318,32 @@ function csvParse(text){
   });
 }
 document.getElementById('homeBtn').onclick=()=>{ location.href='./index.html'; };
-document.getElementById('guideBtn').onclick=()=>{ document.getElementById('guide').classList.remove('guide-hidden'); };
+/* ---------- 사용법 한 장 ---------- */
+const guide=document.getElementById('guide');
+function drawGuide(){ // 자리는 실제 단어 화면과 같다: 단어는 정중앙, 버튼은 맨 아래
+  const art=document.getElementById('guideArt'), {width:W, height:H}=art.getBoundingClientRect(), x=W/2, y=H/2, by=H-62;
+  const dash=(d,arrow=true)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 6" ${arrow?'marker-end="url(#gHead)"':''}/>`;
+  const box=(l,t,w,h,r)=>`<rect x="${l}" y="${t}" width="${w}" height="${h}" rx="${r}" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="5 5"/>`;
+  const text=(tx,ty,s,size=16,weight=700,anchor='middle')=>`<text x="${tx}" y="${ty}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${s}</text>`;
+  const up=W-34;
+  art.innerHTML=`<defs><marker id="gHead" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M3 1.5 9 6 3 10.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>`
+    + box(8,16,148,31,10) + text(82,36,'단어 › 테스트 › 복습',13,700)
+    + dash('M30 50C28 64 32 72 42 77') + text(50,81,'모르는 단어만 테스트하고',14,600,'start') + text(50,101,'카드로 복습해',14,600,'start')
+    + text(x,y-88,'탭하면 뜻') + dash(`M${x} ${y-78}V${y-47}`)
+    + box(x-84,y-40,168,80,24) + text(x,y+17,'book',52,800)
+    + dash(`M${x+66} ${y+66}H${x-74}`) + `<circle cx="${x+74}" cy="${y+66}" r="6" fill="#fff"/>` + text(x-4,y+94,'왼쪽으로 밀면 예문')
+    + dash(`M${up} ${y+84}V${y-78}`) + `<circle cx="${up}" cy="${y+92}" r="6" fill="#fff"/>` + text(W-16,y-112,'위로 밀면',14,700,'end') + text(W-16,y-93,'다음 단어',14,700,'end')
+    + text(x,by-66,'고르면 다음 단어로') + dash(`M${x-34} ${by-56}L${x-50} ${by-28}`) + dash(`M${x+34} ${by-56}L${x+50} ${by-28}`)
+    + box(x-106,by-17,98,34,17) + text(x-57,by+5,'몰라요',13,600) + box(x+8,by-17,98,34,17) + text(x+57,by+5,'알아요',13,600);
+}
+function openGuide(on){
+  guide.classList.toggle('guide-hidden', !on);
+  document.body.classList.toggle('guiding', on); // 점 캐릭터가 안내 위로 올라온다
+  if(on) drawGuide(); else localStorage.setItem('wordsec_guide','off'); // 저절로 나오는 건 처음 한 번만
+}
+guide.onclick=e=>{ if(!e.target.closest('.guideDot')) openGuide(false); };
+addEventListener('resize', ()=>{ if(!guide.classList.contains('guide-hidden')) drawGuide(); });
+document.getElementById('guideBtn').onclick=()=>openGuide(true);
 document.getElementById('csBtn').onclick=()=>{ location.href='./cs.html'; };
 
 /* ---------- 덱 구성: sets/{code}.csv 로드 ---------- */
@@ -692,15 +708,10 @@ async function boot(){
   document.getElementById('finishBtn').onclick = startSpellTest;
 
   // 시작 가이드
-  const g=document.getElementById('guide');
-  document.getElementById('guideClose').onclick=()=>{
-    if(document.getElementById('guideNoShow').checked) localStorage.setItem('wordsec_guide','off');
-    g.classList.add('guide-hidden');
-  };
   const ds=document.getElementById('dotShow');
   ds.checked = !!window.Dot?.on;
   ds.onchange=()=> window.Dot?.show(ds.checked);
-  if(localStorage.getItem('wordsec_guide')!=='off') g.classList.remove('guide-hidden');
+  if(localStorage.getItem('wordsec_guide')!=='off') openGuide(true);
 
   // 휠/터치로 인덱스 이동
   let wheelLock=false;
