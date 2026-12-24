@@ -86,12 +86,15 @@ body.screen-dark #nav{--bg:#16193e; --ink:#fff; --sub:#A9A8BE; --track:#2c3160; 
 @keyframes exR{to{opacity:0; transform:translateX(14px);}}
 
 /* 몰라요 / 알아요: 누르면 고르고 바로 다음 단어로 */
-.picks{display:flex; gap:10px; margin-top:20px;}
-.pick{width:132px; height:50px; border-radius:16px; border:2px solid transparent; font-family:inherit; font-size:16px; font-weight:800; color:#fff; transition:transform .15s, border-color .15s, opacity .2s;}
-.pick.dont{background:#282f59;} .pick.know{background:#8ECBEE; color:#10243a;}
-.pick:active{transform:scale(.95);}
-.pick.on{border-color:#FFD400;}
-.picks.chosen .pick:not(.on){opacity:.45;}
+.picks{display:flex; gap:4px; margin-top:auto; margin-bottom:calc(env(safe-area-inset-bottom) + 10px);}
+/* 단어가 먼저 보이도록 평소엔 옅은 테두리만. 보이는 크기는 작아도 누르는 영역은 52px */
+.pick{height:52px; padding:0 6px; border:none; background:none; font-family:inherit;}
+.pick span{display:flex; align-items:center; justify-content:center; gap:5px; width:98px; height:34px; border:1px solid var(--track); border-radius:999px; font-size:13px; font-weight:500; color:var(--sub); transition:background .15s, border-color .15s, color .15s, transform .15s;}
+.pick i{font-style:normal; font-size:12px; filter:grayscale(1); opacity:.55;}
+.pick:active span{transform:scale(.95);}
+.pick:active i, .pick.on i{filter:none; opacity:1;}
+.pick.dont:active span, .pick.dont.on span{background:#3a4583; border-color:#3a4583; color:#fff;}
+.pick.know:active span, .pick.know.on span{background:#8ECBEE; border-color:#8ECBEE; color:#10243a;}
 
 #guide{position:fixed; inset:0; z-index:120; background:rgba(0,0,0,.15); display:flex; align-items:center; justify-content:center;}
 #guide.guide-hidden{display:none;}
@@ -407,8 +410,8 @@ function slideHTML(w, i){
     </div>
     <div class="half">
     <div class="picks accessory" id="pk-${i}">
-      <button class="pick dont" data-i="${i}" data-v="dont">🌙 몰라요</button>
-      <button class="pick know" data-i="${i}" data-v="know">☀️ 알아요</button>
+      <button class="pick dont" data-i="${i}" data-v="dont"><span><i>🌙</i>몰라요</span></button>
+      <button class="pick know" data-i="${i}" data-v="know"><span><i>☀️</i>알아요</span></button>
     </div>
     </div>
   </div>`;
@@ -452,7 +455,6 @@ function initWord(i){
 let picking = false;
 function showPick(i){
   const v = sessionVotes[deck[i].en], box = document.getElementById('pk-'+i);
-  box.classList.toggle('chosen', !!v);
   box.querySelectorAll('.pick').forEach(b=> b.classList.toggle('on', b.dataset.v===v));
   document.querySelector(`.slide[data-i="${i}"]`).classList.toggle('dark-local', v==='dont');
   document.body.classList.toggle('screen-dark', v==='dont');
