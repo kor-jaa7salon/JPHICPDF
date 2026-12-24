@@ -48,6 +48,7 @@ body.screen-dark .dot{background:rgba(255,255,255,.2);}
 .slide.fading .morphbox{opacity:0; transition:opacity .22s ease;}
 .mtext{font-size:52px; font-weight:800; text-align:center; white-space:nowrap; line-height:1.3;}
 .mtext.ko{font-size:30px; font-weight:400; white-space:normal; word-break:keep-all; max-width:320px; margin:0 auto;}
+.mtext.ko.long{font-size:20px; line-height:1.5; max-width:300px;}  /* 뜻이 여러 개인 단어 */
 .mtext .cw{display:inline-block;}
 
 
@@ -385,7 +386,7 @@ function slideHTML(w, i){
     <div class="hintline accessory">${w.context || ''}</div>
     <div class="morphbox" id="box-${i}">
       <span class="mtext en" id="en-${i}" style="opacity:0; font-family:${font}; ${idiomStyle}"></span>
-      <span class="mtext ko" id="ko-${i}" style="opacity:0; display:none"></span>
+      <span class="mtext ko${(w.meaning||'').length>24 ? ' long' : ''}" id="ko-${i}" style="opacity:0; display:none"></span>
     </div>
     <button class="darkToggle accessory" id="dt-${i}" data-i="${i}">
       <span class="knob" id="dtknob-${i}">☀️</span>
@@ -480,9 +481,9 @@ function renderExample(){
   document.getElementById('exKoText').innerHTML = `<span class="hl" id="hlKo">${w.meaning}</span>`;
   document.getElementById('exDots').innerHTML = w.example.map((_,k)=>`<i class="${k===exI?'on':''}"></i>`).join('');
   const hlEn=document.getElementById('hlEn'), hlKo=document.getElementById('hlKo');
-  hlEn.classList.remove('draw'); hlKo.classList.remove('draw');
+  if(hlEn) hlEn.classList.remove('draw'); hlKo.classList.remove('draw');
   requestAnimationFrame(()=>{
-    hlEn.classList.add('draw');
+    if(hlEn) hlEn.classList.add('draw');
     setTimeout(()=> hlKo.classList.add('draw'), 300);
   });
 }
