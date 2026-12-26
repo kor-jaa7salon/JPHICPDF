@@ -375,17 +375,30 @@ function parseCsvLine(line){
 }
 let deck=[];
 let poolWords = new Set();
+let setPool = []; // 지금 세트의 단어 전체
+async function loadSet(code, opt){
+  try{ const r = await fetch(`./sets/${code[0]}/${code.slice(1,3)}/${code}.csv`, opt); if(r.ok) return csvToWords(await r.text()); }catch(e){}
+  return [];
+}
+/* 모르는 단어 목록에는 단어와 뜻만 남아 있어서, 외우기 문장, 첫 뜻, 예문을 단어 파일에서 다시 채운다 */
+async function fillReview(words){
+  const lost = ()=> words.filter(w=>w.context===undefined);
+  const fill = list=> lost().forEach(w=>{ const f=list.find(p=>p.en===w.en); if(f) Object.assign(w, f); });
+  const load = async codes=> (await Promise.all(codes.map(c=>loadSet(c)))).forEach(fill);
+  fill(setPool);
+  const tried = new Set([window.__setCode]), fresh = codes=> [...new Set(codes)].filter(c=>c && !tried.has(c) && tried.add(c));
+  if(lost().length){ const seen=lj('wordsec_seen',{}); await load(fresh(Object.keys(seen).filter(c=>lost().some(w=>seen[c].includes(w.en))))); }
+  if(lost().length){ try{ await load(fresh((await (await fetch('./sets/index.json')).json()).map(s=>s.code))); }catch(e){} } // 기록에 없는 오래된 단어
+  return words;
+}
 async function buildDeck(){
   const code = new URLSearchParams(location.search).get('set');
   window.__setCode = code || 'SET';
   let pool = SEED;
   if(code){
-    const step=code[0], mm=code.slice(1,3);
-    try{
-      const r = await fetch(`./sets/${step}/${mm}/${code}.csv`, {cache:'no-store'});
-      if(r.ok){ const words = csvToWords(await r.text()); if(words.length) pool = words; }
-    }catch(e){}
+    const words = await loadSet(code, {cache:'no-store'}); if(words.length) pool = words;
   }
+  setPool = pool;
   poolWords = new Set(pool.map(w=>w.en));
   // 처음 여는 세트면 예전 학습 기록에서 본 단어를 가져온다
   const seenAll = lj('wordsec_seen', {});
@@ -396,7 +409,7 @@ async function buildDeck(){
   const newWords = [...mix(pool.filter(w=>!seen.has(w.en))), ...mix(pool.filter(w=>seen.has(w.en)))].slice(0,15);
   window.__setFirstWord = newWords[0]?.en || '';
   const picked = new Set(newWords.map(w=>w.en));
-  const reviewWords = mix(wrongPool.filter(w=>!picked.has(w.en))).slice(0,5);
+  const reviewWords = await fillReview(mix(wrongPool.filter(w=>!picked.has(w.en))).slice(0,5).map(w=>({...w})));
   return [...newWords, ...reviewWords].sort(()=>Math.random()-0.5);
 }
 
@@ -722,7 +735,7 @@ function scrollToIndex(target){
 /* ---------- 부트 ---------- */
 async function boot(){
   deck = await buildDeck();
-  const at = restoreNow();
+  const at = restoreNow(); await fillReview(deck);
   motionCounter = 0;
   reels.innerHTML = `<div id="track">${deck.map((w,i)=>slideHTML(w,i)).join('')}${endSlideHTML()}</div>`;
   totalSlides = deck.length + 1;
