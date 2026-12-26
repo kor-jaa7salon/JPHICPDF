@@ -179,6 +179,8 @@ body.guiding .half.top, body.guiding .pick.dont span{visibility:hidden;} /* 손�
 #end{position:absolute; inset:0; overflow-y:auto; padding:70px 20px calc(env(safe-area-inset-bottom) + 100px); background:var(--bg); transition:background .3s;}
 .endTip{margin-bottom:10px; font-size:14px; line-height:1.5; text-align:center; color:var(--sub); word-break:keep-all;}
 #end.dark .endTip{color:#A9A8BE;}
+.endTip b{color:var(--ink); font-weight:700;}
+#end.dark .endTip b{color:#fff;}
 @keyframes dissolveUp{from{opacity:0; transform:translateY(10px); filter:blur(3px);} to{opacity:1; transform:translateY(0); filter:blur(0);}}
 #end > *{opacity:0; animation:dissolveUp .5s ease forwards;}
 #end > *:nth-child(1){animation-delay:.05s;}
@@ -241,7 +243,7 @@ body.guiding .half.top, body.guiding .pick.dont span{visibility:hidden;} /* 손�
   <div class="guideSheet">
     <svg id="guideArt" role="img" aria-label="영단어를 탭하면 두번째 한글뜻이 보여. 왼쪽으로 밀면 예문, 위로 밀면 다음 단어 보기. 생각이 안 날 때 몰라요를 눌러 놓으면 마지막에 리스트를 만들 수 있어."></svg>
     <button id="guideClose"><span>닫기</span></button>
-    <label class="guideDot"><input type="checkbox" id="dotShow" checked> 점 친구 보기</label>
+    <label class="guideDot"><input type="checkbox" id="dotShow" checked> 세콩이 친구 보기</label>
   </div>
 </div>
 <div id="exampleView">
@@ -814,7 +816,7 @@ function renderEnd(){
   document.getElementById('app').innerHTML = `<div id="end"></div>`;
   const end=document.getElementById('end');
   end.innerHTML = `
-    <p class="endTip">눌러서 골라 보고, 카톡으로 보내요</p>
+    <p class="endTip">눌러서 골라 보고, 카톡으로 보내요<br><b>안 보내면 이 목록은 날아가요!</b></p>
     <div class="endTabs">
       <button id="tabDont">🌙 모르는 단어 ${dontList.length}</button>
       <button id="tabKnow">☀️ 아는 단어 ${knowList.length}</button>
