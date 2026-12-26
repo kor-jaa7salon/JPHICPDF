@@ -815,7 +815,7 @@ function startSpellTest(){
           <div class="flash-pop" id="flashPop">⚡ 어드밴티지 +1</div>
           <button id="spellSubmit">확인</button>
         </div>
-        <button class="spell-skip" id="spellSkip">${!QUIZ ? '퀴즈 건너뛰고 카드 보기' : qi ? '그만 풀고 결과 보기' : '홈으로'}</button>
+        <button class="spell-skip" id="spellSkip">퀴즈 건너뛰고 카드 보기</button>
       </div>`;
     if(!qi) window.Dot?.corner();
     const input=document.getElementById('spellInput'); input.focus();
@@ -839,7 +839,7 @@ function startSpellTest(){
       input.disabled=true;
       timer = setTimeout(()=>{ qi++; draw(); }, 1200);
     }
-    document.getElementById('spellSkip').onclick=()=>{ clearTimeout(timer); if(QUIZ && !Object.keys(sessionVotes).length) location.href='./index.html'; else renderEnd(); };
+    document.getElementById('spellSkip').onclick=()=>{ clearTimeout(timer); if(QUIZ) queue.forEach(w=>{ sessionVotes[w.en] ||= 'dont'; }); renderEnd(); }; // 안 푼 단어도 카드로 보여 준다(기록에는 안 남긴다)
     document.getElementById('spellSubmit').onclick=submit;
     input.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
   }
