@@ -39,14 +39,13 @@ body.screen-dark #topRight button{background:rgba(255,255,255,.1); border-color:
 #nav .setInfo .setdate{font-size:11px; color:var(--sub);}
 body.screen-dark #nav{--bg:#16193e; --ink:#fff; --sub:#A9A8BE; --track:#2c3160; --accent:#8ECBEE;}
 
-/* 구석의 점 캐릭터(dot.js). 누르는 것은 늘 아래 화면이 받는다 */
-#dot{position:fixed; left:max(0px, calc(50vw - 240px)); bottom:env(safe-area-inset-bottom); z-index:40; width:80px; height:80px; pointer-events:none;
-  --body:#161616; --hi:#6d6a66; --lo:#0c0c0c; --sh:#3b3428; --eye:#F3F1ED;}
+/* 버튼 언저리에서 노는 점 캐릭터 세콩이(dot.js). 누르는 것은 늘 아래 화면이 받는다 */
+#dot{position:fixed; left:0; top:0; z-index:40; width:120px; height:120px; padding-bottom:env(safe-area-inset-bottom); pointer-events:none;
+  --body:#161616; --hi:#6d6a66; --lo:#0c0c0c; --sh:#3b3428; --eye:#F3F1ED; --door:#f8e6b4; --leaf:#cbbb9f;}
 #dot[hidden]{display:none;}
-#dot svg{display:block;}
-#dot.review{bottom:calc(env(safe-area-inset-bottom) + 46px);} /* 아래 고정 버튼 바로 위 */
-body.guiding #dot{z-index:121;}
-body.guiding #dot, body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --eye:#16193e;}
+#dot svg{display:block; overflow:visible;}
+dot-w{white-space:nowrap;} dot-l{display:inline-block;}
+body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --eye:#16193e; --door:#333d80; --leaf:#6671b8;}
 @media (max-height:480px){ #dot{display:none;} } /* 키보드가 올라오면 비켜 준다 */
 
 #reels{height:100%; overflow:hidden; position:relative;}
@@ -337,7 +336,7 @@ function drawGuide(){ // 진의 그림(guide.svg)을 실제 단어와 버튼 자
 }
 function openGuide(on){ // 물음표를 눌렀을 때만 나온다
   guide.classList.toggle('guide-hidden', !on);
-  document.body.classList.toggle('guiding', on); // 점 캐릭터가 안내 위로 올라온다
+  document.body.classList.toggle('guiding', on);
   if(on) drawGuide();
 }
 guide.onclick=e=>{ if(!e.target.closest('.guideDot')) openGuide(false); };
@@ -501,6 +500,7 @@ function initWord(i){
   playEnter(enEl, w.en);
   box.onclick = ()=>{
     if(navigator.vibrate) navigator.vibrate(8);
+    window.Dot?.tap();
     if(wordState[i]==='en'){
       playExit(enEl, ()=>{ enEl.style.display='none'; koEl.style.display='inline-block'; playEnter(koEl, w.meaning); wordState[i]='ko'; });
     } else {
@@ -519,7 +519,7 @@ function showPick(i){
 }
 reels.addEventListener('click', e=> pick(e.target.closest('.pick')));
 function pick(b){
-  if(!b || picking || scrolling) return;
+  if(!b || picking || scrolling || window.Dot?.grabbed) return;
   const i = +b.dataset.i;
   if(navigator.vibrate) navigator.vibrate(8);
   sessionVotes[deck[i].en] = b.dataset.v;
@@ -700,6 +700,7 @@ function scrollToIndex(target){
   const startY = -curIdx*100, endY = -target*100;
   const prev = curIdx;
   const dur = 620, t0 = performance.now();
+  window.Dot?.scroll(target>prev);
   slideDeactivate(prev, target>prev); // 이동 시작과 함께 이전 페이드아웃
   function frame(now){
     const p = Math.min(1, (now-t0)/dur);
@@ -777,6 +778,7 @@ function startSpellTest(){
         </div>
         <button class="spell-skip" id="spellSkip">테스트 건너뛰고 카드 보기</button>
       </div>`;
+    if(!qi) window.Dot?.corner();
     const input=document.getElementById('spellInput'); input.focus();
     function submit(){
       if(input.disabled) return;
