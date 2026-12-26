@@ -33,27 +33,31 @@ html,body{height:100dvh; background:var(--bg); font-family:'Pretendard',sans-ser
 .picker button:disabled{color:var(--track); font-weight:500; cursor:default;} /* 아직 세트가 없는 회차 */
 
 /* 카드가 화면 세로 정중앙에 온다. 아주 낮은 화면에서는 위쪽 글자와 겹치지 않게 내린다 */
-#stackWrap{--mid:max(50%, 285px); position:absolute; top:0; bottom:0; left:26px; right:26px;}
+#stackWrap{--mid:max(50%, 298px); position:absolute; top:0; bottom:0; left:26px; right:26px;}
 .arrow{position:absolute; top:var(--mid); transform:translateY(-50%); width:34px; height:34px; border-radius:50%;
   background:var(--card); border:1px solid var(--track); color:var(--sub); font-size:16px; z-index:50;}
 .arrow.left{left:-6px;} .arrow.right{right:-6px;}
 
-.card{position:absolute; top:var(--mid); left:50%; width:220px; height:280px; margin:-140px 0 0 -110px;
+.card{position:absolute; top:var(--mid); left:50%; width:236px; height:310px; margin:-155px 0 0 -118px;
   background:var(--card); border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,.12);
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; padding:32px 0 116px;
   transition:transform .42s cubic-bezier(.32,.9,.35,1), opacity .42s cubic-bezier(.32,.9,.35,1);
   touch-action:pan-y; will-change:transform;}
 .card .code{position:absolute; top:20px; left:22px; font-size:12px; color:var(--sub); letter-spacing:.05em;}
 .card .code::after{content:''; display:block; width:24px; height:1px; background:var(--track); margin-top:6px;}
 .card .word{font-size:34px; font-weight:900;}
-.card .title{font-size:19px; font-weight:900; text-align:center; line-height:1.35; padding:0 18px; word-break:keep-all;}
+.card .title{font-size:19px; font-weight:900; text-align:center; line-height:1.35; padding:0 18px; word-break:keep-all; text-wrap:balance;}
 .card .wordSub{font-size:12px; color:var(--sub); margin-top:10px;}
 .card .prog{width:130px; height:5px; border-radius:3px; background:var(--track); margin-top:14px; overflow:hidden;}
 .card .prog span{display:block; height:100%; background:var(--ink);}
 .card .prog + .wordSub{margin-top:8px; color:var(--ink); font-weight:700;}
 .card .prog.done span{background:#2E9E6B;}
-.card .tap{position:absolute; bottom:24px; font-size:11px; color:var(--sub); letter-spacing:.1em; opacity:0; transition:opacity .3s;}
-.card.front .tap{opacity:1;}
+/* 할 일 두 가지. 먼저 할 일(뜻)은 까맣게 채우고, 다음 할 일(퀴즈)은 테두리만. 앞에 있는 카드에서만 눌린다 */
+.card .acts{position:absolute; left:18px; right:18px; bottom:18px; display:grid; gap:8px; opacity:0; pointer-events:none; transition:opacity .3s;}
+.card.front .acts{opacity:1; pointer-events:auto;}
+.card .acts button{height:46px; border-radius:14px; font-size:15px; font-weight:700; border:1.5px solid var(--ink); background:none; color:var(--ink); cursor:pointer;}
+.card .acts .learn{background:var(--ink); color:#fff;}
+.card .acts button:active{transform:scale(.97);}
 .card .cardShare{position:absolute; top:16px; right:16px; width:30px; height:30px; border-radius:50%;
   background:var(--bg); border:1px solid var(--track); color:var(--sub); font-size:13px; display:none; align-items:center; justify-content:center;}
 .card.front .cardShare{display:flex;}
@@ -158,13 +162,16 @@ function buildCards(){
       <div class="code">#${s.code}</div>
 		<div class="title">${s.title}</div>
       ${progressHTML(s)}
-      <div class="tap">tap</div>
+      <div class="acts" ${i===activeIndex?'':'inert'}>
+        <button class="learn">뜻 알아보기</button>
+        <button class="quiz">퀴즈 풀기</button>
+      </div>
     </div>`).join('');
   sets.forEach((s,i)=>{
     const el = document.getElementById('card-'+i);
     el.onclick = (e)=> {
       if(e.target.closest('.cardShare')){ shareSet(s); return; }
-      if((( i-activeIndex+sets.length)%sets.length)===0) flipEnter(el, s);
+      if((( i-activeIndex+sets.length)%sets.length)===0 && !(e.target.closest('.acts') && !e.target.closest('button'))) flipEnter(el, s, !!e.target.closest('.quiz')); // 버튼 사이 틈은 아무 일도 없다
     };
     attachSwipe(el);
   });
@@ -182,7 +189,7 @@ function layoutCards(){
     const el = document.getElementById('card-'+i);
     if(!el) return;
     let diff = (i - activeIndex + len) % len; // 0=center,1..=대기(오른쪽),len-1=예비(왼쪽)
-    el.classList.toggle('front', diff===0);
+    el.classList.toggle('front', diff===0); el.querySelector('.acts').inert = diff!==0;
     if(diff===0){ el.style.transform=`translateX(0) scale(1)`; el.style.zIndex=10; el.style.opacity=1; }
     else if(diff===1){ el.style.transform=`translateX(40px) scale(.92)`; el.style.zIndex=9; el.style.opacity=.85; }
     else if(diff===2){ el.style.transform=`translateX(70px) scale(.85)`; el.style.zIndex=8; el.style.opacity=.5; }
@@ -211,13 +218,13 @@ function attachSwipe(el){
 }
 
 /* ---------- 세트 진입: 홈 왼쪽 가속 퇴장 ---------- */
-function flipEnter(cardEl, s){
+function flipEnter(cardEl, s, quiz){
   try{ localStorage.setItem('wordsec_last', s.code); }catch(e){}
   const app = document.getElementById('app');
   app.style.transition = 'transform .42s cubic-bezier(.5,0,.75,0), opacity .42s ease'; // ease-in(가속)
   app.style.transform = 'translateX(-40%)';
   app.style.opacity = '0';
-  setTimeout(()=>{ location.href = './voca-reels.html?set=' + encodeURIComponent(s.code) + '&from=home'; }, 400);
+  setTimeout(()=>{ location.href = './voca-reels.html?set=' + encodeURIComponent(s.code) + (quiz ? '&go=quiz' : '') + '&from=home'; }, 400);
 }
 
 loadSets();

@@ -27,7 +27,7 @@ body.from-home #app{animation:slideInRight .45s cubic-bezier(.25,.8,.35,1) forwa
 #topRight button{width:34px; height:34px; border-radius:50%; background:var(--card); border:1px solid var(--track); color:var(--ink); display:flex; align-items:center; justify-content:center; transition:background .3s, border-color .3s, color .3s;}
 body.screen-dark #topRight button{background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.25); color:#fff;}
 
-/* 지금 어디인지: 단어 3/15 › 테스트 › 복습 */
+/* 지금 어디인지: 단어 3/15 › 퀴즈 › 복습 */
 #nav{position:fixed; top:0; left:0; right:0; max-width:480px; margin:0 auto; z-index:56; height:62px; padding:14px 16px 0; font-size:13px; line-height:34px; color:var(--sub); pointer-events:none; white-space:nowrap;}
 #nav b{color:var(--ink); font-weight:800; font-variant-numeric:tabular-nums;}
 #nav i{font-style:normal; opacity:.5; margin:0 5px;}
@@ -380,6 +380,7 @@ function parseCsvLine(line){
   }
   out.push(cur); return out;
 }
+const QUIZ = new URLSearchParams(location.search).get('go')==='quiz'; // 첫 화면의 '퀴즈 풀기'로 바로 들어왔을 때
 let deck=[];
 let poolWords = new Set();
 let setPool = []; // 지금 세트의 단어 전체
@@ -509,7 +510,7 @@ function endSlideHTML(){
     </div></div>`;
 }
 function setNav(stage, n, total){
-  const label = {word:'단어', test:'테스트', review:'복습'};
+  const label = {...(QUIZ ? {} : {word:'단어'}), test:'퀴즈', review:'복습'}; // 첫 화면에서 퀴즈로 바로 오면 '단어' 칸은 없다
   const nav = document.getElementById('nav');
   nav.classList.toggle('solid', stage==='review');
   nav.innerHTML = (total ? `<div class="bar"><span style="width:${n/total*100}%"></span></div>` : '')
@@ -558,7 +559,7 @@ function pick(b){
 }
 
 /* 공부한 단어 기록: 세트 화면의 진행률과 '남은 단어 먼저'에 쓴다.
-   아는 단어는 고를 때, 모르는 단어는 테스트에 답했을 때 센다 → 건너뛴 단어는 안 세고 다음에 다시 나온다 */
+   아는 단어는 고를 때, 모르는 단어는 퀴즈에 답했을 때 센다 → 건너뛴 단어는 안 세고 다음에 다시 나온다 */
 const addedNow = new Set();
 const LS_SEEN='wordsec_seen';
 function markSeen(en){
@@ -579,8 +580,11 @@ function finalizeVote(i, forward){
     if(!forward) return;
     sessionVotes[w.en] = 'dont'; // 고르지 않고 넘기면 모르는 단어로 둔다
   }
+  if(sessionVotes[w.en]==='know') markSeen(w.en); else unmarkSeen(w.en);
+  recordVote(w);
+}
+function recordVote(w){ // 알아요/몰라요 횟수와 모르는 단어 목록
   const vote = sessionVotes[w.en];
-  if(vote==='know') markSeen(w.en); else unmarkSeen(w.en);
   if(counted[w.en]===vote) return;
   const st = wordStats[w.en] || {know:0, dont:0};
   if(counted[w.en]) st[counted[w.en]]--;
@@ -703,7 +707,7 @@ function slideActivate(i){
     const n = deck.filter(w=>sessionVotes[w.en]==='dont' && !w.isIdiom).length;
     document.getElementById('finishHead').textContent = '단어를 다 봤어!';
     document.getElementById('finishSub').textContent = n ? `모르는 단어 ${n}개를 영어로 써 볼 차례야` : '전부 아는 단어야. 카드로 한 번 더 볼까?';
-    document.getElementById('finishBtn').textContent = n ? '테스트 시작' : '복습하기';
+    document.getElementById('finishBtn').textContent = n ? '퀴즈 풀기' : '복습하기';
     return;
   }
   setNav('word', i+1, deck.length);
@@ -740,8 +744,16 @@ function scrollToIndex(target){
 }
 
 /* ---------- 부트 ---------- */
+function quizDeck(){ // 몰랐던 단어 먼저, 그다음 공부한 단어로 10개까지. 5개가 안 되면 이 세트의 다른 단어로 5개를 채운다
+  const mix = a=> [...a].sort(()=>Math.random()-0.5), words = setPool.filter(w=>!w.isIdiom);
+  const seen = new Set(lj(LS_SEEN,{})[window.__setCode]||[]), wrong = new Set(wrongPool.map(w=>w.en));
+  const mine = [...mix(words.filter(w=>wrong.has(w.en))), ...mix(words.filter(w=>seen.has(w.en) && !wrong.has(w.en)))];
+  if(mine.length<5) mine.push(...mix(words.filter(w=>!mine.includes(w))).slice(0, 5-mine.length));
+  return mix(mine.slice(0,10));
+}
 async function boot(){
   deck = await buildDeck();
+  if(QUIZ){ deck = quizDeck(); return startSpellTest(); }
   const at = restoreNow(); await fillReview(deck);
   motionCounter = 0;
   reels.innerHTML = `<div id="track">${deck.map((w,i)=>slideHTML(w,i)).join('')}${endSlideHTML()}</div>`;
@@ -782,8 +794,8 @@ async function boot(){
   });
 }
 function startSpellTest(){
-  clearNow();
-  const queue = Object.keys(sessionVotes).filter(en=>sessionVotes[en]==='dont')
+  if(!QUIZ) clearNow(); // 퀴즈만 풀 때는 단어를 보던 자리를 남겨 둔다
+  const queue = QUIZ ? deck : Object.keys(sessionVotes).filter(en=>sessionVotes[en]==='dont')
     .map(en=> deck.find(w=>w.en===en) || wrongPool.find(w=>w.en===en))
     .filter(w=>w && !w.isIdiom);
   let qi=0, timer=0;
@@ -795,7 +807,7 @@ function startSpellTest(){
     setNav('test', qi+1, queue.length);
     app.innerHTML = `
       <div class="spell-wrap">
-        <div class="spell-tag">모르는 단어를 영어로 써 봐</div>
+        <div class="spell-tag">${QUIZ ? '뜻을 보고 영어로 써 봐' : '모르는 단어를 영어로 써 봐'}</div>
         <div class="spell-card">
           <div class="ko">${w.meaning.replace(new RegExp(wordForms(w.en).source,'gi'), '～')}</div>
           <input id="spellInput" placeholder="영어로 써보세요" autocomplete="off" autocapitalize="off">
@@ -803,7 +815,7 @@ function startSpellTest(){
           <div class="flash-pop" id="flashPop">⚡ 어드밴티지 +1</div>
           <button id="spellSubmit">확인</button>
         </div>
-        <button class="spell-skip" id="spellSkip">테스트 건너뛰고 카드 보기</button>
+        <button class="spell-skip" id="spellSkip">${!QUIZ ? '퀴즈 건너뛰고 카드 보기' : qi ? '그만 풀고 결과 보기' : '홈으로'}</button>
       </div>`;
     if(!qi) window.Dot?.corner();
     const input=document.getElementById('spellInput'); input.focus();
@@ -813,6 +825,7 @@ function startSpellTest(){
       if(!val){ input.focus(); return; } // 빈칸은 답이 아니다
       markSeen(w.en);
       const ok = val===w.en.toLowerCase();
+      if(QUIZ){ sessionVotes[w.en] = ok ? 'know' : 'dont'; recordVote(w); }
       input.classList.add(ok?'correct':'incorrect');
       if(ok){
         advantage++; sj(LS_ADV, advantage);
@@ -826,7 +839,7 @@ function startSpellTest(){
       input.disabled=true;
       timer = setTimeout(()=>{ qi++; draw(); }, 1200);
     }
-    document.getElementById('spellSkip').onclick=()=>{ clearTimeout(timer); renderEnd(); };
+    document.getElementById('spellSkip').onclick=()=>{ clearTimeout(timer); if(QUIZ && !Object.keys(sessionVotes).length) location.href='./index.html'; else renderEnd(); };
     document.getElementById('spellSubmit').onclick=submit;
     input.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); });
   }
@@ -851,7 +864,7 @@ function renderEnd(){
       <button id="tabKnow">☀️ 아는 단어 ${knowList.length}</button>
     </div>
     <div id="stackList"></div>
-    <button class="share-btn" id="restartBtn">${left ? `남은 단어 ${left}개 이어서 하기` : '현재 세트 다시 시작'}</button>
+    <button class="share-btn" id="restartBtn">${QUIZ ? '퀴즈 한 번 더 풀기' : left ? `남은 단어 ${left}개 이어서 하기` : '현재 세트 다시 시작'}</button>
     <div class="kakaoBar">
       <div class="kakaoToast" id="kakaoToast" role="status"></div>
       <div class="kakaoRow">
