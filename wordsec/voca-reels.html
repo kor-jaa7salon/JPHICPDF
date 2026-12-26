@@ -113,6 +113,7 @@ body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --e
 
 /* 사용법: 진이 그린 그림 한 장. 뒤의 단어 화면을 어둡게 바꾸고 그 위에 그린다. 자리는 drawGuide()가 화면에 맞춘다 */
 body.guiding, body.guiding .slide.slide, body.guiding #nav#nav{--bg:#3E3E40; --ink:#A6A6A8; --sub:#8B8B8D; --track:#6A6A6C; --accent:#A6A6A8;}
+body.guiding .hintline, body.guiding .mtext{color:#747476;} /* 뒤에 비치는 문장과 단어는 A6A6A8에서 30% 어둡게 */
 body.guiding .hook, body.guiding #dot, body.guiding .slide[data-i="end"] > *{visibility:hidden;} /* 손글씨가 놓일 자리 */
 body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;}
 #guide{position:fixed; inset:0; z-index:120; padding-bottom:env(safe-area-inset-bottom);}
@@ -324,19 +325,20 @@ const guide=document.getElementById('guide');
 function drawGuide(){ // 진의 그림(guide.svg)을 실제 문장, 단어, 버튼 자리에 맞춰 놓는다
   const art=document.getElementById('guideArt'), o=art.getBoundingClientRect(), W=o.width, H=o.height;
   const k=Math.min(W,440)/720, L=(W-720*k)/2;   // k: 그림 크기 비율
-  const at=(id,x,y)=>`<use href="./guide.svg#${id}" transform="translate(${L+x*k} ${y}) scale(${k})"/>`;
+  const Y='#FFF481', Y2='#FEF8B9';                // 노란 글씨, 옅은 노란 화살표
+  const at=(id,x,y,c)=>`<use href="./guide.svg#${id}"${c?` fill="${c}"`:''} transform="translate(${L+x*k} ${y}) scale(${k})"/>`;
   const box=(top,bottom,w=555*k)=>`<rect x="${L+360*k-w/2}" y="${top}" width="${w}" height="${bottom-top}" rx="${11*k}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-dasharray="6 4"/>`;
   const hint=document.querySelector(`.slide[data-i="${curIdx}"] .hintline`)?.getBoundingClientRect();
   const now=[...document.querySelectorAll(`#box-${curIdx} .mtext`)].find(e=>e.offsetWidth), half=Math.max(73*k, (now?.offsetHeight||0)/2+4); // 지금 보이는 단어나 뜻
   const word=H/2-half, btn=H-79;                 // 단어 상자 윗선, 버튼 윗선
   const h1=(hint?.height ? hint.bottom-o.top : H/2-127)+7, h0=(hint?.height ? hint.top-o.top : h1-62)-7; // 외우기 문장 상자
   const icons=document.getElementById('topRight').getBoundingClientRect(), ix=Math.min(icons.left+icons.width/2-o.left-565.5*k, W-8-688*k);
-  const cx=h0-5-60*k<icons.bottom-o.top+8+30*k ? -90 : 0; // 문장이 길어 위쪽 글씨와 높이가 겹치면 왼쪽으로 비킨다
+  const cx=h0-5-60*k<icons.bottom-o.top+8+30*k ? -64 : 0; // 문장이 길어 위쪽 글씨와 높이가 겹치면 왼쪽으로 비킨다
   art.innerHTML='<g fill="#fff">'
     + `<use href="./guide.svg#icons" transform="translate(${ix} ${icons.bottom-o.top+6-60.4*k}) scale(${k})"/>`
-    + box(h0,h1,Math.max(555*k,(hint?.width||0)+16)) + at('cheat',cx,h0-5-211.7*k) + at('curl',56+cx,h0+3-936*k)
-    + box(word,H/2+half,Math.min(W-6,Math.max(555*k,(now?.offsetWidth||0)+14))) + at('tap',0,word-7-525.4*k) + at('curl',31,word+3-936*k)
-    + at('pick',0,btn-14-943.9*k) + at('curl',8,btn-4-936*k)
+    + box(h0,h1,Math.max(555*k,(hint?.width||0)+16)) + at('cheat',cx,h0-6-211.2*k,Y) + at('curl',81+cx,h0+3-940.3*k,Y2)
+    + box(word,H/2+half,Math.min(W-6,Math.max(555*k,(now?.offsetWidth||0)+14))) + at('tap',0,word-7-533.3*k,Y) + at('curl',37,word+3-940.3*k,Y2)
+    + at('pick',0,btn-13-944.2*k,Y) + at('curl',0,btn-4-940.3*k,Y2)
     + '</g><g fill="#EE67A5">' + at('swipe',0,word-7-508.8*k) + at('ex',0,word-7-508.8*k) + at('up',0,btn+(L+590*k>W/2+116 ? 10 : -4)-1011.4*k) + '</g>';
 }
 function openGuide(on){ // 물음표를 눌렀을 때만 나온다
