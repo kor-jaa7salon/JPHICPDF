@@ -111,17 +111,16 @@ body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --e
 .pick.dont:active span, .pick.dont.on span{background:#3a4583; border-color:#3a4583; color:#fff;}
 .pick.know:active span, .pick.know.on span{background:#8ECBEE; border-color:#8ECBEE; color:#10243a;}
 
-/* 사용법: 진이 그린 그림 한 장. 뒤에 단어와 버튼이 비쳐 보인다. 자리는 drawGuide()가 화면 크기에 맞춘다 */
-body.guiding .half.top, body.guiding .pick.dont span{visibility:hidden;} /* 손글씨, 그림의 몰라요 버튼과 겹치지 않게 */
-#guide{position:fixed; inset:0; z-index:120; background:rgba(21,21,22,.82); padding-bottom:env(safe-area-inset-bottom);}
+/* 사용법: 진이 그린 그림 한 장. 뒤의 단어 화면을 어둡게 바꾸고 그 위에 그린다. 자리는 drawGuide()가 화면에 맞춘다 */
+body.guiding, body.guiding .slide.slide, body.guiding #nav#nav{--bg:#3E3E40; --ink:#A6A6A8; --sub:#8B8B8D; --track:#6A6A6C; --accent:#A6A6A8;}
+body.guiding .hook, body.guiding #dot, body.guiding .slide[data-i="end"] > *{visibility:hidden;} /* 손글씨가 놓일 자리 */
+body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;}
+#guide{position:fixed; inset:0; z-index:120; padding-bottom:env(safe-area-inset-bottom);}
 #guide.guide-hidden{display:none;}
 .guideSheet{position:relative; width:100%; height:100%; max-width:480px; margin:0 auto; color:#fff;}
 .guideSheet svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible;}
-.guideSheet text{font-family:'Pretendard',sans-serif; fill:#fff;}
-#guideClose{position:absolute; top:9px; right:8px; height:44px; padding:0 6px; border:none; background:none;}
-#guideClose span{display:block; padding:0 16px; border-radius:999px; background:#fff; color:#0d0d0d; font-size:14px; font-weight:700; line-height:34px;}
-.guideDot{position:absolute; left:44px; bottom:0; display:flex; align-items:center; gap:8px; height:40px; padding-right:12px; font-size:13px; font-weight:500; color:#cfcfcf;}
-.guideDot input{width:18px; height:18px; accent-color:#8ECBEE;}
+.guideDot{position:absolute; left:16px; bottom:0; display:flex; align-items:center; gap:6px; height:32px; padding-right:12px; font-size:12px; color:#A6A6A8;}
+.guideDot input{width:14px; height:14px; accent-color:#8ECBEE;}
 #exampleView{position:fixed; inset:0; z-index:65; background:#16193e; color:#fff; padding:26px; touch-action:none;
   transform:translateX(100%); transition:transform .42s cubic-bezier(.34,1.28,.5,1), background .3s; display:flex; flex-direction:column;}
 #exampleView.show{transform:translateX(0);}
@@ -240,8 +239,7 @@ body.guiding .half.top, body.guiding .pick.dont span{visibility:hidden;} /* 손�
 <div id="nav"></div>
 <div id="guide" class="guide-hidden">
   <div class="guideSheet">
-    <svg id="guideArt" role="img" aria-label="영단어를 탭하면 두번째 한글뜻이 보여. 왼쪽으로 밀면 예문, 위로 밀면 다음 단어 보기. 생각이 안 날 때 몰라요를 눌러 놓으면 마지막에 리스트를 만들 수 있어. 카드로 복습하고 카톡에 남기기."></svg>
-    <button id="guideClose"><span>닫기</span></button>
+    <svg id="guideArt" role="img" aria-label="위쪽 버튼은 홈으로, 사용안내, 오류신고. 외우기 문장은 한번에 뜻 외우는 치트키! 영단어 탭하면서 여러 한글뜻 반복암기! 왼쪽으로 밀면 예문보기, 위로 밀면 다음 단어보기. 몰라요, 알아요 표시해두기. 리스트 만들어져!"></svg>
     <label class="guideDot"><input type="checkbox" id="dotShow" checked> 세콩이 친구 보기</label>
   </div>
 </div>
@@ -323,19 +321,23 @@ function csvParse(text){
 document.getElementById('homeBtn').onclick=()=>{ location.href='./index.html'; };
 /* ---------- 사용법 한 장 ---------- */
 const guide=document.getElementById('guide');
-function drawGuide(){ // 진의 그림(guide.svg)을 실제 단어와 버튼 자리에 맞춰 놓는다
-  const art=document.getElementById('guideArt'), {width:W, height:H}=art.getBoundingClientRect();
-  const k=Math.min(W,440)/720, L=(W-720*k)/2, word=H/2, btn=H-79; // k: 그림 크기 비율, btn: 버튼 윗선
-  const put=(id,y,dx=0)=>`<use href="./guide.svg#${id}" transform="translate(${L+dx*k} ${y}) scale(${k})"/>`;
-  const mid=word-613*k, low=btn-18-Math.max(912*k, 1011*k-18); // 단어 상자, 버튼 위 설명이 놓일 자리
-  const r=document.querySelector('#nav div:last-child > :last-child').getBoundingClientRect(), nav={x:r.left+r.width/2-art.getBoundingClientRect().left, y:r.top+r.height/2, w:r.width}; // 위쪽의 '복습'
-  const three=(deck[curIdx]||deck[0])?.example.length>=3;
-  art.innerHTML=`<g fill="#fff"><rect x="${L+88*k}" y="${word-73.5*k}" width="${555*k}" height="${147*k}" rx="${11*k}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="${1.4*k}" stroke-dasharray="${10*k} ${7*k}"/>`
-    + put('tap',mid) + put('curl',mid) + put('list',low-14*k) + put('curl2',btn-6-846*k,-82)
-    + `<use href="./guide.svg#curl2" transform="translate(${nav.x-322*k} ${nav.y+29+846*k}) scale(${k} ${-k})"/><use href="./guide.svg#save" transform="translate(${Math.max(16,nav.x-150*k)} ${nav.y+66+30*k}) scale(${k})"/>`
-    + `<rect x="${nav.x-nav.w/2-7}" y="${nav.y-12}" width="${nav.w+14}" height="24" rx="12" fill="none" stroke="#fff" stroke-opacity=".7" stroke-dasharray="5 4"/><text x="${nav.x}" y="${nav.y+5}" font-size="13" text-anchor="middle">복습</text>`
-    + `<rect x="${W/2-106}" y="${btn}" width="98" height="34" rx="17" fill="none" stroke="#fff" stroke-opacity=".7" stroke-dasharray="5 4"/><text x="${W/2-57}" y="${btn+22}" font-size="13" text-anchor="middle">몰라요</text></g>`
-    + `<g fill="#EE67A5">` + put('swipe',mid) + put('ex',mid) + put(three?'three':'see',mid) + put('up',low) + '</g>';
+function drawGuide(){ // 진의 그림(guide.svg)을 실제 문장, 단어, 버튼 자리에 맞춰 놓는다
+  const art=document.getElementById('guideArt'), o=art.getBoundingClientRect(), W=o.width, H=o.height;
+  const k=Math.min(W,440)/720, L=(W-720*k)/2;   // k: 그림 크기 비율
+  const at=(id,x,y)=>`<use href="./guide.svg#${id}" transform="translate(${L+x*k} ${y}) scale(${k})"/>`;
+  const box=(top,bottom,w=555*k)=>`<rect x="${L+360*k-w/2}" y="${top}" width="${w}" height="${bottom-top}" rx="${11*k}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-dasharray="6 4"/>`;
+  const hint=document.querySelector(`.slide[data-i="${curIdx}"] .hintline`)?.getBoundingClientRect();
+  const now=[...document.querySelectorAll(`#box-${curIdx} .mtext`)].find(e=>e.offsetWidth), half=Math.max(73*k, (now?.offsetHeight||0)/2+4); // 지금 보이는 단어나 뜻
+  const word=H/2-half, btn=H-79;                 // 단어 상자 윗선, 버튼 윗선
+  const h1=(hint?.height ? hint.bottom-o.top : H/2-127)+7, h0=(hint?.height ? hint.top-o.top : h1-62)-7; // 외우기 문장 상자
+  const icons=document.getElementById('topRight').getBoundingClientRect(), ix=Math.min(icons.left+icons.width/2-o.left-565.5*k, W-8-688*k);
+  const cx=h0-5-60*k<icons.bottom-o.top+8+30*k ? -90 : 0; // 문장이 길어 위쪽 글씨와 높이가 겹치면 왼쪽으로 비킨다
+  art.innerHTML='<g fill="#fff">'
+    + `<use href="./guide.svg#icons" transform="translate(${ix} ${icons.bottom-o.top+6-60.4*k}) scale(${k})"/>`
+    + box(h0,h1,Math.max(555*k,(hint?.width||0)+16)) + at('cheat',cx,h0-5-211.7*k) + at('curl',56+cx,h0+3-936*k)
+    + box(word,H/2+half,Math.min(W-6,Math.max(555*k,(now?.offsetWidth||0)+14))) + at('tap',0,word-7-525.4*k) + at('curl',31,word+3-936*k)
+    + at('pick',0,btn-14-943.9*k) + at('curl',8,btn-4-936*k)
+    + '</g><g fill="#EE67A5">' + at('swipe',0,word-7-508.8*k) + at('ex',0,word-7-508.8*k) + at('up',0,btn+(L+590*k>W/2+116 ? 10 : -4)-1011.4*k) + '</g>';
 }
 function openGuide(on){ // 물음표를 눌렀을 때만 나온다
   guide.classList.toggle('guide-hidden', !on);

@@ -190,7 +190,7 @@ function layoutCards(){
     else { el.style.transform=`translateX(100px) scale(.8)`; el.style.zIndex=6; el.style.opacity=0; }
   });
 }
-function syncAll(){ layoutCards(); }
+function syncAll(){ layoutCards(); document.querySelectorAll('.arrow').forEach(b=>b.hidden=sets.length<2); } // 넘길 세트가 없으면 화살표도 없다
 
 function next(){ activeIndex=(activeIndex+1)%sets.length; syncAll(); }
 function prev(){ activeIndex=(activeIndex-1+sets.length)%sets.length; syncAll(); }
