@@ -6,6 +6,14 @@
 <base href="/wordsec/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>워드세콩</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="워드세콩">
+<meta property="og:title" content="워드세콩">
+<meta property="og:description" content="첫 뜻은 다 알잖아, 두 번째 뜻은 너만 알아">
+<meta property="og:url" content="https://www.jphic.co.kr/wordsec">
+<meta property="og:image" content="https://www.jphic.co.kr/wordsec/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
 <link rel="preload" href="/wordsec/font/core.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/wordsec/font/pretendard.css">
 <style>
@@ -62,6 +70,11 @@ html,body{height:100dvh; background:var(--bg); font-family:'Pretendard',sans-ser
   background:var(--bg); border:1px solid var(--track); color:var(--sub); font-size:13px; display:none; align-items:center; justify-content:center;}
 .card.front .cardShare{display:flex;}
 
+/* 저장된 복습 목록으로 가는 버튼. 카드의 할 일보다 덜 튀게 */
+#reviewLink{position:absolute; left:50%; bottom:calc(env(safe-area-inset-bottom) + 26px); transform:translateX(-50%); z-index:50; min-height:44px; padding:0 20px; display:flex; align-items:center; gap:7px;
+  border-radius:999px; background:var(--card); border:1px solid var(--track); color:var(--ink); font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap;}
+#reviewLink b{font-weight:800;}
+#reviewLink b:empty{display:none;}
 #pasteBox{margin-top:auto; background:var(--card); border:1px solid var(--track); border-radius:18px; padding:16px;}
 #pasteBox textarea{width:100%; height:70px; border:none; resize:none; font-family:inherit; font-size:13px; color:var(--ink); background:transparent;}
 #pasteBox textarea::placeholder{color:var(--sub);}
@@ -90,6 +103,7 @@ html,body{height:100dvh; background:var(--bg); font-family:'Pretendard',sans-ser
     <div id="cards"></div>
     <button class="arrow right" id="arrR">→</button>
   </div>
+  <a id="reviewLink" href="./review.html">복습 목록 <b id="reviewCount"></b></a>
 </div>
 <div id="pickerLayer" class="picker-hidden">
   <div class="picker" id="pickerBody"></div>
@@ -109,8 +123,10 @@ async function loadSets(){
     const r = await fetch('./sets/index.json', {cache:'no-store'});
     allSets = await r.json();
   }catch(e){ allSets = []; }
-  // 마지막으로 공부한 세트로 연다
+  // 공유받은 세트(?set=)가 먼저, 없으면 마지막으로 공부한 세트로 연다
+  const shared=new URLSearchParams(location.search).get('set');
   let last=''; try{ last=localStorage.getItem('wordsec_last')||''; }catch(e){}
+  if(allSets.some(s=> s.code===shared)) last=shared;
   if(allSets.some(s=> s.code===last)){ curStep=last[0]; curMon=last.slice(1,3); }
   // 처음이면 이번 달 A단계, 없으면 1단계 Day 1로 연다
   if(!allSets.some(s=> s.code[0]===curStep && s.code.slice(1,3)===curMon)){ curStep='1'; curMon='01'; }
@@ -177,8 +193,8 @@ function buildCards(){
   });
 }
 function shareSet(s){
-  const url = 'https://www.jphic.co.kr/wordsec';
-  const data = {title:'워드세콩', text:`워드세콩 ${s.word} 세트 (#${s.code})`, url};
+  const url = 'https://www.jphic.co.kr/wordsec?set=' + encodeURIComponent(s.code);
+  const data = {title:'워드세콩', text:`워드세콩 ${s.title} (#${s.code})`, url};
   if(navigator.share){ navigator.share(data).catch(()=>{}); }
   else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(()=>alert('링크 복사됨')).catch(()=>prompt('링크', url)); }
   else { prompt('링크', url); }
@@ -226,6 +242,12 @@ function flipEnter(cardEl, s, quiz){
   app.style.opacity = '0';
   setTimeout(()=>{ location.href = './voca-reels.html?set=' + encodeURIComponent(s.code) + (quiz ? '&go=quiz' : '') + '&from=home'; }, 400);
 }
+
+/* ---------- 저장된 복습 목록 개수 ---------- */
+addEventListener('pageshow', ()=>{ // 뒤로 가기로 돌아와도 다시 센다
+  let n=0; try{ n=(JSON.parse(localStorage.getItem('wordsec_reviews'))||[]).length; }catch(e){}
+  document.getElementById('reviewCount').textContent = n || '';
+});
 
 loadSets();
 </script>

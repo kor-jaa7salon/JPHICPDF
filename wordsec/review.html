@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<base href="/wordsec/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>워드세콩 복습 목록</title>
+<link rel="preload" href="/wordsec/font/core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/wordsec/font/pretendard.css">
+<style>
+:root{ --bg:#F3F1ED; --ink:#161616; --sub:#69645C; --card:#FFFFFF; --track:#D8D3C8; }
+*{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+body{min-height:100dvh; background:var(--bg); font-family:'Pretendard',sans-serif; color:var(--ink); word-break:keep-all;}
+main{max-width:480px; margin:0 auto; padding:0 20px calc(env(safe-area-inset-bottom) + 40px);}
+header{position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:12px; margin:0 -20px; padding:14px 20px; background:var(--bg);}
+#home{flex:none; width:34px; height:34px; border-radius:50%; background:var(--card); border:1px solid var(--track); color:var(--ink); display:flex; align-items:center; justify-content:center;}
+h1{font-size:18px; font-weight:800;}
+.tip{margin:14px 0 22px; font-size:14px; line-height:1.5; text-align:center; color:var(--sub);}
+.tip b{color:var(--ink);}
+ul{list-style:none; display:grid; gap:10px;}
+li a{display:block; padding:16px 18px; background:var(--card); border-radius:18px; box-shadow:0 4px 14px rgba(0,0,0,.05); color:inherit; text-decoration:none;}
+li a:active{transform:scale(.98);}
+.when{font-size:12px; color:var(--sub);}
+.name{margin:5px 0 9px; font-size:16px; font-weight:800; line-height:1.35;}
+.cnt{display:flex; flex-wrap:wrap; gap:4px 16px; font-size:14px;}
+.empty{padding:70px 0; text-align:center; font-size:15px; line-height:1.6; color:var(--sub);}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a id="home" href="./index.html" aria-label="홈"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></a>
+    <h1>복습 목록</h1>
+  </header>
+  <p class="tip">복습 기록은 이 기기에만 저장돼요.<br><b>오래 간직하려면 카톡으로 보내두세요.</b></p>
+  <ul id="list"></ul>
+</main>
+<script>
+/* 기록은 voca-reels.html 의 saveReview() 가 남긴다: 새것부터 [{id(끝낸 때), code, title, kind, know, dont}] */
+function draw(){
+  let all=[]; try{ all=JSON.parse(localStorage.getItem('wordsec_reviews'))||[]; }catch(e){}
+  const two = n=> String(n).padStart(2,'0');
+  document.getElementById('list').innerHTML = all.map(r=>{
+    const d=new Date(r.id);
+    return `<li><a href="./voca-reels.html?review=${r.id}">
+      <div class="when">${d.getFullYear()}.${two(d.getMonth()+1)}.${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())} · ${r.kind==='quiz'?'퀴즈':'단어 공부'}</div>
+      <div class="name">#${r.code} ${r.title}</div>
+      <div class="cnt"><span>🌙 모르는 단어 <b>${r.dont.length}</b></span><span>☀️ 아는 단어 <b>${r.know.length}</b></span></div>
+    </a></li>`; }).join('') || '<li class="empty">아직 저장된 복습 목록이 없어.<br>단어 공부나 퀴즈를 끝까지 하면 여기에 저장돼.</li>';
+}
+addEventListener('pageshow', draw); // 뒤로 가기로 돌아와도 다시 그린다
+</script>
+</body>
+</html>

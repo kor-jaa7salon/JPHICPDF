@@ -6,13 +6,21 @@
 <base href="/wordsec/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>워드세콩</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="워드세콩">
+<meta property="og:title" content="워드세콩">
+<meta property="og:description" content="첫 뜻은 다 알잖아, 두 번째 뜻은 너만 알아">
+<meta property="og:url" content="https://www.jphic.co.kr/wordsec">
+<meta property="og:image" content="https://www.jphic.co.kr/wordsec/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
 <link rel="preload" href="/wordsec/font/core.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/wordsec/font/pretendard.css">
 <style>
 
 :root{
   --bg:#F3F1ED; --ink:#161616; --sub:#7A766E; --card:#FFFFFF;
-  --accent:#161616; --track:#D8D3C8; --gold:#B98900;
+  --accent:#161616; --track:#D8D3C8; --gold:#B98900; --pick:#69645C;
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent; margin:0; padding:0;}
 button,input,textarea{font-family:inherit;}
@@ -36,6 +44,7 @@ body.screen-dark #topRight button{background:rgba(255,255,255,.1); border-color:
 #nav .setInfo{min-width:0; padding-top:1px; text-align:right; font-size:13px; line-height:17px; color:var(--ink);}
 #nav .setInfo span{display:block; overflow:hidden; text-overflow:ellipsis;}
 #nav .setInfo .setdate{font-size:11px; color:var(--sub);}
+@media (max-width:359px){#nav{padding:14px 12px 0;} #nav i{margin:0 3px;} #nav.solid{gap:8px;} #nav .setInfo{font-size:11px;}} /* 좁은 폰에서도 Day 번호까지 보이게 */
 body.screen-dark #nav{--bg:#16193e; --ink:#fff; --sub:#A9A8BE; --track:#2c3160; --accent:#8ECBEE;}
 
 /* 버튼 언저리에서 노는 점 캐릭터 세콩이(dot.js). 누르는 것은 늘 아래 화면이 받는다 */
@@ -57,7 +66,7 @@ body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --e
 .half{flex:1 1 0; width:100%; display:flex; flex-direction:column; align-items:center;}
 .half.top{justify-content:flex-end;}
 .slide.dark-local{
-  --bg:#16193e; --ink:#F5F3F7; --sub:#8B8896; --card:#16151F; --track:#26232E; --accent:#F5F3F7;
+  --bg:#16193e; --ink:#F5F3F7; --sub:#8B8896; --pick:#A09EAE; --card:#16151F; --track:#26232E; --accent:#F5F3F7;
 }
 
 .hook{text-align:center; font-size:12px; font-weight:400; color:var(--sub); line-height:1.5; margin-bottom:10px; max-width:300px;}
@@ -103,7 +112,7 @@ body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --e
 .picks{display:flex; gap:4px; margin-top:auto; margin-bottom:calc(env(safe-area-inset-bottom) + 10px);}
 /* 단어가 먼저 보이도록 평소엔 옅은 테두리만. 보이는 크기는 작아도 누르는 영역은 52px */
 .pick{height:52px; padding:0 6px; border:none; background:none; font-family:inherit;}
-.pick span{display:flex; align-items:center; justify-content:center; gap:5px; width:98px; height:34px; border:1px solid var(--track); border-radius:999px; font-size:13px; font-weight:500; color:var(--sub); transition:background .15s, border-color .15s, color .15s, transform .15s;}
+.pick span{display:flex; align-items:center; justify-content:center; gap:5px; width:98px; height:34px; border:1px solid var(--track); border-radius:999px; font-size:13px; font-weight:500; color:var(--pick); transition:background .15s, border-color .15s, color .15s, transform .15s;}
 .pick i{font-style:normal; font-size:12px; filter:grayscale(1); opacity:.55;}
 .pick:active span{transform:scale(.95);}
 .pick:active i, .pick.on i{filter:none; opacity:1;}
@@ -122,6 +131,7 @@ body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;
 .guideSheet{position:relative; width:100%; height:100%; max-width:480px; margin:0 auto; color:#fff;}
 .guideSheet svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible;}
 .guideDot{position:absolute; right:16px; bottom:0; display:flex; align-items:center; gap:6px; height:32px; padding-left:12px; font-size:12px; color:#A6A6A8;}
+.guideNote{position:absolute; left:16px; bottom:4px; height:32px; font-size:11px; line-height:16px; color:#D6D6D8;}
 .guideDot input{width:14px; height:14px; accent-color:#8ECBEE;}
 #exampleView{position:fixed; inset:0; z-index:65; background:#16193e; color:#fff; padding:26px max(26px, calc(50vw - 214px)); touch-action:none;
   transform:translateX(100%); transition:transform .42s cubic-bezier(.34,1.28,.5,1), background .3s; display:flex; flex-direction:column;}
@@ -242,6 +252,7 @@ body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;
 <div id="guide" class="guide-hidden">
   <div class="guideSheet">
     <svg id="guideArt" role="img" aria-label="위쪽 버튼은 홈으로, 사용안내, 오류신고. 외우기 문장은 한번에 뜻 외우는 치트키! 영단어 탭하면서 여러 한글뜻 반복암기! 왼쪽으로 밀면 예문보기, 위로 밀면 다음 단어보기. 몰라요, 알아요 표시해두기. 리스트 만들어져!"></svg>
+    <p class="guideNote">브라우저 데이터를 지우면<br>복습 기록도 지워져요.</p>
     <label class="guideDot"><input type="checkbox" id="dotShow" checked> 세콩이 친구 보기</label>
   </div>
 </div>
@@ -319,6 +330,17 @@ function csvParse(text){
     const o={}; head.forEach((h,i)=>o[h]=(cols[i]||'').trim());
     return o;
   });
+}
+/* ---------- 복습 기록: 이 기기(LocalStorage)에만 둔다. 학습 진도와는 따로 저장한다 ---------- */
+const LS_REVIEWS='wordsec_reviews'; // 새것부터 [{id(끝낸 때), code, title, kind, know:[{en,meaning}], dont:[…]}]
+let reviewId = 0;                   // 지금 학습의 기록. 다시 저장해도 같은 줄을 고친다
+function votedWords(v){ return Object.keys(sessionVotes).filter(en=>sessionVotes[en]===v).map(en=>{ const w=deck.find(w=>w.en===en); return {en, meaning:w?.meaning||''}; }); }
+function saveReview(){ // 저장했으면 그 기록, 못 했으면 저장 안 된 기록(id 0)을 돌려준다
+  const rec = {id:reviewId||Date.now(), code:window.__setCode, title:window.__setTitle, kind:QUIZ?'quiz':'learn', know:votedWords('know'), dont:votedWords('dont')};
+  try{
+    sj(LS_REVIEWS, [rec, ...lj(LS_REVIEWS, []).filter(x=>x.id!==rec.id)].slice(0,300));
+    reviewId = rec.id; return rec;
+  }catch(e){ return {...rec, id:0}; } // 저장이 막힌 브라우저
 }
 document.getElementById('homeBtn').onclick=()=>{ location.href='./index.html'; };
 /* ---------- 사용법 한 장 ---------- */
@@ -399,12 +421,18 @@ async function fillReview(words){
   if(lost().length){ try{ await load(fresh((await (await fetch('./sets/index.json')).json()).map(s=>s.code))); }catch(e){} } // 기록에 없는 오래된 단어
   return words;
 }
+async function setTitleOf(code){ // 세트 이름은 sets/index.json 에 있다
+  try{ return (await (await fetch('./sets/index.json')).json()).find(s=>s.code===code)?.title || ''; }catch(e){ return ''; }
+}
 async function buildDeck(){
   const code = new URLSearchParams(location.search).get('set');
   window.__setCode = code || 'SET';
+  window.__setTitle = '';
   let pool = SEED;
   if(code){
-    const words = await loadSet(code, {cache:'no-store'}); if(words.length) pool = words;
+    const [words, title] = await Promise.all([loadSet(code, {cache:'no-store'}), setTitleOf(code)]);
+    if(words.length) pool = words;
+    window.__setTitle = title;
   }
   setPool = pool;
   poolWords = new Set(pool.map(w=>w.en));
@@ -415,7 +443,6 @@ async function buildDeck(){
   const mix = a=> [...a].sort(()=>Math.random()-0.5);
   // 안 본 단어 먼저, 모자라면 본 단어로 채운다
   const newWords = [...mix(pool.filter(w=>!seen.has(w.en))), ...mix(pool.filter(w=>seen.has(w.en)))].slice(0,15);
-  window.__setFirstWord = newWords[0]?.en || '';
   const picked = new Set(newWords.map(w=>w.en));
   const reviewWords = await fillReview(mix(wrongPool.filter(w=>!picked.has(w.en))).slice(0,5).map(w=>({...w})));
   return [...newWords, ...reviewWords].sort(()=>Math.random()-0.5);
@@ -684,13 +711,13 @@ document.getElementById('exSwipeBtn').onclick = nextExample;
 /* ---------- 보던 자리 기억: 문의나 홈에 다녀와도 같은 단어, 같은 자리에서 잇는다 (창을 닫으면 지워진다) ---------- */
 const SS_NOW='wordsec_now';
 function saveNow(){
-  try{ sessionStorage.setItem(SS_NOW, JSON.stringify({code:window.__setCode, first:window.__setFirstWord, deck, at:curIdx, votes:sessionVotes, counted, added:[...addedNow]})); }catch(e){}
+  try{ sessionStorage.setItem(SS_NOW, JSON.stringify({code:window.__setCode, deck, review:reviewId, at:curIdx, votes:sessionVotes, counted, added:[...addedNow]})); }catch(e){}
 }
 function clearNow(){ try{ sessionStorage.removeItem(SS_NOW); }catch(e){} }
 function restoreNow(){ // 이어 갈 자리. 없으면 0
   let s=null; try{ s=JSON.parse(sessionStorage.getItem(SS_NOW)); }catch(e){}
   if(!s || s.code!==window.__setCode || !s.deck?.length) return 0;
-  deck = s.deck; window.__setFirstWord = s.first; sessionVotes = s.votes;
+  deck = s.deck; reviewId = s.review||0; sessionVotes = s.votes;
   Object.assign(counted, s.counted); s.added.forEach(en=>addedNow.add(en));
   return Math.min(s.at, deck.length);
 }
@@ -704,6 +731,7 @@ function slideActivate(i){
   if(i>=deck.length){ // 끝 화면
     setNav('word', deck.length, deck.length);
     document.body.classList.remove('screen-dark');
+    saveReview();
     const n = deck.filter(w=>sessionVotes[w.en]==='dont' && !w.isIdiom).length;
     document.getElementById('finishHead').textContent = '단어를 다 봤어!';
     document.getElementById('finishSub').textContent = n ? `모르는 단어 ${n}개를 영어로 써 볼 차례야` : '전부 아는 단어야. 카드로 한 번 더 볼까?';
@@ -751,7 +779,16 @@ function quizDeck(){ // 몰랐던 단어 먼저, 그다음 공부한 단어로 1
   if(mine.length<5) mine.push(...mix(words.filter(w=>!mine.includes(w))).slice(0, 5-mine.length));
   return mix(mine.slice(0,10));
 }
+async function openReview(id){ // 저장된 복습 목록을 다시 본다. 학습 진도는 건드리지 않는다
+  const rec = lj(LS_REVIEWS, []).find(x=>x.id===id);
+  if(!rec){ location.replace('./review.html'); return; }
+  window.__setCode = rec.code;
+  poolWords = new Set((await loadSet(rec.code)).map(w=>w.en));
+  renderEnd(rec);
+}
 async function boot(){
+  const saved = new URLSearchParams(location.search).get('review');
+  if(saved) return openReview(+saved);
   deck = await buildDeck();
   if(QUIZ){ deck = quizDeck(); return startSpellTest(); }
   const at = restoreNow(); await fillReview(deck);
@@ -859,31 +896,29 @@ function startSpellTest(){
   }
   draw();
 }
-function renderEnd(){
-  const knowList = Object.keys(sessionVotes).filter(en=>sessionVotes[en]==='know')
-    .map(en=> deck.find(w=>w.en===en) || {en, meaning:''});
-  const dontList = Object.keys(sessionVotes).filter(en=>sessionVotes[en]==='dont')
-    .map(en=> deck.find(w=>w.en===en) || {en, meaning:''});
-  const today = new Date();
-  const left = Math.max(0, poolWords.size - (lj(LS_SEEN,{})[window.__setCode]||[]).length);
-  const dateStr = `${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}.${String(today.getDate()).padStart(2,'0')}`;
-  const setTitle = `#${window.__setCode||''} ${window.__setFirstWord||''} 세트`;
+function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
+  const rec = opened || saveReview(), {know:knowList, dont:dontList} = rec, quiz = rec.kind==='quiz';
+  if(!opened && rec.id) history.replaceState(null, '', `./voca-reels.html?review=${rec.id}`); // 새로고침해도 이 목록이 그대로 나온다
+  const day = new Date(rec.id || Date.now());
+  const left = Math.max(0, poolWords.size - (lj(LS_SEEN,{})[rec.code]||[]).length);
+  const dateStr = `${day.getFullYear()}.${String(day.getMonth()+1).padStart(2,'0')}.${String(day.getDate()).padStart(2,'0')}`;
+  const setTitle = `#${rec.code} ${rec.title}`.trim();
 
   document.getElementById('app').innerHTML = `<div id="end"></div>`;
   const end=document.getElementById('end');
   end.innerHTML = `
-    <p class="endTip">눌러서 골라 보고, 카톡으로 보내요<br><b>안 보내면 목록이 날아가요.</b></p>
+    <p class="endTip">${rec.id ? '복습 기록은 이 기기에만 저장돼요.<br><b>오래 간직하려면 카톡으로 보내두세요.</b>' : '눌러서 골라 보고, 카톡으로 보내요.<br><b>안 보내면 목록이 날아가요.</b>'}</p>
     <div class="endTabs">
       <button id="tabDont">🌙 모르는 단어 ${dontList.length}</button>
       <button id="tabKnow">☀️ 아는 단어 ${knowList.length}</button>
     </div>
     <div id="stackList"></div>
-    <button class="share-btn" id="restartBtn">${QUIZ ? '퀴즈 한 번 더 풀기' : left ? `남은 단어 ${left}개 이어서 하기` : '현재 세트 다시 시작'}</button>
+    <button class="share-btn" id="restartBtn">${quiz ? '퀴즈 한 번 더 풀기' : left ? `남은 단어 ${left}개 이어서 하기` : '현재 세트 다시 시작'}</button>
     <div class="kakaoBar">
       <div class="kakaoToast" id="kakaoToast" role="status"></div>
       <div class="kakaoRow">
         <button class="kakao-btn" id="kakaoBtn">카톡으로 보내기</button>
-        <button class="share-btn" id="homeBtn2">홈으로</button>
+        <button class="share-btn" id="homeBtn2">${opened ? '목록으로' : '홈으로'}</button>
       </div>
     </div>
   `;
@@ -988,14 +1023,13 @@ function renderEnd(){
   document.getElementById('tabDont').onclick=()=>pickTab(true);
   document.getElementById('tabKnow').onclick=()=>pickTab(false);
 
-  document.getElementById('restartBtn').onclick=()=>location.reload();
-  document.getElementById('homeBtn2').onclick=()=>{ location.href='./index.html'; };
+  document.getElementById('restartBtn').onclick=()=>{ location.href='./voca-reels.html' + (rec.code==='SET' ? '' : `?set=${encodeURIComponent(rec.code)}${quiz ? '&go=quiz' : ''}`); };
+  document.getElementById('homeBtn2').onclick=()=>{ location.href = opened ? './review.html' : './index.html'; };
   const kb = document.getElementById('kakaoBtn');
   if(kb) kb.onclick=()=>{
-    const code = window.__setCode || ('A'+Date.now().toString().slice(-4));
     // 모르는 단어와 아는 단어를 모두 담는다 (전부 아는 단어여도 단어가 빠지지 않게)
     const block = (head, list)=> list.length ? `\n\n${head} ${list.length}개\n\n` + list.map(w=>`· ${w.en} : ${w.meaning}`).join('\n\n') : '';
-    const txt = `⚫ 워드세콩 ⚫\n\n${setTitle} · ${dateStr}\nSET:${code}${block('🌙 모르는 단어', dontList)}${block('☀️ 아는 단어', knowList)}`.replace(/\u00a0/g,' ');
+    const txt = `⚫ 워드세콩 ⚫\n\n${setTitle} · ${dateStr}\nSET:${rec.code}${block('🌙 모르는 단어', dontList)}${block('☀️ 아는 단어', knowList)}`.replace(/\u00a0/g,' ');
     const toast = msg=>{ // 버튼 바로 위에 잠깐 알려 준다
       const t=document.getElementById('kakaoToast'); t.textContent=msg;
       clearTimeout(kb._t); kb._t=setTimeout(()=>{ t.textContent=''; }, 4000);
