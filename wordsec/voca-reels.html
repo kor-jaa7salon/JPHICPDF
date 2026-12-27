@@ -22,7 +22,7 @@ html,body{height:100dvh; overflow:hidden; background:var(--bg); font-family:'Pre
 body.from-home #app{animation:slideInRight .45s cubic-bezier(.25,.8,.35,1) forwards;}
 @keyframes slideInRight{from{opacity:0; transform:translateX(45%);} to{opacity:1; transform:translateX(0);}}
 
-#topRight{position:fixed; top:14px; right:14px; z-index:60; display:flex; gap:8px;}
+#topRight{position:absolute; top:14px; right:14px; /* #app(480px) 기준: 웹에서도 앱 칸 안쪽 */ z-index:60; display:flex; gap:8px;}
 #topRight button{width:34px; height:34px; border-radius:50%; background:var(--card); border:1px solid var(--track); color:var(--ink); display:flex; align-items:center; justify-content:center; transition:background .3s, border-color .3s, color .3s;}
 body.screen-dark #topRight button{background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.25); color:#fff;}
 
@@ -51,7 +51,7 @@ body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --e
 #reels::-webkit-scrollbar{display:none;}
 #track{position:absolute; top:0; left:0; width:100%; height:100%; will-change:transform;}
 .slide{height:100%; position:relative; display:flex; flex-direction:column;
-  justify-content:center; align-items:center; overflow:hidden; padding:26px; touch-action:none;
+  justify-content:center; align-items:center; overflow:hidden; padding:26px; touch-action:none; user-select:none; -webkit-user-select:none;
   background:var(--bg); color:var(--ink); transition:background .3s, color .3s;}
 /* 단어 상자를 화면 정중앙에: 위·아래 영역이 같은 높이를 나눠 가진다 */
 .half{flex:1 1 0; width:100%; display:flex; flex-direction:column; align-items:center;}
@@ -113,6 +113,7 @@ body.screen-dark #dot{--body:#F5F3F7; --hi:#fff; --lo:#bdbad2; --sh:#05071c; --e
 /* 사용법: 진이 그린 그림 한 장. 뒤의 단어 화면을 어둡게 바꾸고 그 위에 그린다. 자리는 drawGuide()가 화면에 맞춘다 */
 body.guiding, body.guiding .slide.slide, body.guiding #nav#nav{--bg:#3E3E40; --ink:#A6A6A8; --sub:#8B8B8D; --track:#6A6A6C; --accent:#A6A6A8;}
 body.guiding .hintline, body.guiding .mtext{color:#747476;} /* 뒤에 비치는 문장과 단어는 A6A6A8에서 30% 어둡게 */
+body.guiding .hintline *{background:none !important;} /* 세콩이가 긋던 형광펜 */
 body.guiding .mtext:not(.guideWord){display:none !important;}
 body.guiding .hook, body.guiding #dot, body.guiding .slide[data-i="end"] > *{visibility:hidden;} /* 손글씨가 놓일 자리 */
 body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;}
@@ -122,7 +123,7 @@ body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;
 .guideSheet svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible;}
 .guideDot{position:absolute; right:16px; bottom:0; display:flex; align-items:center; gap:6px; height:32px; padding-left:12px; font-size:12px; color:#A6A6A8;}
 .guideDot input{width:14px; height:14px; accent-color:#8ECBEE;}
-#exampleView{position:fixed; inset:0; z-index:65; background:#16193e; color:#fff; padding:26px; touch-action:none;
+#exampleView{position:fixed; inset:0; z-index:65; background:#16193e; color:#fff; padding:26px max(26px, calc(50vw - 214px)); touch-action:none;
   transform:translateX(100%); transition:transform .42s cubic-bezier(.34,1.28,.5,1), background .3s; display:flex; flex-direction:column;}
 #exampleView.show{transform:translateX(0);}
 #exBack{align-self:flex-start; color:#fff; font-size:15px; margin:-5px 0 25px -6px; min-height:44px; display:flex; align-items:center; gap:8px; cursor:pointer;}
@@ -137,7 +138,7 @@ body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;
 .exEn{font-size:22px; line-height:1.6;}
 .exDivider{height:1px; background:#5e6791; margin:30px 0; opacity:.6;}
 .exKo{font-size:15px; line-height:1.7; color:rgba(255,255,255,.8);}
-#exSwipeBtn{position:absolute; right:26px; bottom:calc(env(safe-area-inset-bottom) + 26px); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25); color:#fff; padding:9px 16px; border-radius:999px; font-size:13px; font-family:inherit;}
+#exSwipeBtn{position:absolute; right:max(26px, calc(50vw - 214px)); bottom:calc(env(safe-area-inset-bottom) + 26px); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.25); color:#fff; padding:9px 16px; border-radius:999px; font-size:13px; font-family:inherit;}
 @keyframes hlDraw{0%{background-size:0% 60%; transform:skewX(0deg);} 60%{transform:skewX(-2deg);} 100%{background-size:100% 60%; transform:skewX(0deg);}}
 .hl{background-image:linear-gradient(#000B99,#000B99); background-repeat:no-repeat; background-size:0% 60%;
   background-position:0 88%; padding:0 1px; display:inline-block;}
@@ -770,7 +771,8 @@ async function boot(){
 
   // 휠/터치로 인덱스 이동
   let wheelLock=false;
-  reels.addEventListener('wheel', e=>{
+  addEventListener('wheel', e=>{ // 웹에서는 앱 칸 바깥에서 굴려도 넘어간다
+    if(!document.getElementById('track') || !guide.classList.contains('guide-hidden') || exView.classList.contains('show')) return;
     e.preventDefault();
     if(wheelLock||scrolling) return;
     wheelLock=true; setTimeout(()=>wheelLock=false, 200);
@@ -791,6 +793,19 @@ async function boot(){
       scrollToIndex(curIdx + (dy<0?1:-1));
     }
   });
+  // 마우스로 끌기: 손가락으로 미는 것과 같다. 끌고 나서 생기는 click은 단어 탭으로 치지 않는다
+  let m0=null, dragged=false;
+  reels.addEventListener('dragstart', e=>e.preventDefault());
+  reels.addEventListener('pointerdown', e=>{ dragged=false; m0 = e.pointerType==='mouse' && e.button===0 ? {x:e.clientX, y:e.clientY} : null; });
+  addEventListener('pointerup', e=>{
+    if(!m0) return;
+    const dx=e.clientX-m0.x, dy=e.clientY-m0.y; m0=null;
+    dragged = Math.hypot(dx,dy)>10;
+    if(!dragged || scrolling || !document.getElementById('track')) return;
+    if(Math.abs(dx)>Math.abs(dy)){ if(dx<-50 && curIdx<deck.length) openExample(curIdx); }
+    else if(Math.abs(dy)>40) scrollToIndex(curIdx + (dy<0?1:-1));
+  });
+  reels.addEventListener('click', e=>{ if(dragged){ dragged=false; e.stopPropagation(); e.preventDefault(); } }, true);
 }
 function startSpellTest(){
   if(!QUIZ) clearNow(); // 퀴즈만 풀 때는 단어를 보던 자리를 남겨 둔다
