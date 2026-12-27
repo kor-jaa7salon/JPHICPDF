@@ -941,7 +941,7 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
     if(!demoDone) tapDemo();
   }
   function layout(){
-    const boardH = 125 + Math.max(0, curList.length-3)*PEEK + 40;
+    const boardH = CARD_H + (curList.length-1)*PEEK; // 맨 아래 카드가 버튼에 가리지 않게
     const wrap=document.getElementById('stackList');
     wrap.style.height = boardH+'px';
     curList.forEach((w,k)=>{
