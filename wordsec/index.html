@@ -75,6 +75,8 @@ html,body{height:100dvh; background:var(--bg); font-family:'Pretendard',sans-ser
   border-radius:999px; background:var(--card); border:1px solid var(--track); color:var(--ink); font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap;}
 #reviewLink b{font-weight:800;}
 #reviewLink b:empty{display:none;}
+#homeToast{position:absolute; left:50%; bottom:calc(env(safe-area-inset-bottom) + 80px); transform:translateX(-50%); z-index:60; padding:11px 18px; border-radius:999px; background:var(--ink); color:#fff; font-size:14px; font-weight:600; white-space:nowrap; box-shadow:0 6px 18px rgba(0,0,0,.25); pointer-events:none;}
+#homeToast:empty{display:none;}
 #pasteBox{margin-top:auto; background:var(--card); border:1px solid var(--track); border-radius:18px; padding:16px;}
 #pasteBox textarea{width:100%; height:70px; border:none; resize:none; font-family:inherit; font-size:13px; color:var(--ink); background:transparent;}
 #pasteBox textarea::placeholder{color:var(--sub);}
@@ -103,6 +105,7 @@ html,body{height:100dvh; background:var(--bg); font-family:'Pretendard',sans-ser
     <div id="cards"></div>
     <button class="arrow right" id="arrR">→</button>
   </div>
+  <div id="homeToast" role="status"></div>
   <a id="reviewLink" href="./review.html">복습 목록 <b id="reviewCount"></b></a>
 </div>
 <div id="pickerLayer" class="picker-hidden">
@@ -166,7 +169,7 @@ document.getElementById('csBtnHome').onclick=()=>location.href='./cs.html';
 function progressHTML(s){ // 이 폰에서 공부한 단어 수
   let seen=[]; try{ seen=(JSON.parse(localStorage.getItem('wordsec_seen'))||{})[s.code]||[]; }catch(e){}
   const n=Math.min(seen.length, s.count);
-  if(!n) return `<div class="wordSub">${s.count}단어</div>`;
+  if(!n) return `<div class="wordSub">${Math.min(15, s.count)}개</div>`; // 한 번에 나오는 단어 수
   const done=n>=s.count;
   return `<div class="prog${done?' done':''}"><span style="width:${n/s.count*100}%"></span></div>
     <div class="wordSub">${done?`✓ ${s.count}단어 다 공부했어`:`공부한 단어 ${n} / ${s.count}`}</div>`;
@@ -174,7 +177,7 @@ function progressHTML(s){ // 이 폰에서 공부한 단어 수
 function buildCards(){
   cardsEl.innerHTML = sets.map((s,i)=>`
     <div class="card" id="card-${i}" data-i="${i}">
-      <button class="cardShare" data-share="${i}">🔗</button>
+      <button class="cardShare" data-share="${i}" aria-label="이 세트 링크 복사">🔗</button>
       <div class="code">#${s.code}</div>
 		<div class="title">${s.title}</div>
       ${progressHTML(s)}
@@ -195,9 +198,18 @@ function buildCards(){
 function shareSet(s){
   const url = 'https://www.jphic.co.kr/wordsec?set=' + encodeURIComponent(s.code);
   const data = {title:'워드세콩', text:`워드세콩 ${s.title} (#${s.code})`, url};
-  if(navigator.share){ navigator.share(data).catch(()=>{}); }
-  else if(navigator.clipboard){ navigator.clipboard.writeText(url).then(()=>alert('링크 복사됨')).catch(()=>prompt('링크', url)); }
-  else { prompt('링크', url); }
+  const done = ok=> toast(ok ? 'link copied!' : '복사가 안 됐어요. 다시 눌러 주세요');
+  const fallback = ()=>{ // 인앱 브라우저가 클립보드를 막을 때
+    const ta=document.createElement('textarea'); ta.value=url; ta.style.cssText='position:fixed;top:0;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand('copy'); ta.remove(); done(ok);
+  };
+  if(navigator.clipboard) navigator.clipboard.writeText(url).then(()=>done(true), fallback); else fallback();
+  if(navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share(data).catch(()=>{}); // 폰에서는 보낼 앱을 고르는 창도 연다
+}
+function toast(msg){ // 카드 아래에 잠깐 알려 준다
+  const t=document.getElementById('homeToast'); t.textContent=msg;
+  clearTimeout(t._t); t._t=setTimeout(()=>{ t.textContent=''; }, 2500);
 }
 function layoutCards(){
   const len = sets.length;
