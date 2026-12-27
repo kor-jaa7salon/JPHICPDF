@@ -209,21 +209,25 @@ body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;
 .endTabs b{margin-left:2px; font-weight:800; color:#d45a00;}
 #end.dark .endTabs b{color:#ff9d3d;}
 
-/* 카드 스택: 카드마다 뜻이 이미 적혀 있고 아래쪽은 다음 카드에 가려 있다. 누르면 그 카드가 더미 사이에서 스르르 밀려 올라온다.
-   크기는 layout() 이 정한다 (쉴 때 .8, 펼친 카드 1, 나머지 .7) */
-#stackList{position:relative; margin:10px auto 30px; width:270px; transition:height .7s cubic-bezier(.3,.7,.2,1);}
-.wcard{position:absolute; left:0; width:270px; padding:0 18px;
-  background:linear-gradient(160deg,#FFFFFF 0%,#EDEBE6 100%); border:none; border-radius:20px;
-  box-shadow:0 14px 24px -6px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.6); cursor:pointer;
-  transform-origin:50% 0; transition:transform .7s cubic-bezier(.3,.7,.2,1);}
-#end.dark .wcard{background:linear-gradient(160deg,#3a4568 0%,#232b46 100%); box-shadow:0 14px 24px -6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12);}
-.wcard .en{height:55px; line-height:55px; font-size:26px; font-weight:700; text-align:center; border-bottom:1px solid transparent; transition:opacity .5s, border-color .5s;}
+/* 카드 스택: 꽂힌 카드를 뽑는 느낌. 뜻은 카드에 이미 적혀 있고 다음 카드에 가려 있다. 누르면 그 카드만 위로 밀려 올라오고,
+   길게 뺀 아래쪽(--tail)은 다음 카드 뒤에 꽂힌 채로 남는다. 팝업처럼 보이지 않게 크기와 글씨는 바꾸지 않는다 */
+#stackList{--tail:56px; --pull:.6s cubic-bezier(.4,0,.2,1); position:relative; margin:10px auto 30px; width:270px; transition:height var(--pull);}
+.wcard{position:absolute; left:0; width:270px; padding:0 18px var(--tail);
+  background:linear-gradient(160deg,#FFFFFF 0%,#EDEBE6 100%); border:none; border-radius:18px;
+  box-shadow:0 -3px 10px -2px rgba(0,0,0,.14), 0 14px 24px -6px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.6); cursor:pointer;
+  transform-origin:50% 0; transition:transform var(--pull);}
+#end.dark .wcard{background:linear-gradient(160deg,#3a4568 0%,#232b46 100%); box-shadow:0 -3px 10px -2px rgba(0,0,0,.35), 0 14px 24px -6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.14);}
+.wcard:last-child{padding-bottom:44px;} /* 앞 카드의 꼬리가 밑으로 삐져나오지 않을 만큼 (56 - 42 + 30) */
+.wcard .en{height:46px; line-height:44px; font-size:23px; font-weight:700; text-align:center; border-bottom:1px solid var(--track); transition:opacity .4s;}
+#end.dark .wcard .en{border-color:rgba(255,255,255,.18);}
 .wcard.back .en{opacity:.55;}
-.wcard.open .en{border-color:var(--track);}
-#end.dark .wcard.open .en{border-color:rgba(255,255,255,.18);}
-.wcard .info{opacity:0; visibility:hidden; transition:opacity .5s, visibility .5s;} /* 맨 아래 카드의 뜻이 미리 보이지 않게 */
-.wcard.open .info{opacity:1; visibility:visible;}
 .wcard .info ol{list-style:none; margin:0 -18px; padding:9px 18px 13px;}
+.wcard .close{opacity:0; visibility:hidden; transition:opacity .4s, visibility .4s;}
+.wcard.open .close{opacity:1; visibility:visible;}
+/* 맨 아래 카드는 가려 줄 카드가 없어서, 누르기 전에는 뜻과 줄을 숨긴다 */
+.wcard:last-child:not(.open) .en{border-color:transparent !important;}
+.wcard:last-child ol{transition:opacity .4s;}
+.wcard:last-child:not(.open) ol{opacity:0;}
 .wcard .info li{display:flex; gap:7px; padding:2px 0; font-size:15px; font-weight:500; line-height:1.35; word-break:keep-all;}
 .wcard .close{position:absolute; top:0; right:0; width:44px; height:44px; padding:11px 11px 0 0; display:flex; justify-content:flex-end; align-items:flex-start; border:none; background:none; color:inherit; font-size:0;}
 /* 뜻이 여러 개라 긴 단어가 넘치지 않도록 */
@@ -927,7 +931,7 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
   `;
 
   let filterDark = dontList.length>0; // 모르는 단어 먼저, 없으면 아는 단어
-  const PEEK=42, REST=.8, BACK=.7; // 카드마다 영어 줄 42px만 보인다
+  const PEEK=42, BACK=.94, LIFT=30; // 카드마다 영어 줄 42px만 보인다. LIFT: 맨 아래 카드가 올라오는 높이
   let openIdx = -1, scrollOff = 0; // scrollOff: 위로 축적된 스크롤(카드 수)
   let curList = [];
   function drawList(){
@@ -947,30 +951,26 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
     if(!demoDone) tapDemo();
   }
   let openTop = 0; // 펼친 카드가 올라가 멈추는 높이
-  /* 탭한 카드는 위로 밀려 올라오고 닫으면 제자리로 내려온다. 아래 카드는 그대로 두고, 위 카드들은 가려지지 않게 간격을 좁힌다.
-     맨 위쪽 카드처럼 올라갈 자리가 없으면 아래 카드들이 대신 내려간다 */
+  /* 고른 카드만 뜻이 보일 만큼 위로 밀려 올라온다. 겹친 순서(아래 장이 앞)와 다른 카드의 자리는 그대로.
+     맨 위쪽 카드처럼 올라갈 자리가 모자라면 모자란 만큼 아래 카드들이 내려간다 */
   function layout(){
-    const wrap=document.getElementById('stackList'), first=-scrollOff*PEEK, last=curList.length-1, hOf=k=>document.getElementById('wc-'+k).offsetHeight;
-    const boardH = last*PEEK + hOf(last)*REST; // 맨 아래 카드가 버튼에 가리지 않게
-    curList.forEach((w,k)=>{
-      const c=document.getElementById('wc-'+k).classList;
-      c.toggle('open', k===openIdx); c.toggle('back', openIdx>=0 && k!==openIdx);
-    });
-    let yOf = k=> first+k*PEEK, height = boardH;
-    if(openIdx>=0){
-      const GAP=10, MIN_PEEK=30, openH=hOf(openIdx);
-      openTop = Math.max(0, first+openIdx*MIN_PEEK, first+(openIdx+1)*PEEK-openH-GAP);
-      const peek = openIdx ? Math.min(PEEK, (openTop-first)/openIdx) : 0;
-      yOf = k=> k===openIdx ? openTop : k<openIdx ? first+k*peek : openTop+openH+GAP+(k-openIdx-1)*PEEK;
-      height = Math.max(boardH, openTop+openH, openIdx===last ? 0 : yOf(last)+hOf(last)*BACK);
+    const wrap=document.getElementById('stackList'), first=-scrollOff*PEEK, last=curList.length-1, card=k=>document.getElementById('wc-'+k);
+    const opened = openIdx>=0, base=k=> first+k*PEEK;
+    let down = 0;
+    if(opened){
+      const c=card(openIdx), need = c.offsetHeight-parseFloat(getComputedStyle(c).paddingBottom); // 영어와 뜻이 다 보이는 높이
+      openTop = Math.max(0, base(openIdx) - (openIdx===last ? LIFT : need-PEEK));
+      if(openIdx<last) down = Math.max(0, openTop+need-base(openIdx+1));
     }
-    wrap.style.height = height+'px';
+    wrap.style.height = last*PEEK + down + card(last).offsetHeight + 'px'; // 맨 아래 카드가 버튼에 가리지 않게
     curList.forEach((w,k)=>{
-      const el=document.getElementById('wc-'+k);
+      const el=card(k), isOpen=k===openIdx;
       const jx = ((k*37)%7 - 3); // -3~3px 미세 좌우
       const rot = ((k*53)%5 - 2) * 0.6; // -1.2~1.2deg 미세 회전
-      el.style.transform = k===openIdx ? `translate(0,${yOf(k)}px)` : `translate(${jx}px,${yOf(k)}px) scale(${openIdx<0 ? REST : BACK}) rotate(${rot}deg)`; // 한 장을 펼치면 나머지는 작게 물러난다
-      el.style.zIndex = k+1; // 순서는 그대로 두어 카드가 더미 사이에서 밀려 올라온다
+      const y = isOpen ? openTop : base(k) + (k>openIdx ? down : 0);
+      el.style.transform = isOpen ? `translate(${jx}px,${y}px)` : `translate(${jx}px,${y}px) scale(${opened ? BACK : 1}) rotate(${rot}deg)`; // 나머지는 조금 작게 물러난다
+      el.style.zIndex = k+1;
+      el.classList.toggle('open', isOpen); el.classList.toggle('back', opened && !isOpen);
     });
   }
   /* 탭 시범: 맨 위 카드가 눌리듯 작아지며 열렸다가, 다시 눌리며 닫힌다. 화면당 한 번, 만지면 바로 멈춤 */
@@ -981,7 +981,7 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
     const card = document.getElementById('wc-0');
     const at = (ms, fn)=> demoTimers.push(setTimeout(fn, ms));
     const tap = ()=>{
-      card.animate([{scale:'1'},{scale:'.88', offset:.45},{scale:'1'}], {duration:420, easing:'ease-in-out'});
+      card.animate([{scale:'1'},{scale:'.96', offset:.45},{scale:'1'}], {duration:420, easing:'ease-in-out'});
       at(190, ()=>openCard(0, true)); // 가장 작아졌을 때 열고 닫는다
     };
     at(1000, tap);
@@ -994,7 +994,7 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
     if(!isDemo && navigator.vibrate) navigator.vibrate(8);
     layout();
     if(openIdx===k && !isDemo){ // 위쪽 제목이나 아래쪽 고정 버튼에 가리면 보이는 데까지 화면을 옮긴다
-      const box=end.getBoundingClientRect(), top=document.getElementById('stackList').getBoundingClientRect().top+openTop, bottom=top+document.getElementById('wc-'+k).offsetHeight;
+      const box=end.getBoundingClientRect(), top=document.getElementById('stackList').getBoundingClientRect().top+openTop, bottom=top+document.querySelector(`#wc-${k} ol`).offsetTop+document.querySelector(`#wc-${k} ol`).offsetHeight;
       const by = Math.min(top-(box.top+70), Math.max(0, bottom-(box.bottom-100)));
       if(by) end.scrollBy({top:by, behavior:'smooth'});
     }
