@@ -222,14 +222,14 @@ body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;
 .wcard .info{display:none;}
 .wcard.back .en{opacity:.55;}
 /* 펼친 카드(진의 시안): 위에 영어, 아래에 뜻을 한 줄에 하나씩 왼쪽 정렬, 오른쪽 위에 닫기 */
-.wcard.open{left:-30px; width:270px; height:auto; min-height:125px; padding:0 18px 14px; display:block; z-index:999 !important; box-shadow:0 30px 54px -8px rgba(0,0,0,.5);}
-.wcard.open .en{padding:15px 34px 14px; font-size:26px; font-weight:700; line-height:1.25; text-align:center; border-bottom:1px solid var(--track);}
+.wcard.open{left:-30px; width:270px; height:auto; min-height:0; padding:0 18px; display:block; z-index:999 !important; box-shadow:0 30px 54px -8px rgba(0,0,0,.5);}
+.wcard.open .en{padding:12px 20px 11px; font-size:26px; font-weight:700; line-height:1.25; text-align:center; border-bottom:1px solid var(--track);}
 #end.dark .wcard.open .en{border-color:rgba(255,255,255,.18);}
 .wcard.open .info{display:block; animation:infoIn .3s .08s ease both;}
 @keyframes infoIn{from{opacity:0;}}
-.wcard .info ol{list-style:none; padding-top:10px;}
-.wcard .info li{display:flex; gap:7px; padding:6px 0; font-size:15px; font-weight:500; line-height:1.45; word-break:keep-all;}
-.wcard .close{position:absolute; top:7px; right:5px; width:44px; height:44px; border:none; background:none; color:inherit; font-size:0;}
+.wcard .info ol{list-style:none; margin:0 -18px; padding:9px 18px 13px;}
+.wcard .info li{display:flex; gap:7px; padding:2px 0; font-size:15px; font-weight:500; line-height:1.35; word-break:keep-all;}
+.wcard .close{position:absolute; top:0; right:0; width:44px; height:44px; padding:11px 11px 0 0; display:flex; justify-content:flex-end; align-items:flex-start; border:none; background:none; color:inherit; font-size:0;}
 /* 뜻이 여러 개라 긴 단어가 넘치지 않도록 */
 .morphbox{height:auto; min-height:190px;}
 @media (max-height:600px){.morphbox{min-height:150px;}}
@@ -943,7 +943,7 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
       <div class="wcard" id="wc-${k}" data-k="${k}">
         <div class="en">${w.en}</div>
         <div class="info">
-          <button class="close" aria-label="닫기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+          <button class="close" aria-label="닫기"><svg viewBox="0 0 24 24" width="12.6" height="12.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
           <ol>${meaningLines(w)}</ol>
         </div>
       </div>`).join('');
@@ -990,7 +990,7 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
   end.addEventListener('touchstart', stopDemo, {capture:true, passive:true});
   function openCard(k, isDemo){
     openIdx = (openIdx===k) ? -1 : k;
-        if(!isDemo && navigator.vibrate) navigator.vibrate(8);
+    if(!isDemo && navigator.vibrate) navigator.vibrate(8);
     layout();
     if(openIdx===k && !isDemo){ // 아래쪽 고정 버튼에 가리면 보이는 데까지 올린다
       const wrap=document.getElementById('stackList'), bottom=wrap.getBoundingClientRect().top+(k-scrollOff)*PEEK-10+document.getElementById('wc-'+k).offsetHeight, over=bottom-(end.getBoundingClientRect().bottom-100);
@@ -1000,7 +1000,7 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
   function attachBoardGesture(){
     const wrap=document.getElementById('stackList');
     let sx=0, sy=0, lx=0, ly=0, drag=false, startK=-1;
-    function start(x,y,target){ drag=true; sx=x; sy=y; lx=x; ly=y; const c=target.closest('.wcard'); startK=c?+c.dataset.k:-1; }
+    function start(x,y,target){ drag=true; sx=x; sy=y; lx=x; ly=y; const c=target.closest('.wcard'); startK = c && !target.closest('ol') ? +c.dataset.k : -1; } // 펼친 카드는 영어 단어 줄(X 포함)을 눌러야 닫힌다
     function move(x,y){ if(drag){ lx=x; ly=y; } }
     function end(){
       if(!drag) return; drag=false;
@@ -1017,6 +1017,7 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
     wrap.addEventListener('pointermove', e=> move(e.clientX,e.clientY));
     wrap.addEventListener('pointerup', end);
     wrap.addEventListener('pointercancel', end);
+    wrap.addEventListener('click', e=>{ if(e.detail===0 && e.target.closest('.close')) openCard(openIdx); }); // 키보드로 누른 닫기
     wrap.addEventListener('touchstart', e=>{ const t=e.touches[0]; start(t.clientX,t.clientY,e.target); }, {passive:true});
     wrap.addEventListener('touchmove', e=>{ const t=e.touches[0]; move(t.clientX,t.clientY); }, {passive:true});
     wrap.addEventListener('touchend', end);
