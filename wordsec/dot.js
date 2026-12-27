@@ -159,13 +159,15 @@ function onWord(s){ // 단어 가운데 글자에서 10px쯤 위
   return {x:b.l+pen.measureText(w.slice(0,k)).width+pen.measureText(ch).width/2, y:b.y+(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent)/2-pen.measureText(ch).actualBoundingBoxAscent-9};
 }
 const lines=el=>{ const g=document.createRange(); g.selectNodeContents(el); const r=[...g.getClientRects()].filter(r=>r.width>1), last=r[r.length-1], first=r[0], row=(k)=>r.filter(o=>Math.abs(o.top-k.top)<8);
-  return {left:Math.min(...row(first).map(o=>o.left)), top:first.bottom+lift, right:Math.max(...row(last).map(o=>o.right)), bottom:last.bottom+lift}; };
+  return {left:Math.min(...row(first).map(o=>o.left)), head:first.top+lift, top:first.bottom+lift, right:Math.max(...row(last).map(o=>o.right)), bottom:last.bottom+lift}; };
 const stomp=(pos,el)=>[jump(pos,.26,4), wait(.26,{each(u){ grow1(el,1-.02*Math.sin(Math.PI*u)); },face:'happy',end(){ el.style.scale=''; }})]; // 살짝 뛰어 꾹 밟기
 const puff=()=>{ pop={age:0,x:X,y:Y+6,r:7}; };
 const appearAt=pos=>wait(.24,{f(){ const c=pos(); X=c.x; Y=c.y; x=0; inside=gone=false; trip=true; size=0; },each(u){ size=mix(0,1,u); }}); // 카드마다 되풀이되므로 조용히
 const vanish=()=>[wait(.16,{f(){ say=''; },each(u){ if(!gone) size=mix(1,0,u); },end(){ gone=true; }}), wait(.1)];
-/* 같이 읽기: 세콩이는 문장 맨 앞에 앉아 있고 눈동자만 줄을 따라 왼쪽에서 오른쪽으로 간다. 눈이 marks에 닿으면 hit(el,얼마나 읽었나)로 형광펜을 긋는다 */
-const beside=el=>()=>{ const g=lines(el); return {x:Math.max(R()+4,g.left-16), y:g.top-3}; }; // 치트키 첫 줄 왼쪽. 문이 글자에 붙지 않게 띄운다
+/* 같이 읽기: 세콩이는 문장 첫 글자 위에 앉아 있고 눈동자만 줄을 따라 왼쪽에서 오른쪽으로 간다. 눈이 marks에 닿으면 hit(el,얼마나 읽었나)로 형광펜을 긋는다 */
+const above=el=>()=>{ // 치트키 첫 글자 위로 10px. 바로 윗줄의 "첫 뜻은"과 닿을 것 같으면 그 줄 왼쪽으로 비켜 선다
+  const g=lines(el), hook=el.parentNode.querySelector('.hook'), h=hook&&hook.textContent.trim()?lines(hook):null;
+  return {x:Math.max(16,Math.min(g.left+8,h?h.left-16:Infinity)), y:g.head-8}; };
 function read(el,marks,hit){
   let rows, spots;
   const past=r=>{ const row=rows.findIndex(o=>Math.abs(o.t-r.top)<9); return {row,r}; };
@@ -176,15 +178,15 @@ function read(el,marks,hit){
       spots=marks.map(m=>({m, parts:[...m.getClientRects()].map(past).filter(p=>p.row>=0)})); },
     each(u){ const now=u*this.d; let i=rows.length-1; while(i>0&&rows[i].at>now) i--; if(i<0) return;
       const v=Math.min(1,(now-rows[i].at)/(rows[i].d-.12)); // 줄 끝에서 다음 줄로 잠깐 넘어간다
-      lookX=-2+4*v; lookY=-.3+.45*i; const x=rows[i].l+(rows[i].r-rows[i].l)*v;
+      lookX=-2+4*v; lookY=.5+.35*i; const x=rows[i].l+(rows[i].r-rows[i].l)*v;
       for(const {m,parts} of spots){ let all=0, got=0; for(const {row,r} of parts){ all+=r.width; got+=row<i?r.width:row>i?0:Math.max(0,Math.min(r.width,x-r.left+8)); } if(got) hit(m,u===1?1:got/all); } }
   });
 }
 const LEADS=[
-  { // 1. 외우기 문장 앞에 앉아 같이 읽는다. ①②③④에 형광펜
+  { // 1. 외우기 문장 첫 글자 위에 앉아 같이 읽는다. ①②③④에 형광펜
     ok:s=>s.querySelector('.hintline')?.textContent.trim(),
     go(s,P,first){ const line=s.querySelector('.hintline'), nums=[...line.querySelectorAll('.num')]; if(!nums.length){ if(!line.querySelector('dot-m')) line.innerHTML=`<dot-m>${line.innerHTML}</dot-m>`; nums.push(line.firstElementChild); } // 번호가 없는 문장은 통째로
-      const at=beside(line), go=()=>read(line,nums,(el,u)=>{ touchedEls.add(el); mark(el,u); });
+      const at=above(line), go=()=>read(line,nums,(el,u)=>{ touchedEls.add(el); mark(el,u); });
       return [...(first?entrance(at):[appearAt(at)]), go(), wait(1,{wink:[.4],end:calm}), go(), wait(1,{wink:[.4]})]; } }, // 읽고 1초, 지우고 다시 읽고 1초
   { // 2. 단어 위로 내려가 톡톡 밟는다
     ok:()=>true,
@@ -271,7 +273,11 @@ function appear(full){ // 지금 화면에 맞게 등장
 }
 function open(){ // 사용법 창이 떠 있으면 닫힐 때까지 기다린다
   if(save.off) return;
-  const g=document.getElementById('guide'), wait0=()=>{ if(g && !g.classList.contains('guide-hidden') || !document.querySelector('.slide.enter')) return opening=setTimeout(wait0,60);
+  const g=document.getElementById('guide'); let was=NaN;
+  const wait0=()=>{ const slide=document.querySelector('.slide.enter'), again=()=>opening=setTimeout(wait0,60);
+    if(g && !g.classList.contains('guide-hidden') || !slide) return again();
+    const now=(slide.querySelector('.hintline')||slide).getBoundingClientRect().left; // 첫 카드가 옆에서 미끄러져 들어오는 동안 자리를 재면 글자 위에 서게 된다
+    if(!(Math.abs(now-was)<.6)){ was=now; return again(); }
     let told=false; try{ told=sessionStorage.getItem('wordsec_dot_story'); sessionStorage.setItem('wordsec_dot_story','1'); }catch(e){}
     root.style.visibility=''; appear(!told && place().kind==='word'); };
   root.style.visibility='hidden'; clearTimeout(opening); opening=setTimeout(wait0,60);
