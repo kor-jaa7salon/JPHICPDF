@@ -32,7 +32,7 @@ for c in chars:
     else: runs.append([c, c])
 rng = ', '.join(f'U+{a:x}' if a == b else f'U+{a:x}-{b:x}' for a, b in runs)
 css = W / 'font/pretendard.css'
-text = re.sub(r'\n/\* \[core\] \*/.*', '', css.read_text(encoding='utf-8'), flags=re.S).rstrip()
+text = re.sub(r'\n/\* \[core\].*', '', css.read_text(encoding='utf-8'), flags=re.S).rstrip()
 css.write_text(text + f"""
 
 /* [core] 앱에서 쓰는 글자 전부. 맨 뒤에 있어 조각보다 먼저 쓰인다. tools/wordsec_font.py 가 만든다 */

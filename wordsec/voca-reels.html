@@ -206,6 +206,8 @@ body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;
 #end.dark .endTabs{background:rgba(255,255,255,.08);}
 #end.dark .endTabs button{color:#A9A8BE;}
 #end.dark .endTabs button.on{background:#3a4568; color:#fff;}
+.endTabs b{margin-left:2px; font-weight:800; color:#d45a00;}
+#end.dark .endTabs b{color:#ff9d3d;}
 
 /* 카드 스택: absolute + translateY (접힘 기본, 탭하면 펼침) */
 #stackList{position:relative; margin:10px auto 30px; width:210px;}
@@ -214,27 +216,29 @@ body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;
   padding:16px 20px; box-shadow:0 14px 24px -6px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.6); cursor:pointer;
   display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
   transition:transform .5s cubic-bezier(.34,1.4,.5,1), box-shadow .4s;}
+.wcard .en{transition:opacity .3s;}
 #end.dark .wcard{background:linear-gradient(160deg,#3a4568 0%,#232b46 100%); box-shadow:0 14px 24px -6px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.12);}
 .wcard .en{font-weight:600; font-size:19px;}
-.wcard .ko{color:var(--ink); font-size:20px; font-weight:700; opacity:0; height:0; overflow:hidden; transition:opacity .35s;}
-#end.dark .wcard .ko{color:#fff;}
-.wcard.open{box-shadow:0 30px 54px -8px rgba(0,0,0,.5); z-index:999 !important; justify-content:center;}
-.wcard.open .en{display:none;}
-.wcard.open .ko{opacity:1; height:auto;}
+.wcard .info{display:none;}
+.wcard.back .en{opacity:.55;}
+/* 펼친 카드(진의 시안): 위에 영어, 아래에 뜻을 한 줄에 하나씩 왼쪽 정렬, 오른쪽 위에 닫기 */
+.wcard.open{left:-30px; width:270px; height:auto; min-height:125px; padding:0 18px 14px; display:block; z-index:999 !important; box-shadow:0 30px 54px -8px rgba(0,0,0,.5);}
+.wcard.open .en{padding:15px 34px 14px; font-size:26px; font-weight:700; line-height:1.25; text-align:center; border-bottom:1px solid var(--track);}
+#end.dark .wcard.open .en{border-color:rgba(255,255,255,.18);}
+.wcard.open .info{display:block; animation:infoIn .3s .08s ease both;}
+@keyframes infoIn{from{opacity:0;}}
+.wcard .info ol{list-style:none; padding-top:10px;}
+.wcard .info li{display:flex; gap:7px; padding:6px 0; font-size:15px; font-weight:500; line-height:1.45; word-break:keep-all;}
+.wcard .close{position:absolute; top:7px; right:5px; width:44px; height:44px; border:none; background:none; color:inherit; font-size:0;}
 /* 뜻이 여러 개라 긴 단어가 넘치지 않도록 */
 .morphbox{height:auto; min-height:190px;}
 @media (max-height:600px){.morphbox{min-height:150px;}}
-.wcard.open{height:auto; min-height:125px; padding-bottom:14px;}
-.wcard.open .ko{width:100%; text-align:center; font-size:15px; line-height:1.35; word-break:keep-all;}
 .next-set{background:var(--card); border:1px dashed var(--track); border-radius:16px; padding:16px; margin-top:18px; text-align:center; font-size:13px; color:var(--sub);}
 .kakaoBar{position:fixed; left:0; right:0; bottom:0; z-index:10; max-width:480px; margin:0 auto; padding:26px 20px calc(env(safe-area-inset-bottom) + 14px); background:linear-gradient(transparent, #F3F1ED 26px); pointer-events:none;}
 #end.dark .kakaoBar{background:linear-gradient(transparent, #16193e 26px);}
 .kakaoRow{display:flex; gap:8px; pointer-events:auto;}
 .kakaoRow .share-btn{flex:none; width:88px; margin:0; font-size:14px;}
 .kakao-btn{flex:1; min-height:50px; background:#FEE500; color:#111; border:none; border-radius:14px; font-size:15px; font-weight:700;}
-.kakaoToast{width:max-content; max-width:100%; margin:0 auto 10px; padding:11px 18px; border-radius:999px; background:#161616; color:#fff; font-size:14px; font-weight:600; word-break:keep-all; box-shadow:0 6px 18px rgba(0,0,0,.25);}
-#end.dark .kakaoToast{background:#fff; color:#161616;}
-.kakaoToast:empty{display:none;}
 .share-btn{margin:10px auto 0; display:block; width:260px; max-width:80%; background:var(--card); border:1px solid var(--track); color:var(--ink); padding:13px; border-radius:14px; font-weight:500;}
 #end.dark .share-btn{background:#2a315a; border-color:rgba(255,255,255,.2); color:#fff;}
 </style>
@@ -268,6 +272,7 @@ body.guiding #topRight button{background:none; border-color:#8B8B8D; color:#fff;
 </div>
 
 <script src="./dot.js"></script>
+<script src="./say.js"></script>
 <script>
 if(new URLSearchParams(location.search).get('from')==='home') document.body.classList.add('from-home');
 /* ---------- 브랜드 헤드카피 ---------- */
@@ -332,9 +337,12 @@ function csvParse(text){
   });
 }
 /* ---------- 복습 기록: 이 기기(LocalStorage)에만 둔다. 학습 진도와는 따로 저장한다 ---------- */
-const LS_REVIEWS='wordsec_reviews'; // 새것부터 [{id(끝낸 때), code, title, kind, know:[{en,meaning}], dont:[…]}]
+const LS_REVIEWS='wordsec_reviews'; // 새것부터 [{id(끝낸 때), code, title, kind, know:[{en,meaning1,meaning}], dont:[…]}]
 let reviewId = 0;                   // 지금 학습의 기록. 다시 저장해도 같은 줄을 고친다
-function votedWords(v){ return Object.keys(sessionVotes).filter(en=>sessionVotes[en]===v).map(en=>{ const w=deck.find(w=>w.en===en); return {en, meaning:w?.meaning||''}; }); }
+function votedWords(v){ return Object.keys(sessionVotes).filter(en=>sessionVotes[en]===v).map(en=>{ const w=deck.find(w=>w.en===en); return {en, meaning1:w?.meaning1||'', meaning:w?.meaning||''}; }); }
+function meaningLines(w){ // ①부터 뜻을 한 줄에 하나씩
+  return [w.meaning1, ...w.meaning.split(' / ')].map(m=>(m||'').replace(/^[①-⑨]\s*/, '')).filter(Boolean).map((m,i)=>`<li><span>${'①②③④⑤⑥⑦⑧⑨'[i]}</span><span>${m}</span></li>`).join('');
+}
 function saveReview(){ // 저장했으면 그 기록, 못 했으면 저장 안 된 기록(id 0)을 돌려준다
   const rec = {id:reviewId||Date.now(), code:window.__setCode, title:window.__setTitle, kind:QUIZ?'quiz':'learn', know:votedWords('know'), dont:votedWords('dont')};
   try{
@@ -909,13 +917,12 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
   end.innerHTML = `
     <p class="endTip">${rec.id ? '복습 기록은 이 기기에만 저장돼요.<br><b>오래 간직하려면 카톡으로 보내두세요.</b>' : '눌러서 골라 보고, 카톡으로 보내요.<br><b>안 보내면 목록이 날아가요.</b>'}</p>
     <div class="endTabs">
-      <button id="tabDont">🌙 모르는 단어 ${dontList.length}</button>
-      <button id="tabKnow">☀️ 아는 단어 ${knowList.length}</button>
+      <button id="tabDont">🌙 모르는 단어 <b>${dontList.length}</b></button>
+      <button id="tabKnow">☀️ 아는 단어 <b>${knowList.length}</b></button>
     </div>
     <div id="stackList"></div>
     <button class="share-btn" id="restartBtn">${quiz ? '퀴즈 한 번 더 풀기' : left ? `남은 단어 ${left}개 이어서 하기` : '현재 세트 다시 시작'}</button>
     <div class="kakaoBar">
-      <div class="kakaoToast" id="kakaoToast" role="status"></div>
       <div class="kakaoRow">
         <button class="kakao-btn" id="kakaoBtn">카톡으로 보내기</button>
         <button class="share-btn" id="homeBtn2">${opened ? '목록으로' : '홈으로'}</button>
@@ -935,7 +942,10 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
     wrap.innerHTML = curList.map((w,k)=>`
       <div class="wcard" id="wc-${k}" data-k="${k}">
         <div class="en">${w.en}</div>
-        <div class="ko" id="wko-${k}"></div>
+        <div class="info">
+          <button class="close" aria-label="닫기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+          <ol>${meaningLines(w)}</ol>
+        </div>
       </div>`).join('');
     layout();
     if(!demoDone) tapDemo();
@@ -951,13 +961,15 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
       const jx = ((k*37)%7 - 3); // -3~3px 미세 좌우
       const rot = ((k*53)%5 - 2) * 0.6; // -1.2~1.2deg 미세 회전
       if(isOpen){
-        el.style.transform = `translate(0,${baseY-10}px) scale(1.2) rotate(0deg)`;
+        el.style.transform = `translate(0,${baseY-10}px)`;
         el.style.zIndex = 999;
       } else {
-        el.style.transform = `translate(${jx}px,${baseY}px) rotate(${rot}deg)`;
+        el.style.transform = `translate(${jx}px,${baseY}px) scale(${openIdx<0 ? 1 : .8}) rotate(${rot}deg)`; // 한 장을 펼치면 나머지는 작게 물러난다
         el.style.zIndex = k+1;
       }
       el.classList.toggle('open', isOpen);
+      el.classList.toggle('back', openIdx>=0 && !isOpen);
+      if(isOpen) wrap.style.height = Math.max(boardH, baseY-10+el.offsetHeight)+'px'; // 펼친 카드가 아래 버튼을 덮지 않게
     });
   }
   /* 탭 시범: 맨 위 카드가 눌리듯 작아지며 열렸다가, 다시 눌리며 닫힌다. 화면당 한 번, 만지면 바로 멈춤 */
@@ -978,9 +990,12 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
   end.addEventListener('touchstart', stopDemo, {capture:true, passive:true});
   function openCard(k, isDemo){
     openIdx = (openIdx===k) ? -1 : k;
-    if(openIdx===k){ const koEl=document.getElementById('wko-'+k); koEl.textContent=''; playEnter(koEl, curList[k].meaning); }
-    if(!isDemo && navigator.vibrate) navigator.vibrate(8);
+        if(!isDemo && navigator.vibrate) navigator.vibrate(8);
     layout();
+    if(openIdx===k && !isDemo){ // 아래쪽 고정 버튼에 가리면 보이는 데까지 올린다
+      const wrap=document.getElementById('stackList'), bottom=wrap.getBoundingClientRect().top+(k-scrollOff)*PEEK-10+document.getElementById('wc-'+k).offsetHeight, over=bottom-(end.getBoundingClientRect().bottom-100);
+      if(over>0) end.scrollBy({top:over, behavior:'smooth'});
+    }
   }
   function attachBoardGesture(){
     const wrap=document.getElementById('stackList');
@@ -1030,16 +1045,12 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
     // 모르는 단어와 아는 단어를 모두 담는다 (전부 아는 단어여도 단어가 빠지지 않게)
     const block = (head, list)=> list.length ? `\n\n${head} ${list.length}개\n\n` + list.map(w=>`· ${w.en} : ${w.meaning}`).join('\n\n') : '';
     const txt = `⚫ 워드세콩 ⚫\n\n${setTitle} · ${dateStr}\nSET:${rec.code}${block('🌙 모르는 단어', dontList)}${block('☀️ 아는 단어', knowList)}`.replace(/\u00a0/g,' ');
-    const toast = msg=>{ // 버튼 바로 위에 잠깐 알려 준다
-      const t=document.getElementById('kakaoToast'); t.textContent=msg;
-      clearTimeout(kb._t); kb._t=setTimeout(()=>{ t.textContent=''; }, 4000);
-    };
-    const done = ()=> toast('복사됐어요. 카톡에 붙여 넣으세요');
+    const done = ()=> sayAt(kb, 'link copied! 카톡에 복붙', 3000);
     const fallback = ()=>{ // 인앱 브라우저가 클립보드를 막을 때
       const ta=document.createElement('textarea'); ta.value=txt; ta.style.cssText='position:fixed;top:0;opacity:0;';
       document.body.appendChild(ta); ta.select();
       const ok=document.execCommand('copy'); ta.remove();
-      if(ok) done(); else toast('복사가 안 됐어요. 다시 눌러 주세요');
+      if(ok) done(); else sayAt(kb, '복사가 안 됐어요. 다시 눌러 주세요', 3500);
     };
     if(navigator.clipboard) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
   };
