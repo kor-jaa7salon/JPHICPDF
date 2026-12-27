@@ -28,3 +28,18 @@ function sayAt(btn, msg, ms=2200){
   p.style.setProperty('--right', Math.max(-p.offsetWidth/2, x-edge)+'px');
   clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'), ms);
 }
+/* 글을 복사하고, 폰에서는 보낼 앱을 고르는 공유 화면도 연다. 공유 화면이 없는 곳(PC, 일부 인앱 브라우저)에서는 복사만 한다 */
+function copyAndShare(btn, text, okMsg, data){
+  const sheet = navigator.share && matchMedia('(pointer:coarse)').matches;
+  const done = ok=>{
+    if(ok) sayAt(btn, okMsg, 3000);
+    else if(!sheet) sayAt(btn, '복사가 안 됐어요. 다시 눌러 주세요', 3500); // 공유 화면이 열렸으면 그쪽으로 보내면 된다
+  };
+  const fallback = ()=>{ // 인앱 브라우저가 클립보드를 막을 때
+    const ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='position:fixed;top:0;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand('copy'); ta.remove(); done(ok);
+  };
+  if(navigator.clipboard) navigator.clipboard.writeText(text).then(()=>done(true), fallback); else fallback();
+  if(sheet) navigator.share(data).catch(()=>{});
+}

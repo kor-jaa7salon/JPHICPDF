@@ -211,15 +211,7 @@ function buildCards(){
 }
 function shareSet(s, btn){
   const url = 'https://www.jphic.co.kr/wordsec?set=' + encodeURIComponent(s.code);
-  const data = {title:'워드세콩', text:`워드세콩 ${s.title} (#${s.code})`, url};
-  const done = ok=> sayAt(btn, ok ? 'link copied!' : '복사가 안 됐어요. 다시 눌러 주세요');
-  const fallback = ()=>{ // 인앱 브라우저가 클립보드를 막을 때
-    const ta=document.createElement('textarea'); ta.value=url; ta.style.cssText='position:fixed;top:0;opacity:0;';
-    document.body.appendChild(ta); ta.select();
-    const ok=document.execCommand('copy'); ta.remove(); done(ok);
-  };
-  if(navigator.clipboard) navigator.clipboard.writeText(url).then(()=>done(true), fallback); else fallback();
-  if(navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share(data).catch(()=>{}); // 폰에서는 보낼 앱을 고르는 창도 연다
+  copyAndShare(btn, url, 'link copied!', {title:'워드세콩', text:`워드세콩 ${s.title} (#${s.code})`, url});
 }
 function layoutCards(){
   const len = sets.length;

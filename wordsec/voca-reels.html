@@ -1046,14 +1046,7 @@ function renderEnd(opened){ // opened: 복습 목록에서 고른 기록
     // 모르는 단어와 아는 단어를 모두 담는다 (전부 아는 단어여도 단어가 빠지지 않게)
     const block = (head, list)=> list.length ? `\n\n${head} ${list.length}개\n\n` + list.map(w=>`· ${w.en} : ${w.meaning}`).join('\n\n') : '';
     const txt = `⚫ 워드세콩 ⚫\n\n${setTitle} · ${dateStr}\nSET:${rec.code}${block('🌙 모르는 단어', dontList)}${block('☀️ 아는 단어', knowList)}`.replace(/\u00a0/g,' ');
-    const done = ()=> sayAt(kb, 'copied! 카톡에 복붙', 3000);
-    const fallback = ()=>{ // 인앱 브라우저가 클립보드를 막을 때
-      const ta=document.createElement('textarea'); ta.value=txt; ta.style.cssText='position:fixed;top:0;opacity:0;';
-      document.body.appendChild(ta); ta.select();
-      const ok=document.execCommand('copy'); ta.remove();
-      if(ok) done(); else sayAt(kb, '복사가 안 됐어요. 다시 눌러 주세요', 3500);
-    };
-    if(navigator.clipboard) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
+    copyAndShare(kb, txt, 'copied! 카톡에 복붙', {text:txt});
   };
 }
 
