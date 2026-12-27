@@ -36,9 +36,16 @@ html,body{height:100dvh; background:var(--bg); font-family:'Pretendard',sans-ser
 #pickerLayer{position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center;}
 #pickerLayer.picker-hidden{display:none;}
 .picker{background:var(--card); border-radius:20px; max-height:60vh; overflow-y:auto; width:120px; box-shadow:0 20px 50px rgba(0,0,0,.25); padding:6px;}
-.picker button{display:block; width:100%; border:none; background:none; color:var(--ink); padding:14px; text-align:center; font-size:20px; font-weight:700; border-radius:12px; cursor:pointer;}
+.picker button{position:relative; display:block; width:100%; border:none; background:none; color:var(--ink); padding:14px; text-align:center; font-size:20px; font-weight:700; border-radius:12px; cursor:pointer;}
 .picker button.on{background:var(--ink); color:#fff;}
 .picker button:disabled{color:var(--track); font-weight:500; cursor:default;} /* 아직 세트가 없는 회차 */
+
+/* 공부한 표시: 보는 중은 숫자 아래 막대, 다 본 것은 초록 ✓ */
+.picker em{position:absolute; left:calc(50% + 18px); font-style:normal; font-size:16px; color:#2E9E6B;}
+.picker .on em{color:#6FD3A4;}
+.picker .bar{position:absolute; left:50%; bottom:7px; width:30px; height:4px; margin-left:-15px; border-radius:2px; background:var(--track); overflow:hidden;}
+.picker .bar span{display:block; height:100%; min-width:4px; background:var(--ink);}
+.picker .on .bar{background:#5a5a5a;} .picker .on .bar span{background:#fff;}
 
 /* 카드가 화면 세로 정중앙에 온다. 아주 낮은 화면에서는 위쪽 글자와 겹치지 않게 내린다 */
 #stackWrap{--mid:max(50%, 298px); position:absolute; top:0; bottom:0; left:26px; right:26px;}
@@ -149,26 +156,35 @@ function applyFilter(front){
 const STEPS=['1','A','B','C','D','E','F'];
 const MONS=Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0'));
 const hasSet=(step,mon)=> allSets.some(s=> s.code[0]===step && (!mon || s.code.slice(1,3)===mon)); // sets/index.json 에 있는지
-function openPicker(list, cur, ok, cb){
+const seenCount=s=>{ // 이 폰에서 공부한 단어 수
+  let seen=[]; try{ seen=(JSON.parse(localStorage.getItem('wordsec_seen'))||{})[s.code]||[]; }catch(e){}
+  return Math.min(seen.length, s.count);
+};
+function readMark(step,mon){ // 고르는 창의 표시: 보는 중이면 막대, 다 봤으면 ✓
+  const list=allSets.filter(s=> s.code[0]===step && (!mon || s.code.slice(1,3)===mon));
+  const n=list.reduce((a,s)=>a+seenCount(s),0), all=list.reduce((a,s)=>a+s.count,0);
+  if(!n) return '';
+  return n>=all ? '<em aria-label="다 봄">✓</em>' : `<span class="bar" role="img" aria-label="${all}개 중 ${n}개 봄"><span style="width:${n/all*100}%"></span></span>`;
+}
+function openPicker(list, cur, ok, mark, cb){
   const layer=document.getElementById('pickerLayer'), body=document.getElementById('pickerBody');
-  body.innerHTML=list.map(v=>`<button class="${v===cur?'on':''}" data-v="${v}" ${ok(v)?'':'disabled'}>${v}</button>`).join('');
+  body.innerHTML=list.map(v=>`<button class="${v===cur?'on':''}" data-v="${v}" ${ok(v)?'':'disabled'}>${v}${mark(v)}</button>`).join('');
   layer.classList.remove('picker-hidden');
   body.querySelectorAll('button').forEach(d=> d.onclick=()=>{ cb(d.dataset.v); layer.classList.add('picker-hidden'); });
   body.querySelector('.on')?.scrollIntoView({block:'nearest'});
 }
 document.getElementById('pickerLayer').onclick=e=>{ if(e.target.id==='pickerLayer') e.currentTarget.classList.add('picker-hidden'); };
-document.getElementById('selStep').onclick=()=>openPicker(STEPS, curStep, v=>hasSet(v), v=>{
+document.getElementById('selStep').onclick=()=>openPicker(STEPS, curStep, v=>hasSet(v), v=>readMark(v), v=>{
   curStep=v; document.getElementById('stepVal').textContent=v;
   if(!hasSet(v,curMon)){ curMon=MONS.find(m=>hasSet(v,m)); document.getElementById('monVal').textContent=curMon; } // 그 단계에 있는 첫 회차로
   applyFilter();
 });
-document.getElementById('selMon').onclick=()=>openPicker(MONS, curMon, v=>hasSet(curStep,v), v=>{ curMon=v; document.getElementById('monVal').textContent=v; applyFilter(); });
+document.getElementById('selMon').onclick=()=>openPicker(MONS, curMon, v=>hasSet(curStep,v), v=>readMark(curStep,v), v=>{ curMon=v; document.getElementById('monVal').textContent=v; applyFilter(); });
 document.getElementById('csBtnHome').onclick=()=>location.href='./cs.html';
 
 /* ---------- 카드: DOM 1회 생성, transform만 갱신 ---------- */
-function progressHTML(s){ // 이 폰에서 공부한 단어 수
-  let seen=[]; try{ seen=(JSON.parse(localStorage.getItem('wordsec_seen'))||{})[s.code]||[]; }catch(e){}
-  const n=Math.min(seen.length, s.count);
+function progressHTML(s){
+  const n=seenCount(s);
   if(!n) return `<div class="wordSub">${Math.min(15, s.count)}개</div>`; // 한 번에 나오는 단어 수
   const done=n>=s.count;
   return `<div class="prog${done?' done':''}"><span style="width:${n/s.count*100}%"></span></div>
